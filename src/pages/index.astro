@@ -7,6 +7,19 @@ import Illustration from '../components/Illustration.astro';
 import { site, auditCta } from '../config/site';
 import previousMobile from '../assets/soundrich/previous-mobile.png';
 import redesignMobile from '../assets/soundrich/redesign-mobile.png';
+import redesignPrice from '../assets/soundrich/redesign-price.png';
+import redesignRanges from '../assets/soundrich/redesign-ranges.png';
+import redesignTest from '../assets/soundrich/redesign-test.png';
+import redesignCentre from '../assets/soundrich/redesign-centre.png';
+
+const gallery = [
+  { img: previousMobile, cap: 'Previous', alt: 'The previous Soundrich Hearing website on a phone: contact details above a slideshow and a green heading.' },
+  { img: redesignMobile, cap: 'Who is it for?', alt: 'The redesigned home page: four cards asking who the visitor is looking for help for.' },
+  { img: redesignPrice, cap: 'Prices explained', alt: 'The redesigned price page: a plain heading, the starting price per ear and two buttons to call or message on WhatsApp.' },
+  { img: redesignRanges, cap: 'Per ear and per pair', alt: 'The redesigned price page: price ranges laid out as cards with what each range includes.' },
+  { img: redesignTest, cap: 'Online self-check', alt: 'The redesigned online hearing check page: a short explanation, a start button and the number of questions.' },
+  { img: redesignCentre, cap: 'Centre page', alt: 'The redesigned centre page for Dwarka: a photo of the clinic with the address and opening days below.' },
+];
 
 const { prices } = site;
 const services = [
@@ -108,19 +121,20 @@ const faqs = [
         </ul>
         <a class="btn" href="/work/soundrich-hearing/" data-case-link>Read the case study <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="case-visual">
-        <div class="duo">
-          <figure>
-            <div class="phone mini"><div class="phone-screen"><Picture src={previousMobile} formats={['avif', 'webp']} widths={[240, 360, 480]} sizes="(min-width: 900px) 200px, 40vw" alt="The previous Soundrich Hearing website on a phone: contact details above a slideshow." loading="lazy" decoding="async" /></div></div>
-            <figcaption>Previous</figcaption>
-          </figure>
-          <figure>
-            <div class="phone mini"><div class="phone-screen"><Picture src={redesignMobile} formats={['avif', 'webp']} widths={[240, 360, 480]} sizes="(min-width: 900px) 200px, 40vw" alt="The redesigned Soundrich Hearing website on a phone: four cards asking who the visitor is looking for help for." loading="lazy" decoding="async" /></div></div>
-            <figcaption>Redesign</figcaption>
-          </figure>
-        </div>
-      </div>
     </article>
+    <div class="gallery" role="region" aria-label="Soundrich Hearing before and after screens. Scroll sideways to see more." tabindex="0">
+      <ul class="gallery-track">
+        {gallery.map((g, i) => (
+          <li class="gallery-item">
+            <figure>
+              <div class="phone mini"><div class="phone-screen"><Picture src={g.img} formats={['avif', 'webp']} widths={[240, 360, 480]} sizes="(min-width: 900px) 220px, 62vw" alt={g.alt} loading="lazy" decoding="async" /></div></div>
+              <figcaption class:list={[i === 0 && 'is-before']}>{g.cap}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="gallery-hint" aria-hidden="true">Scroll sideways for more →</p>
   </section>
 
   <section class="section services" id="services" aria-labelledby="services-h">
