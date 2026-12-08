@@ -56,23 +56,43 @@ Nobody publishes how these tools pick sources, so this is good practice, not a g
 - **Consistent facts.** One config file feeds every page, so the name, prices, area and contact details never disagree.
 - **Structured data that matches the page.** Organization, WebSite, Service and BreadcrumbList. No rating or review markup. No street address unless supplied.
 - **Crawler access.** `robots.txt` allows ordinary search and AI crawlers. Blocking them would defeat the goal. We can revisit if you object.
-- **No gimmicks.** No hidden text, no machine-written pages, no keyword blocks. `llms.txt` has no confirmed effect, so we skip it unless that changes.
+- **No gimmicks.** No hidden text, no machine-written pages, no keyword blocks. `llms.txt` is published (built from the config), though it has no confirmed effect.
 
 ## Rules that stay fixed
 
 Taken from the brief: no invented clients, results, reviews, statistics or awards. No promised rankings, leads or revenue. No "best / leading / No. 1 / top". Soundrich is "Redesign in progress" with no results until measured data exists. Written permission from Soundrich is **not yet confirmed** and blocks launch. Missing facts stay as `[[NEEDED: …]]` and `npm run check:launch` fails until none remain.
 
-## Where things stand (8 December 2026)
+## Where things stand (9 December 2026)
 
-- Phase 1 research: done, in `docs/research.md`.
-- Phase 2 plan: in `docs/plan.md`.
-- **Next: Gate 1.** You approve the plan, answer the decisions, and send the missing facts. No site code until then.
-- Then Phase 3 (foundation and homepage), Gate 2 (phone and desktop screenshots, plus the two font options), Phases 4 to 7.
+All phases are built: 14 pages, Worker, SEO files, tests. Nothing is deployed.
+
+**Done**
+- Logo: layered, tilted window-G mark, "Groww-It" wordmark with the marigold "It" tile and swoosh. Files in `public/logo/` (regenerate with `node scripts/logo-export.mjs`; OG images with `node scripts/og.mjs`). Hero keywords (`site.taglineKeywords`) sit in the homepage hero, not the nav.
+- Homepage: soft-card layout from the approved mockup (layout and style only: no Soundrich on the homepage, no stock photo, our real prices). Styles live in `src/styles/premium.css`, loaded last.
+- WhatsApp is the only direct channel, so it is green and prominent in the header, hero, FAQ side card, footer and the scroll-activated bottom bar. A floating button was tried and removed on request.
+- FAQ: sticky left column with an illustration and a WhatsApp card; eight extra homepage questions.
+- Inner pages: boxed hero cards with colourful scenes (`HeroScene.astro`), tinted cards, boxed price and cost layouts, a WhatsApp-first contact page, and the Soundrich case study as a five-chapter story (own illustration for chapter 3).
+- SEO/AEO: robots.txt (search and AI crawlers allowed, `/api/` closed), sitemap, llms.txt, JSON-LD, canonicals, OG images.
+- Tests (see `docs/test-report.md`): 212 Playwright passes (1 skipped), 15 Worker tests, all pages clean on the audit script.
+
+**Next session**
+1. Look at every page on a real phone; clinics, services and legal pages are lighter than the rest and may still feel generic.
+2. Optional polish: more colour and motion in the homepage hero art; tinted cards in the strip and process sections.
+3. Perfect-score pass just before the real domain: `node scripts/lighthouse.mjs 3` (home and Google Ads on mobile vary between 98 and 100 on main-thread time).
+4. Supply the facts and accounts below, then `npm run check:launch` must pass.
+
+**Decisions made this session**
+- Mockup: layout and style only; keep our own art and prices.
+- No floating WhatsApp button; keep the scroll-activated bottom bar.
+- Perfect Lighthouse scores are a pre-launch task, not a per-change task.
 
 ## Open items that most affect the "100 everywhere" goal
 
 - Founder photos and the Naresh Suthar bio (needed for the founder section and for trust).
 - Soundrich written permission and a launch status.
-- Real prices (the pricing page is our strongest differentiator and it cannot launch with a marker).
+- Confirm the prices, 'three to four weeks' and '30 days of free fixes' (assumptions).
+- Phone, WhatsApp, email, hours, social links, GA4 ID, payment stages.
+- IP India check on the Groww name.
+- Google Search Console and Bing Webmaster verification, then submit the sitemap (needs your accounts).
 - A street address, only if you want a local-business subtype in structured data.
 - Lawyer review of the privacy policy, terms and the clinics-page review wording.
