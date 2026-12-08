@@ -1,0 +1,60 @@
+---
+// Colourful flat scenes for inner-page heroes. Decorative: no text, hidden from screen readers. The motion is CSS only and off for reduced-motion users.
+interface Props { name: 'about' | 'pricing' | 'contact' | 'audit' | 'clinics' | 'legal' | 'work' }
+const { name } = Astro.props;
+const M = '#4A0D2B', Y = '#FFB81C', C = '#FF6B5E', T = '#1FB5A3', B = '#4285F4', P = '#FFFDF9';
+---
+<svg class="scene" viewBox="0 0 360 280" aria-hidden="true" focusable="false">
+  <circle cx="190" cy="140" r="118" fill={Y} />
+  <circle class="spark" cx="308" cy="46" r="12" fill={T} /><circle class="spark d2" cx="48" cy="236" r="9" fill={C} /><circle class="spark d3" cx="326" cy="236" r="7" fill={M} />
+  {name === 'about' && (<>
+    <rect x="70" y="52" width="220" height="150" rx="18" fill={P} stroke={M} stroke-width="5" />
+    <rect x="70" y="52" width="220" height="30" rx="18" fill={M} /><circle cx="92" cy="67" r="5" fill={Y} /><circle cx="110" cy="67" r="5" fill={C} /><circle cx="128" cy="67" r="5" fill={T} />
+    <path d="M138 118l-22 20 22 20M222 118l22 20-22 20M186 112l-14 52" fill="none" stroke={M} stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+    <g class="float"><circle cx="86" cy="214" r="26" fill={C} /><circle cx="86" cy="206" r="10" fill={P} /><path d="M66 232a20 14 0 0 1 40 0z" fill={P} /></g>
+    <g class="float d2"><circle cx="278" cy="214" r="26" fill={T} /><circle cx="278" cy="206" r="10" fill={P} /><path d="M258 232a20 14 0 0 1 40 0z" fill={P} /></g>
+    <rect x="150" y="204" width="60" height="38" rx="10" fill={B} /><path d="M164 223h32" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+  </>)}
+  {name === 'pricing' && (<>
+    <g class="float"><rect x="60" y="150" width="130" height="90" rx="16" fill={P} stroke={M} stroke-width="5" /><rect x="78" y="172" width="64" height="10" rx="5" fill={M} /><rect x="78" y="192" width="94" height="8" rx="4" fill="#8B6878" /><rect x="78" y="208" width="46" height="8" rx="4" fill="#8B6878" /></g>
+    <g class="float d2"><path d="M178 54h92l30 36-30 36h-92a14 14 0 0 1-14-14V68a14 14 0 0 1 14-14z" fill={M} /><circle cx="196" cy="90" r="9" fill={Y} /><path d="M222 78h46M222 90h46M222 102h30" stroke={P} stroke-width="6" stroke-linecap="round" /></g>
+    <ellipse cx="270" cy="232" rx="42" ry="12" fill={T} /><rect x="228" y="214" width="84" height="18" fill={T} /><ellipse cx="270" cy="214" rx="42" ry="12" fill="#5CD6C6" />
+    <ellipse cx="270" cy="196" rx="42" ry="12" fill={C} /><rect x="228" y="178" width="84" height="18" fill={C} /><ellipse cx="270" cy="178" rx="42" ry="12" fill="#FF9A90" />
+    <circle cx="86" cy="116" r="28" fill={P} stroke={M} stroke-width="5" /><path d="M74 122l9 9 17-20" fill="none" stroke={T} stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+  </>)}
+  {name === 'contact' && (<>
+    <rect x="132" y="38" width="96" height="190" rx="22" fill={P} stroke={M} stroke-width="5" /><rect x="168" y="50" width="24" height="7" rx="3.5" fill={M} />
+    <rect x="146" y="72" width="68" height="50" rx="10" fill="#FFD9D4" /><circle cx="180" cy="97" r="13" fill={C} /><path d="M174 97l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="146" y="134" width="68" height="14" rx="7" fill={M} /><rect x="146" y="156" width="46" height="10" rx="5" fill="#8B6878" />
+    <circle cx="180" cy="200" r="16" fill={Y} />
+    <g class="float"><rect x="214" y="70" width="110" height="60" rx="20" fill={M} /><path d="M240 130l-6 26 28-26z" fill={M} /><circle cx="248" cy="100" r="7" fill={Y} /><circle cx="270" cy="100" r="7" fill={Y} /><circle cx="292" cy="100" r="7" fill={Y} /></g>
+    <g class="float d2"><rect x="36" y="130" width="104" height="64" rx="12" fill={T} /><path d="M40 138l48 34 48-34" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" /></g>
+    <g class="float d3"><circle cx="300" cy="196" r="28" fill={C} /><path d="M288 190c2 10 6 14 16 18l6-8-8-5-4 3c-3-2-5-4-6-8l3-4-5-8z" fill="#fff" /></g>
+  </>)}
+  {name === 'audit' && (<>
+    <rect x="62" y="46" width="226" height="176" rx="18" fill={P} stroke={M} stroke-width="5" /><rect x="62" y="46" width="226" height="28" rx="18" fill={M} /><circle cx="84" cy="60" r="5" fill={Y} /><circle cx="102" cy="60" r="5" fill={C} /><circle cx="120" cy="60" r="5" fill={T} />
+    <circle cx="90" cy="102" r="11" fill={T} /><path d="M84 102l4 4 8-9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><rect x="112" y="97" width="120" height="10" rx="5" fill={M} />
+    <circle cx="90" cy="136" r="11" fill={Y} /><rect x="86" y="128" width="8" height="12" rx="3" fill={M} /><rect x="112" y="131" width="90" height="10" rx="5" fill={M} />
+    <circle cx="90" cy="170" r="11" fill={C} /><path d="M85 165l10 10M95 165l-10 10" stroke="#fff" stroke-width="4" stroke-linecap="round" /><rect x="112" y="165" width="104" height="10" rx="5" fill={M} />
+    <g class="float"><circle cx="244" cy="176" r="38" fill="#fff" fill-opacity=".55" stroke={M} stroke-width="9" /><path d="M272 204l36 36" stroke={M} stroke-width="14" stroke-linecap="round" /><path d="M228 176l12 12 20-24" fill="none" stroke={B} stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></g>
+  </>)}
+  {name === 'clinics' && (<>
+    <rect x="84" y="78" width="150" height="152" rx="16" fill={P} stroke={M} stroke-width="5" /><rect x="64" y="104" width="40" height="126" rx="12" fill="#FFD9D4" stroke={M} stroke-width="5" />
+    <rect x="152" y="38" width="46" height="46" rx="12" fill={C} /><path d="M175 48v26M162 61h26" stroke="#fff" stroke-width="9" stroke-linecap="round" />
+    <rect x="106" y="112" width="30" height="26" rx="6" fill={T} /><rect x="182" y="112" width="30" height="26" rx="6" fill={T} /><rect x="148" y="170" width="44" height="60" rx="10" fill={M} /><circle cx="184" cy="202" r="4" fill={Y} />
+    <g class="float"><path d="M284 70c-24 0-40 18-40 40 0 30 40 66 40 66s40-36 40-66c0-22-16-40-40-40z" fill={M} /><circle cx="284" cy="110" r="14" fill={Y} /></g>
+    <g class="float d2"><circle cx="280" cy="216" r="26" fill={B} /><path d="M264 216h10l5-12 8 24 5-12h10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g>
+  </>)}
+  {name === 'legal' && (<>
+    <rect x="96" y="46" width="150" height="190" rx="16" fill={P} stroke={M} stroke-width="5" />
+    <rect x="116" y="74" width="80" height="10" rx="5" fill={M} /><rect x="116" y="98" width="110" height="8" rx="4" fill="#8B6878" /><rect x="116" y="116" width="96" height="8" rx="4" fill="#8B6878" /><rect x="116" y="134" width="104" height="8" rx="4" fill="#8B6878" />
+    <g class="float"><path d="M262 108l50 18v44c0 32-24 52-50 62-26-10-50-30-50-62v-44z" fill={T} stroke={M} stroke-width="5" stroke-linejoin="round" /><path d="M240 170l16 16 30-34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <circle cx="130" cy="206" r="18" fill={C} /><path d="M122 206l6 6 12-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  </>)}
+  {name === 'work' && (<>
+    <rect x="48" y="60" width="200" height="140" rx="16" fill={P} stroke={M} stroke-width="5" /><rect x="48" y="60" width="200" height="26" rx="16" fill={M} /><circle cx="68" cy="73" r="4.5" fill={Y} /><circle cx="84" cy="73" r="4.5" fill={C} /><circle cx="100" cy="73" r="4.5" fill={T} />
+    <rect x="66" y="104" width="100" height="14" rx="7" fill={M} /><rect x="66" y="126" width="76" height="9" rx="4.500" fill="#8B6878" /><rect x="66" y="152" width="64" height="26" rx="13" fill={C} /><rect x="184" y="100" width="46" height="82" rx="10" fill="#FFD9D4" />
+    <rect x="22" y="206" width="236" height="12" rx="6" fill={M} />
+    <g class="float"><rect x="236" y="96" width="74" height="132" rx="16" fill={P} stroke={M} stroke-width="5" /><rect x="248" y="114" width="50" height="12" rx="6" fill={M} /><rect x="248" y="134" width="38" height="8" rx="4" fill="#8B6878" /><rect x="248" y="154" width="50" height="30" rx="8" fill={T} /><rect x="248" y="194" width="50" height="14" rx="7" fill={Y} /></g>
+  </>)}
+</svg>

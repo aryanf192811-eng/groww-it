@@ -1,7 +1,8 @@
 ---
 import Breadcrumbs from './Breadcrumbs.astro';
-interface Props { kicker?: string; title: string; lede: string; crumbs?: { name: string; href?: string }[]; tone?: 'paper' | 'sand' | 'marigold' }
-const { kicker, title, lede, crumbs = [], tone = 'paper' } = Astro.props;
+import HeroScene from './HeroScene.astro';
+interface Props { kicker?: string; title: string; lede: string; crumbs?: { name: string; href?: string }[]; tone?: 'paper' | 'sand' | 'marigold'; scene?: 'about' | 'pricing' | 'contact' | 'audit' | 'clinics' | 'legal' | 'work' }
+const { kicker, title, lede, crumbs = [], tone = 'sand', scene } = Astro.props;
 ---
 <section class:list={['page-hero', `page-hero--${tone}`]} aria-labelledby="page-h">
   <div class="wrap page-hero-inner">
@@ -13,7 +14,7 @@ const { kicker, title, lede, crumbs = [], tone = 'paper' } = Astro.props;
         <p class="lead">{lede}</p>
         <div class="page-hero-actions"><slot /></div>
       </div>
-      <div class="page-hero-art"><slot name="art" /></div>
+      <div class="page-hero-art"><slot name="art">{scene && <HeroScene name={scene} />}</slot></div>
     </div>
   </div>
 </section>

@@ -2,39 +2,57 @@
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import Gallery from '../../components/Gallery.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { site } from '../../config/site';
-import { gallery } from '../../content/soundrich';
+import previousMobile from '../../assets/soundrich/previous-mobile.png';
+import redesignMobile from '../../assets/soundrich/redesign-mobile.png';
+import redesignPrice from '../../assets/soundrich/redesign-price.png';
+import redesignRanges from '../../assets/soundrich/redesign-ranges.png';
+import redesignTest from '../../assets/soundrich/redesign-test.png';
+import redesignCentre from '../../assets/soundrich/redesign-centre.png';
 import desktop from '../../assets/soundrich/redesign-desktop.png';
 
-const decisions = [
+const shots = {
+  prev: { img: previousMobile, cap: 'Before', before: true, alt: 'The previous Soundrich Hearing website on a phone: contact details above a slideshow and a green heading.' },
+  who: { img: redesignMobile, cap: 'After: who is it for?', alt: 'The redesigned home page: four cards asking who the visitor is looking for help for.' },
+  price: { img: redesignPrice, cap: 'Prices explained', alt: 'The redesigned price page: a plain heading, the starting price per ear and two buttons to call or message on WhatsApp.' },
+  ranges: { img: redesignRanges, cap: 'Per ear and per pair', alt: 'The redesigned price page: price ranges laid out as cards with what each range includes.' },
+  test: { img: redesignTest, cap: 'Online self-check', alt: 'The redesigned online hearing check page: a short explanation, a start button and the number of questions.' },
+  centre: { img: redesignCentre, cap: 'Centre page', alt: 'The redesigned centre page for Dwarka: a photo of the clinic with the address and opening days below.' },
+};
+
+const chapters = [
   {
+    shots: [shots.prev, shots.who], tone: 'c', art: null,
     t: 'Start with who the visitor is helping',
     saw: 'The previous home page opened with a slideshow and a general "why choose us" heading. A person who is worried about a parent or a child had to work out where to go.',
     did: 'The new home page asks one question first and offers four routes: for myself, for my parent, for my child, or I already wear one.',
     why: 'People arrive with different worries. Letting them say which one gets them to the right page in one tap.',
   },
   {
+    shots: [shots.price, shots.ranges], tone: 'y', art: null,
     t: 'Say what the price is, per ear and per pair',
     saw: 'Prices appeared both per ear and per pair, which is easy to misread.',
     did: 'A price page that says what each price covers and how to read it, with a call or WhatsApp button beside it.',
     why: 'A price people can read plainly is easier to trust than one they have to decode.',
   },
   {
+    shots: [], tone: 't', art: 'bar',
     t: 'Keep Call, WhatsApp and Book within reach',
     saw: 'Contact details sat at the very top and scrolled out of sight.',
     did: 'A fixed bar at the bottom of the phone screen with Call, WhatsApp and Book on every page.',
     why: 'On a phone, the thumb works the bottom of the screen. The next step should be there.',
   },
   {
+    shots: [shots.test], tone: 'c', art: null,
     t: 'Offer a short self-check, and say what it is not',
     saw: 'A visitor who is unsure about their hearing may not be ready to book a test.',
     did: 'A two-minute online self-check that says plainly it cannot replace a proper hearing test.',
     why: 'A small first step is easier than a booking, and saying what the check cannot do keeps it honest.',
   },
   {
+    shots: [shots.centre], tone: 'y', art: null,
     t: 'Give each centre its own page',
     saw: 'A patient wants the centre nearest to them, not a list to search through.',
     did: 'A page for each centre with a photo, the address and opening days.',
@@ -54,40 +72,56 @@ const measure = [
   description="How we are redesigning a hearing clinic website around the first question a patient asks. Decisions, screens and what we will measure."
   crumbs={[{ name: 'Our work', href: '/work/soundrich-hearing/' }, { name: 'Soundrich Hearing' }]}
 >
-  <PageHero kicker="Case study · redesign in progress" title="A hearing clinic website, rebuilt around the patient's first question" lede={`${site.client.name} is a hearing clinic in ${site.firstClientCity}. This page shows what we saw, what we changed and why. It has no results, because the redesign has not been measured yet.`} crumbs={[{ name: 'Our work', href: '/work/soundrich-hearing/' }, { name: 'Soundrich Hearing' }]} tone="marigold">
+  <PageHero kicker="Case study · redesign in progress" title="A hearing clinic website, rebuilt around the patient's first question" lede={`${site.client.name} is a hearing clinic in ${site.firstClientCity}. This page shows what we saw, what we changed and why. It has no results, because the redesign has not been measured yet.`} crumbs={[{ name: 'Our work', href: '/work/soundrich-hearing/' }, { name: 'Soundrich Hearing' }]} tone="marigold" scene="work">
     <span class="pill pill--flat">Redesign in progress</span>
     <a class="link" href={site.client.demoUrl} rel="noopener">See the redesign in progress ↗</a>
   </PageHero>
 
-  <section class="section" aria-labelledby="screens-h">
-    <div class="wrap"><div class="sec-head"><h2 class="sec-title" id="screens-h">Before and after, same size</h2><p class="sec-lede">The first phone is the previous site. The rest are the redesign.</p></div></div>
-    <div class="wrap"><Gallery items={gallery} label="Soundrich Hearing before and after screens. Scroll sideways to see more." /></div>
-    <p class="wrap reviewed gallery-note">{site.permission}</p>
+  <section class="wrap section story-intro" aria-labelledby="story-h">
+    <h2 class="sr-only" id="story-h">The story in three lines</h2>
+    <ol class="story-line">
+      <li><span class="story-ico story-ico--c"><Icon name="pin" /></span><b>The clinic</b><span>A hearing clinic with several centres, and visitors who are often worried about a parent or a child.</span></li>
+      <li><span class="story-ico story-ico--y"><Icon name="eye" /></span><b>The problem</b><span>The old site made them hunt for the right page, the price and a way to get in touch.</span></li>
+      <li><span class="story-ico story-ico--t"><Icon name="target" /></span><b>The idea</b><span>Ask one question first, then make every next step one tap away on a phone.</span></li>
+    </ol>
   </section>
 
-  <section class="section sand-section" aria-labelledby="dec-h">
-    <div class="wrap">
-      <div class="sec-head"><h2 class="sec-title" id="dec-h">Five decisions</h2><p class="sec-lede">For each one: the problem, what we changed and why.</p></div>
-      <ol>
-        {decisions.map((d, i) => (
-          <li class="decision">
-            <span class="decision-n">{i + 1}</span>
-            <div>
-              <h3>{d.t}</h3>
-              <dl>
-                <div><dt>The problem</dt><dd>{d.saw}</dd></div>
-                <div><dt>What we changed</dt><dd>{d.did}</dd></div>
-                <div><dt>Why</dt><dd>{d.why}</dd></div>
-              </dl>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  {chapters.map((c, i) => (
+    <section class:list={['chapter', i % 2 === 1 && 'chapter--flip', `chapter--${c.tone}`]} aria-labelledby={`ch-${i}`}>
+      <div class="wrap chapter-grid">
+        <div class="chapter-media">
+          {c.shots.map((sh) => (
+            <figure class="chapter-shot">
+              <div class="phone mini"><div class="phone-screen"><Picture src={sh.img} formats={['avif', 'webp']} widths={[240, 360, 480]} sizes="(min-width: 900px) 220px, 46vw" alt={sh.alt} loading="lazy" decoding="async" /></div></div>
+              <figcaption class:list={[sh.before && 'is-before']}>{sh.cap}</figcaption>
+            </figure>
+          ))}
+          {c.art === 'bar' && (
+            <svg class="chapter-art" viewBox="0 0 220 300" aria-hidden="true" focusable="false">
+              <circle cx="110" cy="130" r="100" fill="#FFB81C" />
+              <rect x="50" y="14" width="120" height="272" rx="24" fill="#FFFDF9" stroke="#4A0D2B" stroke-width="6" />
+              <rect x="64" y="40" width="92" height="52" rx="10" fill="#D9F2EE" /><rect x="64" y="104" width="92" height="12" rx="6" fill="#4A0D2B" /><rect x="64" y="126" width="68" height="9" rx="4.500" fill="#8B6878" /><rect x="64" y="146" width="92" height="40" rx="10" fill="#FFD9D4" />
+              <rect x="58" y="238" width="104" height="38" rx="14" fill="#4A0D2B" />
+              <circle cx="80" cy="257" r="11" fill="#FF6B5E" /><circle cx="110" cy="257" r="11" fill="#1FB5A3" /><circle cx="140" cy="257" r="11" fill="#FFB81C" />
+            </svg>
+          )}
+        </div>
+        <div class="chapter-text">
+          <p class="chapter-tag"><span>{i + 1}</span> Chapter {i + 1} of {chapters.length}</p>
+          <h2 class="chapter-title" id={`ch-${i}`}>{c.t}</h2>
+          <ul class="beats">
+            <li class="beat beat--c"><span class="beat-k">The problem</span><p>{c.saw}</p></li>
+            <li class="beat beat--y"><span class="beat-k">What we changed</span><p>{c.did}</p></li>
+            <li class="beat beat--t"><span class="beat-k">Why it helps</span><p>{c.why}</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  ))}
+  <p class="wrap reviewed gallery-note">{site.permission}</p>
 
   <section class="wrap section" aria-labelledby="desk-h">
-    <div class="sec-head"><h2 class="sec-title" id="desk-h">On a bigger screen</h2><p class="sec-lede">The same ideas on a desktop: the question comes first, and contact stays easy to find.</p></div>
+    <div class="sec-head"><h2 class="sec-title" id="desk-h">And on a bigger screen</h2><p class="sec-lede">The same ideas on a desktop: the question comes first, and contact stays easy to find.</p></div>
     <figure class="evidence">
       <div class="browser-frame"><Picture src={desktop} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 1240px) 1100px, 92vw" alt="The redesigned Soundrich Hearing home page on a desktop screen." loading="lazy" decoding="async" /></div>
       <figcaption>The redesigned home page on desktop.</figcaption>

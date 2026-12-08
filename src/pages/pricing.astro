@@ -2,14 +2,15 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Faq from '../components/Faq.astro';
+import Illustration from '../components/Illustration.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../config/site';
 
 const { prices } = site;
 const plans = [
-  { href: '/services/website-design/', name: 'Website design', price: prices.website, line: 'Up to five pages, mobile-first, with tracking and a handover.' },
-  { href: '/services/local-seo/', name: 'Local SEO', price: prices.localSeo, line: 'Google Business Profile, local pages and listings for one location. Three-month minimum.' },
-  { href: '/services/google-ads/', name: 'Google Ads', price: prices.googleAds, line: 'Search ads you own, for ad spend up to ₹75,000 a month. Flat fee.' },
+  { art: 'website', href: '/services/website-design/', name: 'Website design', price: prices.website, line: 'Up to five pages, mobile-first, with tracking and a handover.' },
+  { art: 'local-seo', href: '/services/local-seo/', name: 'Local SEO', price: prices.localSeo, line: 'Google Business Profile, local pages and listings for one location. Three-month minimum.' },
+  { art: 'google-ads', href: '/services/google-ads/', name: 'Google Ads', price: prices.googleAds, line: 'Search ads you own, for ad spend up to ₹75,000 a month. Flat fee.' },
 ];
 const costs = [
   { t: 'Domain name', d: 'Billed to you at cost, paid to the registrar. The domain is yours.' },
@@ -31,7 +32,7 @@ const faqs = [
   description="Starting prices, what raises the cost, payment stages and ongoing costs. No hidden terms."
   crumbs={[{ name: 'Pricing', href: '/pricing/' }]}
 >
-  <PageHero kicker="Pricing" title="Prices you can read before you talk to us" lede="Starting prices, what changes them and what else you may pay for. The final price is fixed in writing after the free audit." crumbs={[{ name: 'Pricing' }]} tone="marigold">
+  <PageHero kicker="Pricing" title="Prices you can read before you talk to us" lede="Starting prices, what changes them and what else you may pay for. The final price is fixed in writing after the free audit." crumbs={[{ name: 'Pricing' }]} tone="marigold" scene="pricing">
     <p class="reviewed reviewed--on">Last reviewed {site.reviewed}. {site.priceNote}</p>
   </PageHero>
 
@@ -40,6 +41,7 @@ const faqs = [
     <div class="price-table">
       {plans.map((p) => (
         <article class="price-card">
+          <div class="price-art"><Illustration name={p.art} /></div>
           <h3>{p.name}</h3>
           <p class="amount"><span class="sr-only">From </span>From {p.price.from}<small>{p.price.unit}</small></p>
           <p>{p.line}</p>

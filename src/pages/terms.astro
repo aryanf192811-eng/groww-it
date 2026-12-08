@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import { site } from '../config/site';
 ---
 <Base title={`Terms | ${site.name}`} description={`The terms for using this site and for working with ${site.name}.`} crumbs={[{ name: 'Terms', href: '/terms/' }]}>
-  <PageHero title="Terms" lede="Plain-language terms for this site and for working with us." crumbs={[{ name: 'Terms' }]} />
+  <PageHero title="Terms" lede="Plain-language terms for this site and for working with us." crumbs={[{ name: 'Terms' }]} scene="legal" />
   <section class="wrap section">
     <div class="prose">
       <p class="updated">Last updated {site.reviewed}. {site.legalReview}</p>

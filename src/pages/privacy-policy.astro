@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import { site } from '../config/site';
 ---
 <Base title={`Privacy policy | ${site.name}`} description={`What ${site.name} collects when you use this site or send a request, why, and how long we keep it.`} crumbs={[{ name: 'Privacy policy', href: '/privacy-policy/' }]}>
-  <PageHero title="Privacy policy" lede="What we collect, why, where it goes and how to ask us to change or delete it." crumbs={[{ name: 'Privacy policy' }]} />
+  <PageHero title="Privacy policy" lede="What we collect, why, where it goes and how to ask us to change or delete it." crumbs={[{ name: 'Privacy policy' }]} scene="legal" />
   <section class="wrap section">
     <div class="prose">
       <p class="updated">Last updated {site.reviewed}. {site.legalReview}</p>
