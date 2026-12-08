@@ -1,0 +1,17 @@
+---
+import { site } from '../config/site';
+// Mark: a G drawn as a browser window (three dots, a click cursor) layered over a marigold slab, with a clean gap between.
+// The wordmark stays live text in Anek Latin, so it is crisp, selectable and read by screen readers. "It" sits in a marigold tile.
+// dark: for maroon backgrounds (footer) the window turns cream. tags: show the boxed service keywords (decorative, hidden from screen readers).
+const { dark = false, tags = false } = Astro.props;
+const [first, ...rest] = site.name.split('-');
+const body = dark ? '#FFFDF9' : '#4A0D2B';
+const screen = dark ? '#4A0D2B' : '#FFFDF9';
+const gap = dark ? '#4A0D2B' : '#FFFDF9';
+const window = 'M15 3H35A8 8 0 0 1 43 11V18H38V13.5H15.5A3.5 3.5 0 0 0 12 17V32.5A3.5 3.5 0 0 0 15.5 36H38V33H24V25H43V35A8 8 0 0 1 35 43H15A8 8 0 0 1 7 35V11A8 8 0 0 1 15 3Z';
+---
+<svg class="mark" viewBox="0 0 52 52" aria-hidden="true" focusable="false"><g transform="translate(2 2) rotate(-7 24 24)"><rect x="1" y="9" width="36" height="37" rx="8" fill="#FFB81C" /><path d={window} fill={gap} stroke={gap} stroke-width="3.2" stroke-linejoin="round" /><path fill={screen} d="M15.5 13.5H38V36H15.5A3.5 3.5 0 0 1 12 32.5V17A3.5 3.5 0 0 1 15.5 13.5Z" /><path d={window} fill={body} /><g fill={screen}><circle cx="14" cy="8.3" r="1.55" /><circle cx="19" cy="8.3" r="1.55" /><circle cx="24" cy="8.3" r="1.55" /><path transform="translate(26.8 26.2) scale(.64)" d="M0 0V9L2.4 6.9L4 10.4L5.8 9.6L4.2 6.2H7.4Z" /></g></g></svg>
+<span class="brand-text">
+  <span class="brand-name">{first}{rest.length ? <>-<span class="brand-it">{rest.join('-')}</span></> : null}</span>
+  <svg class="swoosh" viewBox="0 0 120 8" aria-hidden="true" focusable="false"><path d="M2 6C30 1 80 0 118 4C80 3 36 5 2 6Z" fill="#FFB81C" /></svg>
+</span>

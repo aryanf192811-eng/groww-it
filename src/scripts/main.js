@@ -63,7 +63,7 @@ function loadGa() {
 }
 const track = (name) => { if (gaOn && window.gtag) window.gtag('event', name); };
 if (gaReady && banner) {
-  if (openBtn) openBtn.hidden = false;
+  if (openBtn) openBtn.closest('[data-consent-wrap]').hidden = false;
   if (store.get() === 'yes') loadGa(); else if (!store.get()) banner.hidden = false;
   $('[data-consent-yes]', banner).addEventListener('click', () => { store.set('yes'); banner.hidden = true; loadGa(); });
   $('[data-consent-no]', banner).addEventListener('click', () => { store.set('no'); banner.hidden = true; });

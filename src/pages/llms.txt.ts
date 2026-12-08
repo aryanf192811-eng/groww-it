@@ -1,0 +1,36 @@
+import { site } from '../config/site';
+import { services } from '../content/services';
+
+// A plain-text map of the site for AI assistants (the llms.txt convention). Built from the same config as the pages,
+// so prices and facts can never disagree with what visitors see.
+const u = (p: string) => `${site.url}${p}`;
+const price = (p: { from: string; unit: string }) => `from ${p.from} ${p.unit}`;
+
+export const GET = () => {
+  const body = `# ${site.name}
+
+> ${site.name} builds fast, mobile-first websites and sets up local search for clinics and local businesses ${site.area}. Founders: ${site.founders.map((f) => f.name).join(' and ')}. We reply to every request within ${site.replyTime}.
+
+## Facts
+- Services and starting prices, before GST: website design ${price(site.prices.website)}; local SEO ${price(site.prices.localSeo)}; Google Ads management ${price(site.prices.googleAds)} (flat fee, ad spend is paid to Google).
+- Who we serve: clinics and local businesses ${site.area}, remotely.
+- Free website audit: send a website, get the top three fixes in priority order within ${site.replyTime}.
+- Ownership: ${site.ownership}
+- What we do not do: promise rankings, leads or patient numbers; write or buy reviews; charge per lead or a share of ad spend.
+- Prices last reviewed ${site.reviewed}.
+
+## Pages
+- [Website design](${u('/services/website-design/')}): ${services['website-design'].description}
+- [Local SEO](${u('/services/local-seo/')}): ${services['local-seo'].description}
+- [Google Ads](${u('/services/google-ads/')}): ${services['google-ads'].description}
+- [Clinics](${u('/industries/clinics/')}): What a clinic website needs, and a summary of the NMC advertising notice dated 6 October 2026.
+- [Pricing](${u('/pricing/')}): Starting prices, other costs and payment terms.
+- [Our work](${u('/work/soundrich-hearing/')}): A real project in progress, with decisions and screens, and no results claimed yet.
+- [Free website audit](${u('/free-audit/')}): Request the audit.
+- [About](${u('/about/')}): The founders and how we work.
+- [Contact](${u('/contact/')}): How to reach us.
+- [Privacy policy](${u('/privacy-policy/')})
+- [Terms](${u('/terms/')})
+`;
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

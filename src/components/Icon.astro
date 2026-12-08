@@ -3,6 +3,7 @@
 interface Props { name: string; size?: number }
 const { name } = Astro.props;
 const paths: Record<string, string> = {
+  growth: '<path d="M14 33l8-8 6 5 8-11"/><path d="M30 19h6v6"/>',
   clock: '<circle cx="24" cy="24" r="10"/><path d="M24 18v6l4 3"/>',
   phone: '<rect x="17" y="11" width="14" height="26" rx="3"/><path d="M22 33h4"/>',
   search: '<circle cx="21" cy="21" r="8"/><path d="M27 27l8 8"/>',

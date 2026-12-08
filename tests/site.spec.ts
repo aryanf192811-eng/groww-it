@@ -177,3 +177,52 @@ for (const w of [390, 1440]) {
     });
   }
 }
+
+// ---------- budgets and assets ----------
+test('every page has a real social image', async ({ page, request }) => {
+  for (const path of all) {
+    await page.goto(path);
+    const img = new URL((await page.locator('meta[property="og:image"]').getAttribute('content'))!).pathname;
+    expect((await request.get(img)).status(), `${path} -> ${img}`).toBe(200);
+  }
+});
+test('JavaScript budget: under 10 KB compressed in total', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const { gzipSync } = await import('node:zlib');
+  const total = readdirSync('dist/_astro').filter((f) => f.endsWith('.js')).reduce((n, f) => n + gzipSync(readFileSync(`dist/_astro/${f}`)).length, 0);
+  expect(total).toBeLessThan(10 * 1024);
+});
+test('homepage first load stays under 500 KB', async ({ page }) => {
+  let bytes = 0;
+  page.on('response', async (r) => { const b = await r.body().catch(() => null); if (b) bytes += b.length; });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  expect(bytes).toBeLessThan(500 * 1024);
+});
+test('pages with an FAQ publish matching FAQPage data', async ({ page }) => {
+  await page.goto('/pricing/');
+  const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t)).find((d) => d['@type'] === 'FAQPage');
+  const visible = await page.locator('.faq-item summary').allTextContents();
+  expect(ld.mainEntity.map((q: { name: string }) => q.name)).toEqual(visible.map((v) => v.trim()));
+});
+
+// ---------- crawl and answer-engine files ----------
+test('robots.txt allows crawlers, closes only /api/ and names the sitemap', async ({ request }) => {
+  const t = await (await request.get('/robots.txt')).text();
+  expect(t).toContain('Sitemap: https://groww-it.com/sitemap-index.xml');
+  for (const bot of ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended']) expect(t).toContain(`User-agent: ${bot}`);
+  expect(t).toContain('Disallow: /api/');
+  expect(t).not.toMatch(/Disallow:\s*\/\s*$/m);
+});
+test('sitemap index and sitemap are valid and list every indexable page', async ({ request }) => {
+  const idx = await (await request.get('/sitemap-index.xml')).text();
+  expect(idx).toContain('<sitemap><loc>https://groww-it.com/sitemap-0.xml</loc>');
+  const map = await (await request.get('/sitemap-0.xml')).text();
+  for (const p of indexable) expect(map).toContain(`<loc>https://groww-it.com${p}</loc>`);
+  expect(map).not.toContain('thank-you');
+});
+test('llms.txt is served as text and its prices match the site config', async ({ request }) => {
+  const r = await request.get('/llms.txt');
+  expect(r.headers()['content-type']).toContain('text/plain');
+  const t = await r.text();
+  expect(t).toContain('₹39,999'); expect(t).toContain('/pricing/'); expect(t).toContain('Founders:');
+});

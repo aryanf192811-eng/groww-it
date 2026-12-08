@@ -1,0 +1,111 @@
+/* Premium layer: soft cards, pill badge, icon tiles. Flat colours, soft shadows only. Loaded last. */
+:root { --shadow: 0 10px 30px -12px #4a0d2b33; --shadow-sm: 0 4px 14px -6px #4a0d2b2e; }
+
+/* header */
+.site-header { box-shadow: 0 1px 0 var(--line), 0 8px 24px -20px #4a0d2b66; }
+
+/* hero */
+.pill { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 6px 16px 6px 8px; border-radius: 100px; background: #fdecc4; font-size: 15px; font-weight: 700; }
+.pill .icon, .pill svg { flex: none; width: 30px; height: 30px; }
+.tagrow { gap: 10px 22px; margin: 26px 0 0; padding: 0; font-size: 16px; }
+.tagrow li, .tagrow li:last-child { display: inline-flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: var(--ink); font-weight: 600; }
+.tagrow svg { flex: none; width: 40px; height: 40px; padding: 6px; border-radius: 12px; background: #fdecc4; box-shadow: var(--shadow-sm); }
+.tagrow svg circle:first-child, .tagrow svg [fill] { fill: none; }
+.auditbox { box-shadow: var(--shadow); border-color: #d9c3cd; }
+.subnote { margin-top: 14px; }
+
+/* strip */
+.strip { padding: 18px 0; }
+.strip-inner span { display: inline-flex; align-items: center; gap: 12px; }
+.strip svg { flex: none; width: 34px; height: 34px; }
+@media (min-width: 900px) { .strip-inner span + span { padding-left: 28px; border-left: 1px solid #ffffff2e; } .strip-inner { justify-content: space-between; } }
+
+/* services as soft cards */
+.services { background: var(--paper); }
+.service-list { display: grid; gap: 16px; border: 0; }
+.service { padding: 22px; border: 0; border-radius: 22px; background: #fff; box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease; }
+.service:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 16px 36px -14px #4a0d2b44; }
+.service-num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #fdecc4; font-size: 14px; }
+.service-art { padding: 10px; border-radius: 16px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+@media (min-width: 900px) {
+  .service { grid-template-columns: 34px 150px 1fr auto 48px; gap: 24px; padding: 18px 26px 18px 20px; }
+  .service-num { grid-column: 1; grid-row: 1; }
+  .service-art { grid-column: 2; grid-row: 1; width: 150px; }
+  .service-text { grid-column: 3; grid-row: 1; }
+  .service-price { grid-column: 4; grid-row: 1; text-align: right; }
+  .service .arrow { grid-column: 5; grid-row: 1; }
+}
+
+/* audit band as a rounded card */
+.band { background: var(--paper); padding: 24px 0; }
+.band-inner { padding: 32px 24px; border-radius: 30px; background: var(--marigold); box-shadow: var(--shadow); }
+@media (min-width: 900px) { .band { padding: 40px 0; } .band-inner { padding: 48px 56px; } }
+.report { box-shadow: var(--shadow); }
+
+/* trust cards */
+.card--paper { border: 0; border-radius: 22px; box-shadow: var(--shadow); }
+.sand-section { background: var(--paper); }
+
+/* process */
+.step { position: relative; }
+@media (min-width: 1100px) {
+  .step { border-left: 0 !important; }
+  .step + .step { padding-left: 16px; }
+  .step-icon { padding: 0; }
+  .process { border: 0; }
+  .step:not(:last-child)::after { content: ''; position: absolute; top: 48px; left: 64px; right: 8px; border-top: 2px dotted #d9a62a; }
+}
+
+/* founders */
+.founders { padding: 64px 0; }
+@media (min-width: 900px) { .founders .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; } .founders h2 { margin: 0; } }
+.founder { padding: 18px; border-radius: 22px; background: #5c1c3b; }
+
+/* faq as cards */
+.faq-item, .faq-item:first-of-type { border: 0; margin-bottom: 12px; border-radius: 16px; background: #fff; box-shadow: var(--shadow-sm); }
+.faq-item summary { padding: 14px 22px; }
+.faq-item p { padding: 0 22px; }
+
+/* audit form card */
+.form-section .form-grid { padding: 32px 22px; border-radius: 30px; background: #fdf0dc; box-shadow: var(--shadow-sm); }
+@media (min-width: 900px) { .form-section .form-grid { padding: 48px 56px; } }
+.form-section .form-grid .field input, .form-section .form-grid .field textarea { background: #fff; }
+.form-section .form-grid--solo { padding: 0; background: none; box-shadow: none; }
+
+/* FAQ: sticky left column */
+.faq { align-items: start; }
+.faq-side { display: grid; gap: 16px; align-content: start; }
+.faq-side h2 { margin: 0; }
+.faq-lead { margin: 0; color: var(--muted); max-width: 380px; }
+.pill-dot { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--marigold); font-weight: 800; }
+.faq-art { width: 100%; max-width: 260px; height: auto; }
+.wa-card { display: grid; grid-template-columns: 52px 1fr; gap: 12px 14px; align-items: center; max-width: 400px; padding: 18px; border: 2px solid #0f7a3e; border-radius: 22px; background: #e6f7ec; box-shadow: 0 12px 30px -14px #0f7a3e88; }
+.wa-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #0f7a3e; color: #fff; }
+.wa-icon svg { width: 30px; height: 30px; }
+.wa-card p { margin: 0; color: var(--ink); font-size: 16px; }
+.btn--wa, .btn--wa-solid { grid-column: 1 / -1; background: #0f7a3e; color: #fff; }
+.btn--wa:hover, .btn--wa-solid:hover { background: #0b5f30; }
+.btn--wa-footer { margin: 0 0 14px; min-height: 52px; font-size: 17px; box-shadow: 0 0 0 3px #ffffff40; }
+@media (min-width: 900px) { .faq-side { position: sticky; top: 104px; } }
+.faq-item[open] { box-shadow: 0 0 0 2px var(--marigold), var(--shadow-sm); }
+.faq-item summary::after { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fdecc4; font-size: 22px; }
+
+/* WhatsApp: our only direct channel, so it is everywhere and unmissable */
+.wa-glyph { flex: none; width: 22px; height: 22px; }
+.btn--wa-outline { background: #0f7a3e; color: #fff; box-shadow: 0 6px 16px -6px #0f7a3e99; }
+.btn--wa-outline:hover { background: #0b5f30; }
+.btn--wa-hero { margin-top: 12px; min-height: 52px; }
+.btn--wa-hero .wa-glyph { width: 26px; height: 26px; }
+.sticky-bar .btn--wa { flex: 1; }
+
+/* alive illustrations: CSS-only motion, off for reduced-motion users */
+.service-art svg .pop { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  .service-art svg .float { animation: art-float 4s ease-in-out infinite; }
+  .service-art svg .pulse { transform-box: fill-box; transform-origin: center; animation: art-pulse 2.4s ease-in-out infinite; }
+  .service-art svg .blink { animation: art-blink 2.4s steps(1) infinite; }
+  .service-art svg .d2 { animation-delay: .8s; } .service-art svg .d3 { animation-delay: 1.6s; }
+  @keyframes art-float { 50% { transform: translateY(-4px); } }
+  @keyframes art-pulse { 50% { transform: scale(1.18); } }
+  @keyframes art-blink { 50% { opacity: .25; } }
+}

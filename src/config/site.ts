@@ -16,6 +16,7 @@ export const site = {
   url: 'https://groww-it.com',
   // The legal line is the only fact we can state today. Replace if a registered entity exists.
   legalLine: 'Groww-It, operated by Ganpati Kumar and Naresh Suthar',
+  taglineKeywords: ['Websites', 'Local Search', 'Business Growth'], // the three services, shown boxed beside the logo
   area: 'across India',
   areaLong: 'We work with businesses across India, remotely.',
   firstClientCity: 'Delhi',

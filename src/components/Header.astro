@@ -1,5 +1,7 @@
 ---
-import { site, logoLetter, auditCta } from '../config/site';
+import Logo from './Logo.astro';
+import WaIcon from './WaIcon.astro';
+import { site, auditCta } from '../config/site';
 const { focus = false } = Astro.props;
 const auditHref = Astro.url.pathname === '/' ? '#audit' : '/free-audit/';
 const links = [
@@ -12,8 +14,7 @@ const links = [
 <header class="site-header" data-header>
   <div class="wrap nav">
     <a class="brand" href="/">
-      <span class="mark" aria-hidden="true">{logoLetter}</span>
-      <span class="brand-name">{site.name}</span>
+      <Logo />
     </a>
     {focus ? (
       <nav class="nav-links nav-links--focus" aria-label="Main"><a href="/contact/">Contact</a></nav>
@@ -21,6 +22,7 @@ const links = [
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>Menu</button>
     <nav id="site-nav" class="nav-links" aria-label="Main">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a class="btn btn--sm btn--wa-outline" href={site.whatsappHref}><WaIcon />WhatsApp</a>
       <a class="btn btn--sm" href={auditHref}>{auditCta} <span aria-hidden="true">↗</span></a>
     </nav>
     </>)}

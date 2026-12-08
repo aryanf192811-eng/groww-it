@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import AuditForm from '../components/AuditForm.astro';
 import StickyBar from '../components/StickyBar.astro';
+import Faq from '../components/Faq.astro';
 import HeroArt from '../components/HeroArt.astro';
+import WaIcon from '../components/WaIcon.astro';
 import Icon from '../components/Icon.astro';
 import Illustration from '../components/Illustration.astro';
 import { site, auditCta } from '../config/site';
@@ -47,6 +49,14 @@ const faqs = [
   { q: 'Will I own my website?', a: 'Yes. Once you have paid for the work, the website, domain, content and accounts are yours.' },
   { q: 'Do you support the site after launch?', a: 'Yes. For 30 days after launch we fix anything we built that breaks, at no charge. After that you can pay per change or take a monthly care plan.' },
   { q: 'Can you guarantee Google rankings?', a: 'No. Nobody outside Google controls its rankings. We can fix technical problems, improve your pages and profile, and show you what changed.' },
+  { q: 'What do I get in the free audit?', a: `The top three fixes for your website or Google profile, in priority order, written by a person. We reply within ${site.replyTime}. There is no charge and no obligation to hire us.` },
+  { q: 'How do we talk to each other?', a: 'On WhatsApp. It is our direct line, so you reach a person, not a ticket queue. Use the WhatsApp button on any page, or send the audit form and we will message you.' },
+  { q: 'Is GST added to the prices?', a: `Yes. ${site.priceNote} You see the full amount in writing before you pay anything.` },
+  { q: 'Do I pay Google for ads, or you?', a: 'You pay Google directly for ad spend, from your own account. Our fee is a flat monthly amount for setting up, running and reporting on the ads. We never take a cut of your ad spend.' },
+  { q: 'I already have a website. Can you improve it?', a: 'Yes. Send it with the audit form and we will tell you what to fix first. Sometimes a few fixes are enough, and we will say so instead of selling you a new site.' },
+  { q: 'Do you work with businesses outside my city?', a: `Yes. We work remotely with businesses ${site.area}, so you do not need to be in the same city as us. Everything happens over WhatsApp, calls and shared documents.` },
+  { q: 'What do you need from me to start?', a: 'Your website or Google profile link, a short description of the problem you want solved, and a WhatsApp number. For a new website we also ask for your photos, services and contact details, and we help you collect them.' },
+  { q: 'What happens to the details I send?', a: 'We use them only to reply to your request. We keep them for up to 12 months and then delete them. Read the privacy policy for the full detail.' },
   { q: 'Do you only work with clinics?', a: `No. Clinics are our focus, but we also work with other local businesses ${site.area}, such as dental practices, physiotherapists, salons and coaching centres.` },
 ];
 ---
@@ -57,15 +67,17 @@ const faqs = [
 >
   <section class="wrap hero" aria-labelledby="hero-h">
     <div>
-      <div class="kicker">Websites and local search for businesses {site.area}</div>
+      <div class="pill"><Icon name="search" />Websites &amp; local search for businesses {site.area}</div>
       <h1 id="hero-h">We build websites that turn <em>searches into calls.</em></h1>
       <p class="lead">For clinics and local businesses that want more people to find them, trust them and get in touch.</p>
-      <form class="auditbox" id="hero-form" action="/free-audit/" method="get" data-hero-form>
+            <form class="auditbox" id="hero-form" action="/free-audit/" method="get" data-hero-form>
         <label class="sr-only" for="hero-site">Your website, for example myclinic.com</label>
         <input id="hero-site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="Your website, e.g. myclinic.com" />
         <button class="btn" type="submit">{auditCta} <span aria-hidden="true">↗</span></button>
       </form>
-      <p class="subnote">No website yet? Send us your Google profile or <a class="link" href={site.whatsappHref}>message us on WhatsApp</a>.</p>
+      <ul class="tagrow" aria-label="What we do">{site.taglineKeywords.map((k, i) => <li><Icon name={['phone', 'pin', 'growth'][i]} />{k}</li>)}</ul>
+      <p class="subnote">No website yet? Send us your Google profile or message us.</p>
+      <a class="btn btn--wa btn--wa-hero" href={site.whatsappHref}><WaIcon />Message us on WhatsApp</a>
     </div>
 
     <div class="heroart"><HeroArt /></div>
@@ -73,9 +85,9 @@ const faqs = [
 
   <div class="strip">
     <div class="wrap strip-inner">
-      <span><b>Websites</b> that load fast</span>
-      <span><b>Google profiles</b> that are complete</span>
-      <span><b>Ads</b> you can track</span>
+      <span><Icon name="phone" /><b>Websites</b> that load fast</span>
+      <span><Icon name="pin" /><b>Google profiles</b> that are complete</span>
+      <span><Icon name="growth" /><b>Ads</b> you can track</span>
     </div>
   </div>
 
@@ -171,19 +183,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="wrap section" aria-labelledby="faq-h">
-    <div class="faq">
-      <h2 id="faq-h">Questions, answered</h2>
-      <div>
-        {faqs.map((f) => (
-          <details class="faq-item">
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Faq items={faqs} />
 
   <AuditForm />
   <StickyBar slot="after" />
