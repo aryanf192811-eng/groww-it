@@ -1,0 +1,220 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import AuditForm from '../components/AuditForm.astro';
+import StickyBar from '../components/StickyBar.astro';
+import Illustration from '../components/Illustration.astro';
+import { site, auditCta } from '../config/site';
+import previousMobile from '../assets/soundrich/previous-mobile.png';
+import redesignMobile from '../assets/soundrich/redesign-mobile.png';
+
+const { prices } = site;
+const services = [
+  {
+    n: '01', art: 'website', href: '/services/website-design/', title: 'Website design',
+    outcome: 'A site that loads fast and makes calling or messaging you the easy next step.',
+    items: 'Mobile-first pages, contact paths, basic SEO, tracking, handover.',
+    price: prices.website,
+  },
+  {
+    n: '02', art: 'local-seo', href: '/services/local-seo/', title: 'Local SEO',
+    outcome: 'More people find your Google profile when they search for what you do nearby.',
+    items: 'Google profile, listings, service pages, call tracking.',
+    price: prices.localSeo,
+  },
+  {
+    n: '03', art: 'google-ads', href: '/services/google-ads/', title: 'Google Ads',
+    outcome: 'Show up for people searching right now, and see which clicks became calls.',
+    items: 'Ads in your own account, a landing page, call tracking, monthly report.',
+    price: prices.googleAds,
+  },
+];
+const checks = ['Mobile experience', 'Page speed', 'Search basics', 'Google Business Profile', 'Contact journey', 'Clarity and trust'];
+const steps = [
+  { t: 'Audit', art: 'audit', you: 'Send us your website.', get: 'The top three fixes, in priority order.' },
+  { t: 'Plan', art: 'plan', you: 'Tell us your goals and budget.', get: 'A written scope and price before any work starts.' },
+  { t: 'Build', art: 'build', you: 'Send your content and approve each page.', get: 'A working site you can review on your phone.' },
+  { t: 'Launch', art: 'launch', you: 'Approve the final version.', get: 'A live site with tracking, redirects from your old site and a handover.' },
+  { t: 'Improve', art: 'improve', you: 'Read a short monthly report.', get: 'The next fixes, based on real calls and messages.' },
+];
+const faqs = [
+  { q: 'How much does a website cost?', a: `Website design starts from ${prices.website.from}, before GST. The price goes up with more pages, online booking or Hindi pages. You get a written price before we start, and the same pricing is on our pricing page.` },
+  { q: 'How long does a project take?', a: 'Most five-page sites take three to four weeks from the day we receive your content. Delays almost always come from waiting for content, not from the build.' },
+  { q: 'Will I own my website?', a: 'Yes. Once you have paid for the work, the website, domain, content and accounts are yours.' },
+  { q: 'Do you support the site after launch?', a: 'Yes. For 30 days after launch we fix anything we built that breaks, at no charge. After that you can pay per change or take a monthly care plan.' },
+  { q: 'Can you guarantee Google rankings?', a: 'No. Nobody outside Google controls its rankings. We can fix technical problems, improve your pages and profile, and show you what changed.' },
+  { q: 'Do you only work with clinics?', a: `No. Clinics are our focus, but we also work with other local businesses ${site.area}, such as dental practices, physiotherapists, salons and coaching centres.` },
+];
+---
+<Base
+  home
+  title={`Websites and local search for clinics and local businesses | ${site.name}`}
+  description={`We build fast websites and set up local search so more people call or WhatsApp you. Get a free website audit from ${site.name}.`}
+>
+  <section class="wrap hero" aria-labelledby="hero-h">
+    <div>
+      <div class="kicker">Websites and local search for businesses {site.area}</div>
+      <h1 id="hero-h">We build websites that turn <em>searches into calls.</em></h1>
+      <p class="lead">For clinics and local businesses that want more people to find them, trust them and get in touch.</p>
+      <form class="auditbox" id="hero-form" action="/free-audit/" method="get" data-hero-form>
+        <label class="sr-only" for="hero-site">Your website, for example myclinic.com</label>
+        <input id="hero-site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="Your website, e.g. myclinic.com" />
+        <button class="btn" type="submit">{auditCta} <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="subnote">No website yet? Send us your Google profile or <a class="link" href={site.whatsappHref}>message us on WhatsApp</a>.</p>
+    </div>
+
+    <figure class="heroart">
+      <div class="sunburst" aria-hidden="true"></div>
+      <div class="stamp">{site.client.name} · redesign in progress</div>
+      <div class="phone" data-phone data-state="previous">
+        <div class="phone-screen">
+          <Picture class="shot-previous" src={previousMobile} formats={['avif', 'webp']} widths={[300, 450, 600]} sizes="(min-width: 1000px) 300px, 290px" alt="The previous Soundrich Hearing website on a phone: contact details above a slideshow and a green heading." loading="eager" decoding="async" />
+          <Picture class="shot-redesign" src={redesignMobile} formats={['avif', 'webp']} widths={[300, 450, 600]} sizes="(min-width: 1000px) 300px, 290px" alt="The redesigned Soundrich Hearing website on a phone: four cards asking who the visitor is looking for help for." loading="eager" decoding="async" fetchpriority="high" />
+          <span class="phone-island" aria-hidden="true"></span>
+        </div>
+        <div class="hero-switch" role="group" aria-label="Soundrich Hearing website version" data-switch>
+          <button type="button" aria-pressed="true" data-view="previous">Previous</button>
+          <button type="button" aria-pressed="false" data-view="redesign">Redesign</button>
+        </div>
+        <p class="sr-only" role="status" data-phone-status></p>
+      </div>
+      <figcaption>{site.client.name} · mobile redesign</figcaption>
+    </figure>
+  </section>
+
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <span><b>Websites</b> that load fast</span>
+      <span><b>Google profiles</b> that are complete</span>
+      <span><b>Ads</b> you can track</span>
+    </div>
+  </div>
+
+  <section class="wrap section" id="work" aria-labelledby="work-h">
+    <div class="section-head">
+      <h2 id="work-h">One project, explained in full</h2>
+      <p>{site.client.name}, a hearing clinic in {site.firstClientCity}. Redesign in progress.</p>
+    </div>
+    <article class="case">
+      <div class="case-copy">
+        <span class="pill">Redesign in progress</span>
+        <h3>A hearing clinic website built around the patient's first question</h3>
+        <p>The previous site showed prices both per ear and per pair. The redesign starts with who the visitor is helping.</p>
+        <ul class="case-list">
+          <li>Four starting routes: for me, my parent, my child, or the aid I already wear</li>
+          <li>A price page that explains per ear and per pair</li>
+          <li>A Call, WhatsApp and Book bar on phones</li>
+        </ul>
+        <a class="btn" href="/work/soundrich-hearing/" data-case-link>Read the case study <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="case-visual">
+        <div class="duo">
+          <figure>
+            <div class="phone mini"><div class="phone-screen"><Picture src={previousMobile} formats={['avif', 'webp']} widths={[240, 360, 480]} sizes="(min-width: 900px) 200px, 40vw" alt="The previous Soundrich Hearing website on a phone: contact details above a slideshow." loading="lazy" decoding="async" /></div></div>
+            <figcaption>Previous</figcaption>
+          </figure>
+          <figure>
+            <div class="phone mini"><div class="phone-screen"><Picture src={redesignMobile} formats={['avif', 'webp']} widths={[240, 360, 480]} sizes="(min-width: 900px) 200px, 40vw" alt="The redesigned Soundrich Hearing website on a phone: four cards asking who the visitor is looking for help for." loading="lazy" decoding="async" /></div></div>
+            <figcaption>Redesign</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section services" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-h">Start with what is costing you customers</h2>
+        <p>Pick the problem you have today.</p>
+      </div>
+      <div class="service-list">
+        {services.map((s) => (
+          <a class="service" href={s.href}>
+            <span class="service-num">{s.n}</span>
+            <span class="service-art"><Illustration name={s.art} /></span>
+            <span class="service-text">
+              <h3>{s.title}</h3>
+              <span class="service-body"><strong>{s.outcome}</strong>{s.items}</span>
+            </span>
+            <span class="service-price">From {s.price.from} <small>{s.price.unit}</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+      <p class="service-note">{site.priceNote} Ad spend is paid to Google, not to us.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="band-h">
+    <div class="wrap band-inner">
+      <div>
+        <h2 id="band-h">Find out what your website is losing</h2>
+        <div class="report" aria-hidden="true">
+          <p class="report-head"><span>Your audit</span><b>Top 3 fixes</b></p>
+          {[1, 2, 3].map((n) => <div class="report-row"><span class="report-n">{n}</span><i class="bar"></i><i class="bar bar--short"></i></div>)}
+          <p class="report-tag">Sample layout</p>
+        </div>
+      </div>
+      <div>
+        <ul class="checklist">{checks.map((c) => <li class="check">{c}</li>)}</ul>
+        <p class="band-get"><b>You get:</b> the top three fixes in priority order, from a person. We reply within {site.replyTime}.</p>
+        <a class="btn" href="#audit">{auditCta} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="process" aria-labelledby="process-h">
+    <div class="section-head">
+      <h2 id="process-h">You will always know what happens next</h2>
+      <p>Five steps. At each one you know what we need and what you get.</p>
+    </div>
+    <ol class="process">
+      {steps.map((s, i) => (
+        <li class="step">
+          <span class="step-icon"><Illustration name={s.art} /></span>
+          <small>0{i + 1}</small>
+          <h3>{s.t}</h3>
+          <p><b>You:</b> {s.you}</p>
+          <p><b>You get:</b> {s.get}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="founders" aria-labelledby="founders-h">
+    <div class="wrap">
+      <h2 id="founders-h">Two founders you can name and message</h2>
+      <div class="founder-grid">
+        {site.founders.map((f) => (
+          <div class="founder">
+            <div class="founder-photo">{f.photoMissing}</div>
+            <div>
+              <h3>{f.name}</h3>
+              <p>{f.role}. {f.bio}</p>
+              <a class="link" href={f.portfolio} rel="noopener">Portfolio ↗</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="faq-h">
+    <div class="faq">
+      <h2 id="faq-h">Questions, answered</h2>
+      <div>
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <AuditForm />
+  <StickyBar slot="after" />
+</Base>

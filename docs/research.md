@@ -214,7 +214,7 @@ Official PDF: <https://nmc.org.in/whats-new/download/1874> (listed on nmc.org.in
 - DPDP Rules 2025 contents and dates.
 - npm `latest` tag for Astro, Astro Fonts API stability, `html_handling` values.
 - Anek Latin and Anek Devanagari licence and axes (believed OFL and variable; the specimen pages need a browser).
-- Cloudflare Email Service daily quota for new accounts, Turnstile pricing, Brevo, MailChimp-style alternatives, SES free tier.
+- Cloudflare Email Service daily quota for new accounts, Turnstile pricing, Brevo and MailChannels status, SES free tier.
 - Mobile rendering and speed of every competitor and studio site.
 - RCI registration A14052.
 - Search result ordering and People Also Ask questions.

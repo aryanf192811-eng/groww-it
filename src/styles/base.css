@@ -1,0 +1,24 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; scroll-padding-bottom: 96px; }
+body { margin: 0; background: var(--paper); color: var(--maroon); font: 400 17px/1.5 var(--font); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+h1, h2, h3, p { margin-top: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+/* One focus ring for everything: ink line plus marigold halo, visible on paper, maroon and marigold. */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--marigold); }
+
+.wrap { width: min(var(--container), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 100; background: var(--maroon); color: #fff; padding: 12px 18px; border-radius: 100px; font-weight: 700; }
+.skip:focus { top: 12px; }
+
+.kicker { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.kicker::before { content: ''; flex: none; width: 28px; height: 3px; background: var(--marigold); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

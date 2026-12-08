@@ -1,0 +1,8 @@
+---
+import { auditCta, site } from '../config/site';
+const auditHref = Astro.url.pathname === '/' ? '#audit' : '/free-audit/';
+---
+<div class="sticky-bar" data-sticky aria-label="Quick actions">
+  <a class="btn btn--sm" href={auditHref}>{auditCta} <span aria-hidden="true">↗</span></a>
+  <a class="link" href={site.whatsappHref}>WhatsApp</a>
+</div>

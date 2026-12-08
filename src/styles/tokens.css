@@ -1,0 +1,17 @@
+:root {
+  --marigold: #ffb81c;
+  --maroon: #4a0d2b;
+  --ink: #27101d;
+  --paper: #fffdf9;
+  --sand: #f6e9d9;
+  --muted: #654052;
+  --line: #eadfe4; /* decorative dividers only */
+  --field-line: #8b6878; /* form borders, 3:1 or better against paper and sand */
+
+  --font: 'Anek Latin Variable', 'Anek Latin', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --radius: 24px;
+  --radius-lg: 30px;
+  --container: 1240px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --tap: 44px;
+}

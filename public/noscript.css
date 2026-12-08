@@ -1,0 +1,6 @@
+/* Loaded only when JavaScript is off (see Base.astro). Pages default to the JS layout. */
+.menu-btn, .hero-switch, .sticky-bar { display: none !important; }
+.site-header .nav { flex-wrap: wrap; padding-block: 12px; }
+.site-header .nav-links { display: flex !important; flex-wrap: wrap; width: 100%; gap: 4px 20px; }
+.shot-previous { opacity: 0 !important; }
+.shot-redesign { opacity: 1 !important; transform: none !important; }

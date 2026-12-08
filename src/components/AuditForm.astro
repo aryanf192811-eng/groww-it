@@ -1,0 +1,38 @@
+---
+import { auditCta, site } from '../config/site';
+---
+<section class="form-section" id="audit" aria-labelledby="audit-h">
+  <div class="wrap form-grid">
+    <div class="form-intro">
+      <div class="kicker">Free website audit</div>
+      <h2 id="audit-h">Send us your website. We'll tell you what to fix first.</h2>
+      <p>You get the top three fixes in priority order, from a person. We reply within {site.replyTime}.</p>
+    </div>
+    <form class="audit-form" id="audit-form" method="post" action="/api/audit" data-audit-form>
+      <div class="field">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" required maxlength="100" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="f-whatsapp">WhatsApp number</label>
+        <input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="98765 43210" />
+      </div>
+      <div class="field field--full">
+        <label for="f-website">Website or Google profile link</label>
+        <input id="f-website" name="website" type="text" inputmode="url" required maxlength="300" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="myclinic.com" aria-describedby="f-website-hint" />
+        <p class="field-hint" id="f-website-hint">No website yet? Type "no website" and add your Google profile link below.</p>
+      </div>
+      <div class="field field--full">
+        <label for="f-problem">What is the biggest problem right now?</label>
+        <textarea id="f-problem" name="problem" required maxlength="1000" placeholder="For example: not enough calls, people can't find us on Google, the site is slow on phones"></textarea>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="f-company">Leave this blank</label>
+        <input id="f-company" name="company" tabindex="-1" autocomplete="off" />
+      </div>
+      <button class="btn" type="submit">{auditCta} <span aria-hidden="true">↗</span></button>
+      <p class="form-privacy">We use your details only to reply to this request. We keep them for up to 12 months. See our <a class="link" href="/privacy-policy/">privacy policy</a>.</p>
+      <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+    </form>
+  </div>
+</section>

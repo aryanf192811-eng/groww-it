@@ -1,0 +1,63 @@
+---
+import '@fontsource-variable/anek-latin/wght.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, isNeeded } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  home?: boolean;
+}
+const { title, description, noindex = false, home = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const have = (v: string) => !isNeeded(v);
+
+const organization = {
+  '@type': 'Organization',
+  '@id': `${site.url}/#org`,
+  name: site.name,
+  url: site.url,
+  areaServed: 'IN',
+  founder: site.founders.map((f) => ({ '@type': 'Person', name: f.name, url: f.portfolio })),
+  ...(have(site.email) && { email: site.email }),
+  ...(have(site.phone) && { telephone: site.phone }),
+  ...(site.social.length && { sameAs: site.social.map((s) => s.url) }),
+};
+const graph = [organization, ...(home ? [{ '@type': 'WebSite', '@id': `${site.url}/#site`, name: site.name, url: `${site.url}/`, publisher: { '@id': `${site.url}/#org` } }] : [])];
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="theme-color" content="#4a0d2b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <noscript><link rel="stylesheet" href="/noscript.css" /></noscript>
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <slot name="after" />
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

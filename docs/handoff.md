@@ -16,6 +16,15 @@ Groww-It should become the agency people in India find first when they search fo
 - A ranking. Google decides rankings and nobody outside it can guarantee one. The brief forbids promising rankings and forbids calling ourselves "best", "leading", "No. 1" or "top". The site, the pitch and the FAQ keep saying so, because that honesty is part of how we win trust. "Number 1" is the goal we work toward privately, and it never appears in copy.
 - Lighthouse is a lab test. A perfect score does not cause a ranking, and it does not prove real-user speed. We report it for what it is.
 
+## Design direction: visual first
+
+The audience scans on a phone, so the site shows before it tells. Rules for every page:
+- **A picture or diagram per idea, then at most two short lines.** Sections that were paragraphs become illustrations, real screens or simple diagrams.
+- **Real evidence over stock.** Real Soundrich screens, side by side at the same size. No stock photos, no fake dashboards, no invented results.
+- **Own illustrations in the brand palette.** Flat marigold, maroon, sand and paper only. Illustrations are decorative (hidden from screen readers) and carry no text smaller than 14px, so they use shapes, not tiny labels.
+- **Content that must be read stays text**: prices, what is included, FAQs, legal. Visuals support it, never replace it.
+- **Every visual earns its bytes.** AVIF/WebP, explicit sizes, lazy-load below the fold. The homepage is 131 KB on first load today against a 500 KB budget.
+
 ## Scoreboard (how we will know)
 
 | Measure | Target | When measured |

@@ -5,22 +5,43 @@ Written for: the project owner. Goals and the 100-score target are in `docs/hand
 
 ---
 
-## 1. Decisions I need at Gate 1
+## 1. Decisions (Gate 1 answered 8 December 2026)
 
-Each has my recommendation. Say "go with your picks" to accept all.
-
-| # | Decision | Recommendation |
+| # | Decision | Outcome |
 |---|---|---|
-| D1 | **Area wording.** The brief's copy says Delhi NCR. Section 0 says India-wide, serving businesses remotely. | Keep "Delhi NCR" in the first-screen label because it matches who we can serve in person and what clinics search. Say "We work with businesses across India, remotely" on About, Contact and the footer. Tell me if you want the reverse. |
-| D2 | **Two founders.** The brief assumes one named founder and one photo. | One founder section with two portraits side by side and one short note per founder. A shared quote is only allowed if you write it. |
-| D3 | **Naresh Suthar's bio.** Section 0 says it should be finalised from his portfolio. | I read both portfolio sites and draft bios from what is public there. You approve each line. No bio goes live unapproved. |
-| D4 | **Email sending.** | Cloudflare Email Service, which sends free to verified addresses only. That fits because we only email you. It is a beta, so the stored copy is the safety net and Resend (free, 100 a day) is the named fallback. Requires your domain on Cloudflare. |
-| D5 | **Storage and retention.** | One D1 table. Delete rows after 12 months with a scheduled job. Say so on the form and in the privacy policy. |
-| D6 | **Hero form with no JavaScript.** A static page cannot read a query string without JavaScript. | Without JS, the hero form opens `/free-audit/` and the visitor types the domain again (nothing personal in any URL). With JS, the domain carries across and focus moves to the next empty field. |
-| D7 | **Reviews on the Local SEO and clinics pages.** NMC clause 3.2 Explanation V restricts RMPs from requesting patient reviews for promotion on social media. | We say we help make it easy for patients to leave a review, never that we solicit or write them, and add "check your professional body's rules". You have a lawyer read it before launch. |
-| D8 | **Pricing structure.** NMC cl. 8.1(viii) bars agency payment linked to referral of individual patients. | All fees are flat monthly or project fees. No per-lead or per-patient pricing, ever. The Google Ads page says so. |
-| D9 | **Framework version.** | Astro 7.4.14 (latest on the GitHub release page, 1 Dec). I confirm the npm tag and install with the official command in Phase 3. |
-| D10 | **Founder-facing wording of the goal.** | "Number 1" stays an internal goal and never appears in copy. |
+| D1 | Area wording | **India-wide, remote.** First-screen label: "Websites and local search for clinics and local businesses across India". Delhi appears only as where our first client is. |
+| D2 | Two founders | **Yes.** One section, two portraits, one short note each. |
+| D3 | Founder bios | I draft both from the portfolio sites. Nothing goes live unapproved. |
+| D4 | Hosting and email | **Cloudflare** (static assets, Worker, Email Service to your verified inbox). Resend is the named fallback. |
+| D5 | Where audit requests are stored | **Google Sheets** (replaces D1). Design in section 5. Rows older than 12 months are deleted by a scheduled job. |
+| D6 | Hero form with no JavaScript | Delegated. **Picked:** opens `/free-audit/`; visitor types the domain again; nothing personal in a URL. With JS the domain carries across. |
+| D7 | Review wording | Delegated. **Picked:** we "help make it easy for patients to leave a review", never solicit or write reviews, and add "check your professional body's rules". Lawyer reads it before launch. |
+| D8 | Pricing structure | Delegated. **Picked:** flat fees only, no per-lead or per-patient pricing (NMC cl. 8.1(viii)). Prices in section 1.1. |
+| D9 | Framework | Astro 7.x, confirmed with the official install command in Phase 3. |
+| D10 | "Number 1" | Internal goal only. Never in copy. |
+| D11 | Soundrich | You confirmed permission. I will use the name and real screenshots. The launch checklist keeps a line to store the written confirmation. The page stays "Redesign in progress" with no results. |
+| D12 | Business name | **Groww-It** stays (brief, Section 0). Risk and next step in section 1.2. |
+
+### 1.1 Starting prices (my picks from the competitor data)
+
+Sources: published prices on Gujjoma, DigiStreet, Ichelon (market bands), Codingclave, Himalayan IT Solutions, ColorWhistle, Gaurav Tiwari (helper-read pages, 8 December 2026; some DigiStreet and Ichelon figures came from summaries and are marked unconfirmed in the research notes).
+
+| Service | What the market publishes | Our starting price | Why |
+|---|---|---|---|
+| Website design (one-time) | Basic sites ₹15,000–₹30,000. Brochure median about ₹40,000–₹45,000. Clinic sites with booking ₹90,000–₹2,50,000. Nothing published in between. | **From ₹39,999** | Five-page, mobile-first clinic or local-business site with tracking and handover. Booking, Hindi pages and more pages raise it. Sits in the empty gap between cheap templates and booking-site prices. |
+| Local SEO and Google Business Profile (monthly) | ₹10,000 (Codingclave), ₹18,000 (Gaurav Tiwari), bundled ₹29,999 (Gujjoma) | **From ₹12,999 a month** | One location, one city. Three-month minimum, then month to month. Priced above the cheapest and well below the healthcare bundles. |
+| Google Ads management (monthly) | ₹10,000–₹15,000 flat (Codingclave), about ₹20,000 median, percentage-of-spend at larger agencies | **From ₹14,999 a month** | Flat fee for ad spend up to ₹75,000 a month. Never a percentage of spend. Ad spend is paid to Google separately. |
+
+All prices are before GST. GST is added where it applies. These are my proposals from public data, not market proof that they will win work. Change them in one place (`src/config/site.ts`). Real quotes may still differ by project.
+
+### 1.2 Business name
+
+The brand name is Groww-It, as in your brief. Facts I checked:
+- Groww (groww.in) describes itself as India's largest stockbroker by active users. Its terms say its marks may not be used without consent. I found nothing about trademark disputes, but I could not search the trademark register or the web for other "Growwit" businesses.
+- The domain `groww-it.com` did not resolve when checked, which does not tell us whether it is registered.
+- Spoken, "Groww-It" sounds like "Grow it" and the hyphen is dropped by many people, so it collapses to "Growwit". The "-It" can also read as "IT".
+
+**Next step for you (about 15 minutes):** search "GROWW" and "GROWWIT" on the IP India trademark search in classes 35 and 42, and confirm you own `groww-it.com`. If either goes badly, the name lives in one config file and the change is one edit. Until then the legal line in the privacy policy and terms reads "Groww-It, operated by Ganpati Kumar and Naresh Suthar", which is the only fact I can state.
 
 ---
 
@@ -117,7 +138,7 @@ Thank-you (`noindex`, what happens next, when to expect a reply), Privacy policy
 | Images | `astro:assets`, AVIF and WebP, explicit width and height |
 | Fonts | Astro Fonts API (or a local file) → self-hosted WOFF2, subset, `font-display: swap`, `size-adjust` fallback, preload the main weight only if testing shows it helps |
 | Hosting | Cloudflare Workers static assets, `wrangler.jsonc`, `run_worker_first: ["/api/*"]` |
-| Form | Worker at `/api/audit`; D1 for storage; Email Service binding to send |
+| Form | Worker at `/api/audit`; Google Sheet (service account, Sheets API) for storage; Email Service binding to notify |
 | Tests | Playwright, `@axe-core/playwright`, Lighthouse CLI |
 | Headers | `public/_headers` for pages. The Worker sets its own headers on `/api/audit` because `_headers` does not apply to Worker responses. |
 | Config | All business facts in `src/config/site.ts`. Nothing else holds a name, price, phone or email. |
@@ -128,9 +149,9 @@ Lighthouse note: SEO 100 needs an indexable page, so the 100-score runs use a bu
 1. Browser posts a form (JS fetch, or a normal POST with 303 redirect when JS is off) to `/api/audit`.
 2. Worker checks: `Origin` is our domain, method is POST, body size under 8 KB, only the expected fields, honeypot empty, Rate Limiting binding allows (key from a hash of IP plus a daily salt, not the raw IP).
 3. Worker validates again: name 1–100 characters, WhatsApp number accepted as Indian (spaces, `0`, `+91`) or valid international, website accepts bare domains, Google Maps links or "I don't have a website", problem text up to 1,000 characters. Adds `https://` to bare domains. **Never fetches the submitted URL.**
-4. Worker writes one row to D1 (`id`, `created_at`, fields, `email_status`).
-5. Only after the write succeeds, it sends the email through the binding and updates `email_status`. If sending fails the row stays, the visitor still sees success, and a scheduled job retries and also deletes rows older than 12 months.
-6. Worker returns 303 to `/thank-you/` (or JSON for JS). If storage fails, the visitor keeps their text and sees a WhatsApp fallback.
+4. Worker appends one row to a private Google Sheet through the **Sheets API v4 with a service account**: it signs a short-lived JWT with the key held in a Worker secret, exchanges it for a token, and calls `values.append` with `valueInputOption=RAW`. RAW matters: Google's docs say RAW stores `=1+2` as text, so a visitor cannot plant a formula in the sheet. The sheet is shared only with the service account and with you. There is no public endpoint to guess. (Apps Script was the alternative. I chose the service account because it exposes no public URL.)
+5. After the append succeeds the Worker emails you through the Cloudflare binding as a notification. If the email fails the row is still safe and the visitor still sees success. If the Sheet append fails but the email goes out, the email holds the full request, so nothing is lost. The visitor sees success only when at least one of the two worked. If both fail the visitor keeps their text and gets a WhatsApp fallback.
+6. A scheduled Worker (daily) deletes rows older than 12 months using `batchUpdate` with a delete-dimension request. Write quotas are 60 a minute per user, which is far above our traffic. Worker returns 303 to `/thank-you/` (or JSON for JS).
 7. All output in the email is escaped. Analytics receives only the event name, never names, numbers, text or submitted URLs. `audit_submit` fires only after step 5's storage confirmation.
 
 Email choice: Cloudflare Email Service (D4). Tested with a **mock sender** until you provide the domain and credentials. Test reports will say which parts used the mock. Secrets go in Worker secrets and `.dev.vars.example` lists the names only.
@@ -178,30 +199,21 @@ Security: strict CSP allowing our own origin, the GA4 hosts and nothing else; `R
 
 ---
 
-## 8. Missing facts (one list)
+## 8. Still needed from you (after the 8 December answers)
 
-1. Official business phone number.
-2. Official business WhatsApp number.
-3. Public business email.
-4. Email that receives audit requests.
-5. Working hours.
-6. Confirm "reply within 2 working days" is realistic.
-7. Starting price for website design.
-8. Starting monthly price for Local SEO.
-9. Starting monthly price for Google Ads management.
-10. Whether prices are before or after GST, and whether you charge GST.
-11. Confirm the ownership statement: "Yes. Once you have paid for the work, the website, domain, content and accounts are yours."
-12. Founder portraits for Ganpati Kumar and Naresh Suthar.
-13. Approval to draft founder bios from the two portfolio sites, plus anything else you want said.
-14. Instagram, LinkedIn and any other official profile URLs.
-15. **Written permission from Soundrich Hearing** to use their name, screenshots and case study, and whether the redesign has launched.
-16. Whether we ran Soundrich's Google Ads (if not, the Ads page uses no Soundrich evidence).
-17. Which Soundrich facts are current: hours (6:00 PM vs 7:30 PM), phone numbers, centres, who the named audiologist is.
-18. Legal name of the business for the privacy policy and terms, and a contact for data requests.
-19. Confirm 12-month retention for audit requests.
-20. Whether `groww-it.com` is, or can be, on Cloudflare, and whether I may set up the account later (I will not create one without your yes).
-21. A street address, only if you want one in the structured data and footer.
-22. Google Analytics 4 and Search Console details, when ready.
-23. Final answer on D1 (Delhi NCR versus India-wide first-screen wording).
-24. A reader for the Hindi copy.
-25. Whether you want more agencies researched (I read five, the brief asks for six to eight).
+Closed: area wording, founders section, Cloudflare, Sheets, prices, Soundrich permission, business name, GST wording.
+
+1. Business phone, WhatsApp number and public email (you said you will send these), plus the inbox for audit requests.
+2. Working hours, and confirm "reply within 2 working days".
+3. Confirm the ownership sentence: "Yes. Once you have paid for the work, the website, domain, content and accounts are yours."
+4. Both founder portraits, and approval of the bios I draft from your portfolios.
+5. Instagram, LinkedIn and other official profile URLs.
+6. Soundrich: where the written permission is kept, whether the redesign has launched, whether we ran its Google Ads, and which facts are current (hours 6:00 PM vs 7:30 PM, phone numbers, centres, the named audiologist).
+7. A Google account for the Sheet, and a Google Cloud service account key (I will guide you step by step when we reach Phase 5).
+8. `groww-it.com` on Cloudflare DNS, and the trademark check in 1.2.
+9. A street address, only if you want one in structured data and the footer.
+10. A reader for the Hindi copy.
+11. A lawyer to read the privacy policy, terms and clinics page before launch.
+12. Whether you want more agencies researched (I read five, the brief asks for six to eight).
+
+Until items 1 to 5 arrive, the site carries `[[NEEDED: …]]` markers and `check:launch` fails, as the brief requires.

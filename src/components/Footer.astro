@@ -1,0 +1,53 @@
+---
+import { site, logoLetter, auditCta, isNeeded } from '../config/site';
+const auditHref = Astro.url.pathname === '/' ? '#audit' : '/free-audit/';
+const services = [
+  { href: '/services/website-design/', label: 'Website design' },
+  { href: '/services/local-seo/', label: 'Local SEO' },
+  { href: '/services/google-ads/', label: 'Google Ads' },
+  { href: '/industries/clinics/', label: 'For clinics' },
+];
+const company = [
+  { href: '/work/soundrich-hearing/', label: 'Soundrich Hearing case study' },
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/" aria-label={`${site.name} home`}>
+          <span class="mark" aria-hidden="true">{logoLetter}</span>
+          <span class="brand-name">{site.name}</span>
+        </a>
+        <p class="footer-blurb">Websites and local search for clinics and local businesses.</p>
+        <p>{site.areaLong}</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>{services.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>{company.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Talk to us</h2>
+        <p><a href={site.phoneHref}>{site.phone}</a></p>
+        <p><a href={site.whatsappHref}>WhatsApp: {site.whatsapp}</a></p>
+        <p><a href={site.emailHref}>{site.email}</a></p>
+        <p>{site.hours}</p>
+        <p>We reply within {site.replyTime}.</p>
+        <p><a class="btn btn--light btn--sm" href={auditHref}>{auditCta}</a></p>
+      </div>
+    </div>
+    <p class="footer-legal">
+      © {new Date().getFullYear()} {site.legalLine}.{' '}
+      <a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a>
+      {site.social.length === 0 && <span> · {site.socialMissing}</span>}
+      {site.social.map((s) => <span> · <a href={s.url} rel="me noopener">{s.label}</a></span>)}
+    </p>
+  </div>
+</footer>
