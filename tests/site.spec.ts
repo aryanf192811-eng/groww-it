@@ -66,7 +66,8 @@ test('unknown address shows our 404 page', async ({ page }) => {
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
 });
 
-test('keyboard: skip link is the first stop and works', async ({ page }) => {
+test('keyboard: skip link is the first stop and works', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'WebKit does not Tab to links by default (Safari setting), so this cannot be checked there');
   await page.goto('/pricing/');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused();
