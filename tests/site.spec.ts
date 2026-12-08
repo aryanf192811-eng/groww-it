@@ -1,0 +1,178 @@
+import { test, expect, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import AxeBuilder from '@axe-core/playwright';
+
+const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
+const indexable = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+const all = [...indexable, '/thank-you/'];
+
+test('sitemap lists every indexable page and nothing else', () => {
+  expect(indexable.length).toBe(12);
+  expect(indexable).not.toContain('/thank-you/');
+});
+
+test.describe('every page', () => {
+  const titles = new Map<string, string>();
+  for (const path of all) {
+    test(`${path}: metadata, one h1, canonical, structured data, no errors`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+      const res = await page.goto(path);
+      expect(res!.status()).toBe(200);
+      await expect(page.locator('h1')).toHaveCount(1);
+      const title = await page.title();
+      expect(title.length).toBeGreaterThan(10); expect(title.length).toBeLessThanOrEqual(65);
+      expect(titles.get(title), `duplicate title ${title}`).toBeUndefined(); titles.set(title, path);
+      const desc = await page.locator('meta[name=description]').getAttribute('content');
+      expect(desc!.length).toBeGreaterThan(40); expect(desc!.length).toBeLessThanOrEqual(165);
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `https://groww-it.com${path}`);
+      expect(await page.locator('html').getAttribute('lang')).toBe('en-IN');
+      const robots = await page.locator('meta[name=robots]').count();
+      expect(robots).toBe(path === '/thank-you/' ? 1 : 0);
+      for (const raw of await page.locator('script[type="application/ld+json"]').allTextContents()) {
+        const data = JSON.parse(raw);
+        expect(data['@context']).toBe('https://schema.org');
+        expect(JSON.stringify(data)).not.toMatch(/aggregateRating|review"|ratingValue/);
+      }
+      for (const img of await page.locator('img').all()) expect(await img.getAttribute('alt')).not.toBeNull();
+      expect(errors).toEqual([]);
+    });
+  }
+});
+
+test('every internal link resolves (no 404s, no redirect chains)', async ({ page, request }) => {
+  const hrefs = new Set<string>();
+  for (const path of all) {
+    await page.goto(path);
+    for (const h of await page.locator('a[href]').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href')!))) {
+      if (h.startsWith('/') && !h.startsWith('//')) hrefs.add(h.split('#')[0] || '/');
+    }
+  }
+  for (const h of hrefs) {
+    const r = await request.get(h, { maxRedirects: 0 });
+    expect([200], `${h} -> ${r.status()}`).toContain(r.status());
+  }
+});
+
+test('old paths redirect once to real pages', async () => {
+  const sw = readFileSync('public/_redirects', 'utf8');
+  for (const [from, to] of [['/services', '/#services'], ['/work', '/work/soundrich-hearing/'], ['/industries', '/industries/clinics/']]) expect(sw).toContain(`${from} ${to} 301`);
+});
+
+test('unknown address shows our 404 page', async ({ page }) => {
+  await page.goto('/404.html');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('That page is not here');
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
+});
+
+test('keyboard: skip link is the first stop and works', async ({ page }) => {
+  await page.goto('/pricing/');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#main$/);
+});
+
+test('header stays on screen while scrolling', async ({ page }) => {
+  await page.goto('/pricing/');
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  expect((await page.locator('.site-header').boundingBox())!.y).toBe(0);
+});
+
+test('Soundrich appears only on its own case study', async ({ request }) => {
+  for (const path of all.filter((p) => !p.startsWith('/work/'))) {
+    const html = await (await request.get(path)).text();
+    expect(html.toLowerCase(), path).not.toContain('soundrich hearing');
+  }
+});
+
+test('no banned claims anywhere', async ({ request }) => {
+  const banned = /\b(best|leading|no\.? ?1|number one|top-rated|guaranteed? (rank|result|lead))\b/i;
+  for (const path of all) {
+    const html = (await (await request.get(path)).text()).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
+    const hits = html.match(new RegExp(banned.source, 'gi')) ?? [];
+    // Allowed only where we quote or reject the words (clinics rules list, FAQs that say we cannot promise).
+    const ok = path === '/industries/clinics/' || /faq|about|pricing|services|free-audit|terms|privacy/.test(path);
+    if (!ok) expect(hits, path).toEqual([]);
+  }
+});
+
+// ---------- form ----------
+async function fill(page: Page) {
+  await page.getByLabel('Your name').fill('Dr Rao');
+  await page.getByLabel('WhatsApp number').fill('98765 43210');
+  await page.getByLabel('Website or Google profile link').fill('myclinic.com');
+  await page.getByLabel('What is the biggest problem right now?').fill('Few calls');
+}
+test('form: success posts the fields and goes to the thank-you page', async ({ page }) => {
+  let body = '';
+  await page.route('**/api/audit', async (r) => { body = r.request().postData() ?? ''; await r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
+  await page.goto('/free-audit/');
+  await fill(page);
+  await page.getByRole('button', { name: /Get a free website audit/ }).click();
+  await expect(page).toHaveURL(/\/thank-you\/$/);
+  expect(body).toContain('website=myclinic.com'); expect(body).toContain('company=');
+});
+test('form: field errors appear beside the fields, focus moves, text is kept', async ({ page }) => {
+  await page.route('**/api/audit', (r) => r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, message: 'Please check the highlighted fields.', errors: { whatsapp: 'Please enter a WhatsApp number, for example 98765 43210.' } }) }));
+  await page.goto('/free-audit/');
+  await fill(page);
+  await page.getByRole('button', { name: /Get a free website audit/ }).click();
+  const wa = page.getByLabel('WhatsApp number');
+  await expect(wa).toHaveAttribute('aria-invalid', 'true');
+  await expect(wa).toBeFocused();
+  await expect(page.locator('#err-whatsapp')).toBeVisible();
+  await expect(page.getByLabel('Your name')).toHaveValue('Dr Rao');
+});
+test('form: when saving fails the visitor keeps their text and is offered WhatsApp', async ({ page }) => {
+  await page.route('**/api/audit', (r) => r.fulfill({ status: 502, contentType: 'application/json', body: '{"ok":false,"message":"We could not save your request. Please message us on WhatsApp instead."}' }));
+  await page.goto('/free-audit/');
+  await fill(page);
+  await page.getByRole('button', { name: /Get a free website audit/ }).click();
+  await expect(page.locator('[data-form-status]')).toContainText('WhatsApp');
+  await expect(page.getByLabel('What is the biggest problem right now?')).toHaveValue('Few calls');
+});
+test('form: without JavaScript it is a normal POST to /api/audit', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto('/free-audit/');
+  await expect(page.locator('form#audit-form')).toHaveAttribute('method', 'post');
+  await expect(page.locator('form#audit-form')).toHaveAttribute('action', '/api/audit');
+  await ctx.close();
+});
+
+// ---------- consent ----------
+test('analytics: nothing loads before consent, and only after "yes"', async ({ page }) => {
+  const gtm: string[] = [];
+  await page.route('**/*', async (r) => {
+    const u = r.request().url();
+    if (u.includes('googletagmanager.com')) { gtm.push(u); return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }); }
+    if (r.request().resourceType() === 'document') { const res = await r.fetch(); return r.fulfill({ response: res, body: (await res.text()).replace(/content="\[\[NEEDED: Google Analytics[^"]*"/, 'content="G-TEST123456"') }); }
+    return r.continue();
+  });
+  await page.goto('/');
+  await expect(page.locator('[data-consent]')).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(gtm).toEqual([]);
+  await page.getByRole('button', { name: 'Yes, count my visit' }).click();
+  await expect.poll(() => gtm.length).toBeGreaterThan(0);
+  await page.reload();
+  await expect(page.locator('[data-consent]')).toBeHidden(); // choice remembered
+});
+test('analytics: without a measurement ID there is no banner and no script', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-consent]')).toBeHidden();
+});
+
+// ---------- accessibility ----------
+for (const w of [390, 1440]) {
+  for (const path of all) {
+    test(`axe: ${path} @${w}`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.goto(path);
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`)).toEqual([]);
+    });
+  }
+}

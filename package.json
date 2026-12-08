@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "test:worker": "node --test tests/worker/audit.test.ts",
     "check:launch": "node scripts/check-launch.mjs",
     "shots": "node scripts/shots.mjs"
   },
@@ -18,6 +19,7 @@
     "astro": "^7.4.14"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2"
   }
 }

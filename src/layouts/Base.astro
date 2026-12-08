@@ -54,6 +54,7 @@ const graph = [organization, ...breadcrumb, ...schema, ...(home ? [{ '@type': 'W
     <meta property="og:image" content={new URL(ogImage, site.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#4a0d2b" />
+    <meta name="ga4-id" content={site.ga4} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <noscript><link rel="stylesheet" href="/noscript.css" /></noscript>
     <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
@@ -64,6 +65,13 @@ const graph = [organization, ...breadcrumb, ...schema, ...(home ? [{ '@type': 'W
     <main id="main"><slot /></main>
     <Footer />
     <slot name="after" />
+    <div class="consent" data-consent role="region" aria-label="Analytics choice" hidden>
+      <p>May we use Google Analytics to count visits and button taps? It stays off unless you say yes, and it never sees what you type in a form.</p>
+      <div class="consent-actions">
+        <button class="btn btn--sm" type="button" data-consent-yes>Yes, count my visit</button>
+        <button class="btn btn--sm btn--ghost" type="button" data-consent-no>No thanks</button>
+      </div>
+    </div>
     <script>
       import '../scripts/main.js';
     </script>

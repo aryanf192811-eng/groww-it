@@ -46,6 +46,8 @@ export const site = {
   legalReview: needed('lawyer review of this page before launch'),
   permission: needed('Soundrich Hearing written permission, stored'),
 
+  ga4: needed('Google Analytics 4 measurement ID (G-XXXXXXXXXX)'),
+
   social: [] as { label: string; url: string }[], // add Instagram / LinkedIn here when supplied
   socialMissing: needed('official Instagram and LinkedIn links'),
 

@@ -1,0 +1,10 @@
+# Copy to .dev.vars for local testing (npm run worker:dev). Never commit .dev.vars.
+# Production values are set as Worker secrets: wrangler secret put NAME
+MOCK=1
+ALLOWED_ORIGINS=http://localhost:8787
+SALT=any-long-random-string
+NOTIFY_TO=you@example.com
+MAIL_FROM=audit@groww-it.com
+SHEET_ID=the-google-sheet-id
+GOOGLE_SA_EMAIL=service-account@project.iam.gserviceaccount.com
+GOOGLE_SA_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"

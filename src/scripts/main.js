@@ -44,3 +44,74 @@ if (bar && hero && full && 'IntersectionObserver' in window) {
   document.addEventListener('focusin', (e) => { typing = e.target.matches('input, textarea'); update(); });
   document.addEventListener('focusout', () => { typing = false; update(); });
 }
+
+// ---------- Analytics: nothing loads until the visitor says yes ----------
+const gaId = document.querySelector('meta[name=ga4-id]')?.content ?? '';
+const gaReady = /^G-[A-Z0-9]+$/.test(gaId);
+const store = { get: () => { try { return localStorage.getItem('analytics'); } catch { return null; } }, set: (v) => { try { localStorage.setItem('analytics', v); } catch {} } };
+const banner = $('[data-consent]');
+const openBtn = $('[data-consent-open]');
+let gaOn = false;
+function loadGa() {
+  if (gaOn || !gaReady) return;
+  gaOn = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  const s = document.createElement('script'); s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`; document.head.append(s);
+}
+const track = (name) => { if (gaOn && window.gtag) window.gtag('event', name); };
+if (gaReady && banner) {
+  if (openBtn) openBtn.hidden = false;
+  if (store.get() === 'yes') loadGa(); else if (!store.get()) banner.hidden = false;
+  $('[data-consent-yes]', banner).addEventListener('click', () => { store.set('yes'); banner.hidden = true; loadGa(); });
+  $('[data-consent-no]', banner).addEventListener('click', () => { store.set('no'); banner.hidden = true; });
+  openBtn?.addEventListener('click', () => { banner.hidden = false; $('[data-consent-yes]', banner).focus(); });
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a');
+  if (!a) return;
+  if (a.href.includes('wa.me')) track('whatsapp_click');
+  else if (a.href.startsWith('tel:')) track('call_click');
+});
+if (location.pathname.startsWith('/work/')) track('case_study_view');
+
+// ---------- Audit form: send with fetch, show errors beside the fields, never lose what was typed ----------
+if (full) {
+  const status = $('[data-form-status]', full);
+  const submit = $('button[type=submit]', full);
+  let started = false;
+  full.addEventListener('focusin', () => { if (!started) { started = true; track('audit_start'); } });
+  const clear = () => full.querySelectorAll('[aria-invalid]').forEach((f) => { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-errormessage'); });
+  const showErrors = (errors) => {
+    let first;
+    for (const [name, msg] of Object.entries(errors)) {
+      const input = $(`[name=${name}]`, full); if (!input) continue;
+      input.setAttribute('aria-invalid', 'true');
+      let p = $(`#err-${name}`, full);
+      if (!p) { p = document.createElement('p'); p.id = `err-${name}`; p.className = 'field-error'; input.closest('.field').append(p); }
+      p.textContent = msg; input.setAttribute('aria-errormessage', p.id);
+      first ??= input;
+    }
+    first?.focus();
+  };
+  full.addEventListener('input', (e) => { e.target.removeAttribute?.('aria-invalid'); $(`#err-${e.target.name}`, full)?.remove(); });
+  full.addEventListener('submit', async (e) => {
+    if (!window.fetch) return; // falls back to the normal form post
+    e.preventDefault();
+    clear(); full.querySelectorAll('.field-error').forEach((p) => p.remove());
+    status.textContent = 'Sending…'; submit.setAttribute('aria-busy', 'true');
+    try {
+      const res = await fetch(full.action, { method: 'POST', headers: { accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(full)) });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) { track('audit_submit'); status.textContent = 'Sent. Taking you to the next step…'; location.assign('/thank-you/'); return; }
+      status.textContent = data.message || 'Something went wrong. Your text is still here.';
+      if (data.errors) showErrors(data.errors);
+      else { const wa = document.querySelector('a[href*="wa.me"]'); if (wa) { status.append(' ', Object.assign(document.createElement('a'), { href: wa.href, className: 'link', textContent: 'Message us on WhatsApp' })); } }
+    } catch {
+      status.textContent = 'We could not reach the server. Your text is still here. Please try again.';
+    }
+    submit.removeAttribute('aria-busy');
+  });
+}

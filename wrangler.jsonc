@@ -1,0 +1,18 @@
+{
+  "name": "groww-it",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "triggers": { "crons": ["17 3 * * *"] },
+  "send_email": [{ "name": "EMAIL" }],
+  "ratelimits": [{ "name": "RATE", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } }],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://groww-it.com,https://www.groww-it.com",
+    "SHEET_TAB": "Requests"
+  }
+}
