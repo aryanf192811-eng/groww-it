@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site, auditCta } from '../../config/site';
+import { relatedLinks } from '../../content/services';
+
+const needs = [
+  { icon: 'phone', t: 'Easy ways to book', d: 'A call button, a WhatsApp button and a booking request, within a thumb\'s reach on every page.' },
+  { icon: 'users', t: 'Clear doctor and service pages', d: 'Who the doctors are, what each service is, in words a patient uses.' },
+  { icon: 'pin', t: 'Locations and hours that are right', d: 'One place to keep addresses, maps and opening hours correct.' },
+  { icon: 'language', t: 'Pages in the language patients speak', d: 'Hindi or another language where it helps. A native reader checks it before launch.' },
+  { icon: 'eye', t: 'Easy for older patients', d: 'Large readable text, strong contrast and big buttons.' },
+  { icon: 'lock', t: 'Patient privacy by default', d: 'Forms ask for the minimum. We keep patient details out of analytics.' },
+];
+const leaveOut = [
+  'Before-and-after photos and success stories',
+  'Testimonials we write or arrange for you',
+  '"Best", "No. 1", "leading", "top" and other superlatives',
+  'Fear-based messages or unneeded-procedure offers',
+  'Free-consultation or discount offers aimed at patients',
+  'AI-made patient stories or endorsements',
+];
+const rules = [
+  { t: 'No superlatives', d: 'Comparative claims such as "best", "No. 1", "leading", "most trusted" or "top" are listed as prohibited unless they can be objectively verified.' },
+  { t: 'Reviews and testimonials', d: 'The notice bars soliciting, buying or manipulating reviews, ratings or testimonials, and says a doctor shall not request or share patient testimonials for promotion on social media.' },
+  { t: 'Before-and-after photos', d: 'Before-and-after photos and success stories are listed as prohibited. Patient consent does not make them allowed.' },
+  { t: 'AI-made content', d: 'AI-generated promotional campaigns for commercial interest are prohibited. Permitted AI content must carry an explicit AI source mark. AI cannot create a synthetic patient testimonial.' },
+  { t: 'Patient privacy', d: 'No identifiable patient information may be published.' },
+  { t: 'Agencies do not remove responsibility', d: 'Publishing through an agency does not absolve a doctor or hospital from content they authorised.' },
+];
+const faqs = [
+  { q: 'Do these rules apply to every clinic?', a: 'The notice covers registered medical practitioners and hospitals. It does not mention audiologists, dentists or other professionals, who may fall under a different council and different rules. Ask your own professional body.' },
+  { q: 'Can you make my website compliant?', a: 'No one can certify that for you, and we do not. We follow the stricter standard in how we write, and we leave out the things on the list above. Your own check of what you publish still matters.' },
+  { q: 'Can you collect patient reviews for me?', a: 'No. We do not write, buy or ask for reviews on your behalf. We can help make it easy for a patient to leave one if they choose. Check your professional body\'s rules first.' },
+  { q: 'Do you charge per patient or per enquiry?', a: 'Never. Our fees are flat. The notice lists payment to agencies linked to the referral of individual patients as prohibited, and we do not work that way.' },
+];
+---
+<Base
+  title={`Clinic website design: what to include and avoid | ${site.name}`}
+  description="Appointment paths, doctor details, other languages and privacy for clinic websites, plus what the NMC advertising guidelines say."
+  crumbs={[{ name: 'Clinics', href: '/industries/clinics/' }]}
+>
+  <PageHero kicker="For clinics" title="Clinic websites that patients can use and that take advertising rules seriously" lede="People looking for a doctor are often worried, in a hurry or on a small phone. Your site should make the next step easy and say nothing it should not." crumbs={[{ name: 'Clinics' }]} tone="sand">
+    <a class="btn" href="/free-audit/">{auditCta} <span aria-hidden="true">↗</span></a>
+    <span class="link-note">From <b>{site.prices.website.from}</b> {site.prices.website.unit}</span>
+  </PageHero>
+
+  <section class="wrap section" aria-labelledby="needs-h">
+    <div class="sec-head"><h2 class="sec-title" id="needs-h">What a clinic website needs</h2><p class="sec-lede">Six things, in the order a worried patient looks for them.</p></div>
+    <ul class="cards cards--3">
+      {needs.map((x) => <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="section sand-section" aria-labelledby="leave-h">
+    <div class="wrap">
+      <div class="split">
+        <div class="split-col split-col--no split-col--white">
+          <h2 class="sec-title sec-title--sm" id="leave-h">What we leave out</h2>
+          <ul class="ticks">{leaveOut.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="callout callout--top">
+          <p><b>Why?</b> The national medical advertising rules list most of these as prohibited for registered medical practitioners and hospitals. Other professions may follow other rules, but writing to the stricter standard is the safer way to build.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="advertising-rules" aria-labelledby="rules-h">
+    <div class="sec-head">
+      <h2 class="sec-title" id="rules-h">Advertising rules for clinics</h2>
+      <p class="sec-lede">A short summary of what the National Medical Commission's public notice says. This is general information, not legal advice.</p>
+    </div>
+    <p class="checked">NMC Public Notice dated 6 October 2026 · checked {site.reviewed}</p>
+    <ul class="rules">
+      {rules.map((r) => <li class="rule"><h3>{r.t}</h3><p>{r.d}</p></li>)}
+    </ul>
+    <div class="callout callout--gap">
+      <p>Read the notice yourself: <a class="link" href="https://nmc.org.in/whats-new/download/1874" rel="noopener">NMC Public Notice, 6 October 2026 (PDF)</a>. We do not certify that any website complies, and rules can change.</p>
+      <p>The notice covers registered medical practitioners and hospitals. Audiologists, dentists and other professionals may fall under a different council. Check with yours.</p>
+    </div>
+    <p class="reviewed">{site.legalReview}</p>
+  </section>
+
+  <Faq items={faqs} title="Questions from clinics" />
+
+  <section class="wrap section" aria-labelledby="rel-h">
+    <h2 class="sec-title" id="rel-h">See it in practice</h2>
+    <div class="related">
+      <a href="/work/soundrich-hearing/"><span>Our work<small>A real project, in progress</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href={relatedLinks['website-design'].href}><span>{relatedLinks['website-design'].t}<small>{relatedLinks['website-design'].d}</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href={relatedLinks.pricing.href}><span>{relatedLinks.pricing.t}<small>{relatedLinks.pricing.d}</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

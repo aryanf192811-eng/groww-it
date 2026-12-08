@@ -19,35 +19,6 @@ if (header && menuBtn) {
   matchMedia('(min-width: 900px)').addEventListener('change', (e) => e.matches && setOpen(false));
 }
 
-// Soundrich phone: plays previous -> redesign once when seen, then the switch is in charge.
-const phone = $('[data-phone]');
-if (phone) {
-  const buttons = [...phone.querySelectorAll('[data-view]')];
-  const status = $('[data-phone-status]', phone);
-  const labels = { previous: 'Showing the previous website', redesign: 'Showing the redesign' };
-  const show = (view, announce = true) => {
-    phone.dataset.state = view;
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
-    if (announce && status) status.textContent = labels[view];
-  };
-  buttons.forEach((b) => b.addEventListener('click', () => { played = true; show(b.dataset.view); }));
-  let played = false;
-  if (reduced) {
-    show('redesign', false);
-  } else if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && !played) {
-        played = true;
-        io.disconnect();
-        setTimeout(() => show('redesign'), 1100);
-      }
-    }, { threshold: 0.6 });
-    io.observe(phone);
-  } else {
-    show('redesign', false);
-  }
-}
-
 // Hero form: carry the website into the full form, then focus the next empty field.
 const hero = $('[data-hero-form]');
 const full = $('[data-audit-form]');

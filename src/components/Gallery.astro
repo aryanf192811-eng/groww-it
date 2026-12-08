@@ -1,0 +1,19 @@
+---
+import { Picture } from 'astro:assets';
+interface Item { img: ImageMetadata; cap: string; alt: string }
+interface Props { items: Item[]; label?: string }
+const { items, label = 'Screens. Scroll sideways to see more.' } = Astro.props;
+---
+<div class="gallery" role="region" aria-label={label} tabindex="0">
+  <ul class="gallery-track">
+    {items.map((g, i) => (
+      <li class="gallery-item">
+        <figure>
+          <div class="phone mini"><div class="phone-screen"><Picture src={g.img} formats={['avif', 'webp']} widths={[240, 360, 480]} sizes="(min-width: 900px) 220px, 62vw" alt={g.alt} loading="lazy" decoding="async" /></div></div>
+          <figcaption class:list={[i === 0 && 'is-before']}>{g.cap}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</div>
+<p class="gallery-hint" aria-hidden="true">Scroll sideways for more →</p>

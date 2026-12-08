@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+---
+<Base title={`Thank you | ${site.name}`} description="Your request has been sent." noindex>
+  <section class="wrap center-page" aria-labelledby="page-h">
+    <div class="kicker">Request received</div>
+    <h1 id="page-h" class="sec-title">Thank you. We have your request.</h1>
+    <ol class="next-steps">
+      <li><span>One of us reads your website and the problem you described.</span></li>
+      <li><span>We reply on WhatsApp within {site.replyTime} with the top three fixes, in priority order.</span></li>
+      <li><span>If you want help with any of them, we send a fixed price in writing. If not, the fixes are yours to use.</span></li>
+    </ol>
+    <p class="page-hero-actions"><a class="btn" href="/">Back to the homepage</a><a class="link" href={site.whatsappHref}>Message us on WhatsApp</a></p>
+  </section>
+</Base>

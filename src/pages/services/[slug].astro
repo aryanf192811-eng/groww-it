@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Illustration from '../../components/Illustration.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import AuditForm from '../../components/AuditForm.astro';
+import { site, auditCta } from '../../config/site';
+import { services, relatedLinks, type ServiceSlug } from '../../content/services';
+
+export function getStaticPaths() {
+  return Object.keys(services).map((slug) => ({ params: { slug } }));
+}
+const slug = Astro.params.slug as ServiceSlug;
+const s = services[slug];
+const crumbs = [{ name: 'Services', href: '/#services' }, { name: s.name }];
+const serviceSchema = {
+  '@type': 'Service',
+  name: s.name,
+  serviceType: s.name,
+  provider: { '@id': `${site.url}/#org` },
+  areaServed: 'IN',
+  url: new URL(Astro.url.pathname, site.url).href,
+  description: s.description,
+};
+---
+<Base title={`${s.title} | ${site.name}`} description={s.description} crumbs={[{ name: s.name, href: Astro.url.pathname }]} schema={[serviceSchema]}>
+  <PageHero kicker="Service" title={s.h1} lede={s.lede} crumbs={crumbs} tone="sand">
+    <a class="btn" href="/free-audit/">{auditCta} <span aria-hidden="true">↗</span></a>
+    <span class="link-note">From <b>{s.price.from}</b> {s.price.unit}</span>
+    <Fragment slot="art"><Illustration name={s.art} /></Fragment>
+  </PageHero>
+
+  <section class="wrap section" aria-labelledby="signs-h">
+    <div class="sec-head"><h2 class="sec-title" id="signs-h">Signs you need this</h2><p class="sec-lede">If two or three of these sound familiar, it is worth a look.</p></div>
+    <ul class="cards cards--3">
+      {s.signs.map((x) => (
+        <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section sand-section" aria-labelledby="inc-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="inc-h">What is included, and what is not</h2></div>
+      <div class="split">
+        <div class="split-col split-col--yes"><h3>Included</h3><ul class="ticks">{s.included.map((i) => <li>{i}</li>)}</ul></div>
+        <div class="split-col split-col--no"><h3>Not included</h3><ul class="ticks">{s.notIncluded.map((i) => <li>{i}</li>)}</ul></div>
+      </div>
+      {'callout' in s && (
+        <div class="callout callout--gap">{s.callout.map((c) => <p>{c}</p>)}</div>
+      )}
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="price-h">
+    <div class="pricebox">
+      <div>
+        <h2 class="sr-only" id="price-h">Price</h2>
+        <p class="price-big"><span class="sr-only">Starting price: </span>From {s.price.from}<small>{s.price.unit}</small></p>
+        <p class="price-note">{site.priceNote} The final price is fixed after the free audit, before you pay anything.</p>
+      </div>
+      <div>
+        <h3>What can raise the price</h3>
+        <ul class="ticks">{s.priceChanges.map((i) => <li>{i}</li>)}</ul>
+        <p class="price-note"><a class="link" href="/pricing/">See all pricing</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="how-h">
+    <div class="sec-head"><h2 class="sec-title" id="how-h">How it runs</h2><p class="sec-lede">Four steps. At each one you know what we need and what you get.</p></div>
+    <ol class="process process--4">
+      {s.steps.map((st, i) => (
+        <li class="step">
+          <span class="step-icon"><Illustration name={(['audit', 'plan', 'build', 'launch'] as const)[i]} /></span>
+          <small>0{i + 1}</small>
+          <h3>{st.t}</h3>
+          <p><b>You:</b> {st.you}</p>
+          <p><b>You get:</b> {st.get}</p>
+        </li>
+      ))}
+    </ol>
+    <h3 class="need-h">What we need from you</h3>
+    <ul class="chips">{s.needs.map((n) => <li class="chip">{n}</li>)}</ul>
+  </section>
+
+  <Faq items={s.faqs} />
+
+  <section class="wrap section" aria-labelledby="rel-h">
+    <h2 class="sec-title" id="rel-h">Related pages</h2>
+    <div class="related">
+      {s.related.map((k) => (
+        <a href={relatedLinks[k].href}><span>{relatedLinks[k].t}<small>{relatedLinks[k].d}</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      ))}
+    </div>
+  </section>
+
+  <AuditForm />
+</Base>

@@ -1,0 +1,19 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props { kicker?: string; title: string; lede: string; crumbs?: { name: string; href?: string }[]; tone?: 'paper' | 'sand' | 'marigold' }
+const { kicker, title, lede, crumbs = [], tone = 'paper' } = Astro.props;
+---
+<section class:list={['page-hero', `page-hero--${tone}`]} aria-labelledby="page-h">
+  <div class="wrap page-hero-inner">
+    {crumbs.length > 0 && <Breadcrumbs crumbs={crumbs} />}
+    <div class="page-hero-grid">
+      <div class="page-hero-copy">
+        {kicker && <div class="kicker">{kicker}</div>}
+        <h1 id="page-h">{title}</h1>
+        <p class="lead">{lede}</p>
+        <div class="page-hero-actions"><slot /></div>
+      </div>
+      <div class="page-hero-art"><slot name="art" /></div>
+    </div>
+  </div>
+</section>

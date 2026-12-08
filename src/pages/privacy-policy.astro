@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config/site';
+---
+<Base title={`Privacy policy | ${site.name}`} description={`What ${site.name} collects when you use this site or send a request, why, and how long we keep it.`} crumbs={[{ name: 'Privacy policy', href: '/privacy-policy/' }]}>
+  <PageHero title="Privacy policy" lede="What we collect, why, where it goes and how to ask us to change or delete it." crumbs={[{ name: 'Privacy policy' }]} />
+  <section class="wrap section">
+    <div class="prose">
+      <p class="updated">Last updated {site.reviewed}. {site.legalReview}</p>
+
+      <h2>Who we are</h2>
+      <p>{site.legalLine}. You can reach us at {site.email} or {site.phone}.</p>
+
+      <h2>What we collect</h2>
+      <p>When you send a free audit request we collect:</p>
+      <ul>
+        <li>your name</li>
+        <li>your WhatsApp number</li>
+        <li>the website or Google profile link you give us</li>
+        <li>the text you write about your problem</li>
+      </ul>
+      <p>We do not ask for health information. Please do not put patient details in the form.</p>
+
+      <h2>Why we use it</h2>
+      <p>Only to reply to your request and, if you ask, to send a quote. We do not sell your details and we do not use them for unrelated marketing.</p>
+
+      <h2>Where it is stored</h2>
+      <ul>
+        <li>A private Google Sheet that only the founders can open.</li>
+        <li>An email to the founders' inbox through Cloudflare, which also hosts this site.</li>
+      </ul>
+      <p>Google and Cloudflare act as service providers for us. Their own privacy terms apply to how they run their services.</p>
+
+      <h2>How long we keep it</h2>
+      <p>Up to 12 months after your request. A scheduled job deletes older rows from the sheet. Emails we send ourselves are deleted on the same schedule.</p>
+
+      <h2>Analytics and cookies</h2>
+      <p>This site uses Google Analytics 4 only if you choose to accept it. Until you accept, no analytics script loads and no analytics cookie is set. We record events such as button taps. We do not send your name, number, text or the website you submitted to analytics.</p>
+
+      <h2>Your choices</h2>
+      <p>You can ask us to show you, correct or delete what we hold about you by writing to {site.email}. We will reply within {site.replyTime}.</p>
+
+      <h2>Children</h2>
+      <p>This site is for business owners. We do not knowingly collect information from children.</p>
+
+      <h2>Changes</h2>
+      <p>If we change this policy we will update the date at the top.</p>
+    </div>
+  </section>
+</Base>

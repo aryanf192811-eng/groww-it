@@ -1,25 +1,11 @@
 ---
-import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import AuditForm from '../components/AuditForm.astro';
 import StickyBar from '../components/StickyBar.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Icon from '../components/Icon.astro';
 import Illustration from '../components/Illustration.astro';
 import { site, auditCta } from '../config/site';
-import previousMobile from '../assets/soundrich/previous-mobile.png';
-import redesignMobile from '../assets/soundrich/redesign-mobile.png';
-import redesignPrice from '../assets/soundrich/redesign-price.png';
-import redesignRanges from '../assets/soundrich/redesign-ranges.png';
-import redesignTest from '../assets/soundrich/redesign-test.png';
-import redesignCentre from '../assets/soundrich/redesign-centre.png';
-
-const gallery = [
-  { img: previousMobile, cap: 'Previous', alt: 'The previous Soundrich Hearing website on a phone: contact details above a slideshow and a green heading.' },
-  { img: redesignMobile, cap: 'Who is it for?', alt: 'The redesigned home page: four cards asking who the visitor is looking for help for.' },
-  { img: redesignPrice, cap: 'Prices explained', alt: 'The redesigned price page: a plain heading, the starting price per ear and two buttons to call or message on WhatsApp.' },
-  { img: redesignRanges, cap: 'Per ear and per pair', alt: 'The redesigned price page: price ranges laid out as cards with what each range includes.' },
-  { img: redesignTest, cap: 'Online self-check', alt: 'The redesigned online hearing check page: a short explanation, a start button and the number of questions.' },
-  { img: redesignCentre, cap: 'Centre page', alt: 'The redesigned centre page for Dwarka: a photo of the clinic with the address and opening days below.' },
-];
 
 const { prices } = site;
 const services = [
@@ -41,6 +27,11 @@ const services = [
     items: 'Ads in your own account, a landing page, call tracking, monthly report.',
     price: prices.googleAds,
   },
+];
+const why = [
+  { icon: 'phone', t: 'Phone first', d: 'We design for the small screen in your customer’s hand, then scale up.' },
+  { icon: 'tag', t: 'Prices in writing', d: 'Starting prices are on our site. You get a fixed price before you pay.' },
+  { icon: 'lock', t: 'You own it', d: 'The site, domain, content and accounts are yours once paid for.' },
 ];
 const checks = ['Mobile experience', 'Page speed', 'Search basics', 'Google Business Profile', 'Contact journey', 'Clarity and trust'];
 const steps = [
@@ -77,23 +68,7 @@ const faqs = [
       <p class="subnote">No website yet? Send us your Google profile or <a class="link" href={site.whatsappHref}>message us on WhatsApp</a>.</p>
     </div>
 
-    <figure class="heroart">
-      <div class="sunburst" aria-hidden="true"></div>
-      <div class="stamp">{site.client.name} · redesign in progress</div>
-      <div class="phone" data-phone data-state="previous">
-        <div class="phone-screen">
-          <Picture class="shot-previous" src={previousMobile} formats={['avif', 'webp']} widths={[300, 450, 600]} sizes="(min-width: 1000px) 300px, 290px" alt="The previous Soundrich Hearing website on a phone: contact details above a slideshow and a green heading." loading="eager" decoding="async" />
-          <Picture class="shot-redesign" src={redesignMobile} formats={['avif', 'webp']} widths={[300, 450, 600]} sizes="(min-width: 1000px) 300px, 290px" alt="The redesigned Soundrich Hearing website on a phone: four cards asking who the visitor is looking for help for." loading="eager" decoding="async" fetchpriority="high" />
-          <span class="phone-island" aria-hidden="true"></span>
-        </div>
-        <div class="hero-switch" role="group" aria-label="Soundrich Hearing website version" data-switch>
-          <button type="button" aria-pressed="true" data-view="previous">Previous</button>
-          <button type="button" aria-pressed="false" data-view="redesign">Redesign</button>
-        </div>
-        <p class="sr-only" role="status" data-phone-status></p>
-      </div>
-      <figcaption>{site.client.name} · mobile redesign</figcaption>
-    </figure>
+    <div class="heroart"><HeroArt /></div>
   </section>
 
   <div class="strip">
@@ -103,39 +78,6 @@ const faqs = [
       <span><b>Ads</b> you can track</span>
     </div>
   </div>
-
-  <section class="wrap section" id="work" aria-labelledby="work-h">
-    <div class="section-head">
-      <h2 id="work-h">One project, explained in full</h2>
-      <p>{site.client.name}, a hearing clinic in {site.firstClientCity}. Redesign in progress.</p>
-    </div>
-    <article class="case">
-      <div class="case-copy">
-        <span class="pill">Redesign in progress</span>
-        <h3>A hearing clinic website built around the patient's first question</h3>
-        <p>The previous site showed prices both per ear and per pair. The redesign starts with who the visitor is helping.</p>
-        <ul class="case-list">
-          <li>Four starting routes: for me, my parent, my child, or the aid I already wear</li>
-          <li>A price page that explains per ear and per pair</li>
-          <li>A Call, WhatsApp and Book bar on phones</li>
-        </ul>
-        <a class="btn" href="/work/soundrich-hearing/" data-case-link>Read the case study <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-    <div class="gallery" role="region" aria-label="Soundrich Hearing before and after screens. Scroll sideways to see more." tabindex="0">
-      <ul class="gallery-track">
-        {gallery.map((g, i) => (
-          <li class="gallery-item">
-            <figure>
-              <div class="phone mini"><div class="phone-screen"><Picture src={g.img} formats={['avif', 'webp']} widths={[240, 360, 480]} sizes="(min-width: 900px) 220px, 62vw" alt={g.alt} loading="lazy" decoding="async" /></div></div>
-              <figcaption class:list={[i === 0 && 'is-before']}>{g.cap}</figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
-    </div>
-    <p class="gallery-hint" aria-hidden="true">Scroll sideways for more →</p>
-  </section>
 
   <section class="section services" id="services" aria-labelledby="services-h">
     <div class="wrap">
@@ -176,6 +118,20 @@ const faqs = [
         <p class="band-get"><b>You get:</b> the top three fixes in priority order, from a person. We reply within {site.replyTime}.</p>
         <a class="btn" href="#audit">{auditCta} <span aria-hidden="true">↗</span></a>
       </div>
+    </div>
+  </section>
+
+  <section class="section sand-section" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="why-h">Built to be simple to trust</h2>
+        <p>Three promises we keep on every project.</p>
+      </div>
+      <ul class="cards cards--3 cards--big">
+        {why.map((w) => (
+          <li class="card card--paper"><span class="card-icon"><Icon name={w.icon} /></span><h3>{w.t}</h3><p>{w.d}</p></li>
+        ))}
+      </ul>
     </div>
   </section>
 

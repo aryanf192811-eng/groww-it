@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+
+const principles = [
+  { icon: 'eye', t: 'Show before telling', d: 'We put real screens and real decisions on the page, not adjectives.' },
+  { icon: 'tag', t: 'Flat, written prices', d: 'You see starting prices up front and a fixed price before you pay.' },
+  { icon: 'lock', t: 'You own the work', d: 'The site, domain, content and accounts are yours once paid for.' },
+];
+const wont = [
+  'We do not promise rankings, calls or a number of patients or customers.',
+  'We do not call ourselves "best", "leading" or "No. 1".',
+  'We do not write, buy or arrange reviews.',
+  'We do not show results we have not measured.',
+  'We do not charge per lead or a share of ad spend.',
+];
+---
+<Base
+  title={`About ${site.name} and its founders | ${site.name}`}
+  description={`Meet the two founders behind ${site.name}, what we do and how we work.`}
+  crumbs={[{ name: 'About', href: '/about/' }]}
+>
+  <PageHero kicker="About" title="Two founders who build the sites themselves" lede={`${site.name} builds websites and sets up local search for clinics and local businesses ${site.area}. We are two developers, and we reply to every request ourselves.`} crumbs={[{ name: 'About' }]} />
+
+  <section class="wrap section" aria-labelledby="founders-h">
+    <h2 class="sec-title" id="founders-h">The founders</h2>
+    <div class="founders-two">
+      {site.founders.map((f) => (
+        <article class="founder-card">
+          <div class="founder-photo">{f.photoMissing}</div>
+          <div>
+            <h3>{f.name}</h3>
+            <p><b>{f.role}.</b> {f.bio}</p>
+            <a class="link" href={f.portfolio} rel="noopener">Portfolio ↗</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section sand-section" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="how-h">How we work</h2></div>
+      <ul class="cards cards--3">
+        {principles.map((x) => <li class="card card--paper"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="wont-h">
+    <div class="split">
+      <div class="split-col split-col--no"><h2 class="sec-title sec-title--sm" id="wont-h">What we will not claim</h2><ul class="ticks">{wont.map((w) => <li>{w}</li>)}</ul></div>
+      <div class="callout callout--top"><p>See how we approach a real project on our <a class="link" href="/work/soundrich-hearing/">work page</a>. It is still in progress, and we show it as it is.</p></div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

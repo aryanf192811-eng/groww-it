@@ -1,0 +1,176 @@
+// Copy for the three service pages. Prices come from site.ts so they never disagree with the homepage.
+import { site } from '../config/site';
+
+const { prices } = site;
+
+export const services = {
+  'website-design': {
+    name: 'Website design',
+    art: 'website' as const,
+    title: 'Website design for small businesses and clinics',
+    description: 'Mobile-first websites with clear contact paths, fast loading and basic SEO. See what is included, the starting price and how it works.',
+    h1: 'A website that makes the next step obvious',
+    lede: 'Most of your visitors arrive on a phone and want one thing: to call, message or find you. We build the site around that.',
+    signs: [
+      { icon: 'phone', t: 'It is hard to use on a phone', d: 'Tiny text, crowded menus, buttons that are hard to tap.' },
+      { icon: 'chat', t: 'People cannot find how to contact you', d: 'The phone number or WhatsApp link is buried or missing.' },
+      { icon: 'speed', t: 'It loads slowly', d: 'Heavy images and old code make visitors give up before it opens.' },
+      { icon: 'search', t: 'Google barely shows it', d: 'Your own name or your clinic name does not bring up a clear result.' },
+      { icon: 'edit', t: 'You cannot change it yourself', d: 'A small edit means waiting for someone, or paying again.' },
+      { icon: 'shield', t: 'It feels out of date', d: 'The look does not match the care you put into the work.' },
+    ],
+    included: [
+      'Up to five pages: home, services, about, contact and one more you choose',
+      'A mobile-first layout checked on real phone widths',
+      'Call, WhatsApp and enquiry buttons on every page',
+      'Speed work: compressed images, no heavy scripts',
+      'Basic SEO: page titles, descriptions, headings, sitemap, Google Search Console set up',
+      'Analytics that records calls, WhatsApp taps and enquiries, only after the visitor agrees',
+      'Redirects from your old web addresses, so nothing breaks',
+      'A handover session and plain-language instructions for simple edits',
+    ],
+    notIncluded: [
+      'Photography or video shoots',
+      'Long-form writing. We shape the words you give us.',
+      'Online payments or a booking system (quoted separately)',
+      'More than five pages (each extra page is priced)',
+      'Paid ads or ongoing SEO (see the other services)',
+      'Domain renewals and any paid hosting, billed to you at cost',
+    ],
+    price: prices.website,
+    priceChanges: ['More than five pages', 'Online booking or payments', 'Pages in Hindi or other languages', 'Writing the copy for you', 'Moving a large amount of old content'],
+    steps: [
+      { t: 'Audit and plan', you: 'Share your current site and what you want visitors to do.', get: 'A short written plan and a fixed price.' },
+      { t: 'Design', you: 'Send your logo, photos and service details. Approve the layout.', get: 'The pages on a private link you can open on your phone.' },
+      { t: 'Build and test', you: 'Review, and tell us what to change.', get: 'A site tested on phone and desktop, with tracking set up.' },
+      { t: 'Launch and hand over', you: 'Give us access to your domain.', get: `Your site live, a handover session, and ${site.supportDays} days of free fixes.` },
+    ],
+    needs: ['Your logo', 'Photos of your work or place', 'Your services list', 'Opening hours and address', 'Doctor or team details', 'Access to your domain'],
+    evidence: true,
+    faqs: [
+      { q: 'Who owns the website?', a: site.ownership },
+      { q: 'Can I edit it myself later?', a: 'Simple changes such as text, hours and photos, yes. We write plain instructions and show you how at handover. Bigger changes can be done by us or by anyone you choose, because you own the files.' },
+      { q: 'I already have a website. Do you start again?', a: 'Not always. We look first and tell you what to keep. If a rebuild is the cheaper path, we say so.' },
+      { q: 'Will the new site rank first on Google?', a: 'Nobody can promise that, and we do not. We make the site fast, clear and easy for Google to read. Where you appear also depends on competition and many things we do not control.' },
+      { q: 'Do you build pages in Hindi?', a: 'Yes. Hindi pages cost more because they add writing and checking, and we ask a native reader to review them before launch.' },
+    ],
+    related: ['local-seo', 'pricing', 'clinics'],
+  },
+
+  'local-seo': {
+    name: 'Local SEO',
+    art: 'local-seo' as const,
+    title: 'Local SEO and Google Business Profile setup',
+    description: 'We fix your Google Business Profile, local pages and listings so nearby people can find you. Starting price and scope shown.',
+    h1: 'Be easy to find when someone nearby searches',
+    lede: 'We set up and tidy the places people look first: your Google Business Profile, your service pages and your listings.',
+    signs: [
+      { icon: 'pin', t: 'Your Google profile is thin', d: 'Missing hours, services or photos, or details that are out of date.' },
+      { icon: 'tag', t: 'Your details differ across the web', d: 'A different phone number or address on each listing.' },
+      { icon: 'search', t: 'Competitors show up first nearby', d: 'People find them before they find you.' },
+      { icon: 'chat', t: 'Few patients or customers leave reviews', d: 'Happy people never get asked, or do not know how.' },
+      { icon: 'file', t: 'Your site has no page for each service', d: 'Google has nothing specific to show for what you offer.' },
+      { icon: 'chart', t: 'You cannot tell what is working', d: 'No one reports calls or direction requests.' },
+    ],
+    included: [
+      'Google Business Profile set up or cleaned: categories, services, hours, photos and description',
+      'One clear page for each main service, with accurate details',
+      'The same name, address and phone number everywhere that matters',
+      'A simple way to make it easy for people to leave a review (we do not write or ask for reviews on your behalf)',
+      'Listings in the main directories for your area',
+      'A short monthly report: profile views, calls, direction requests and website visits',
+    ],
+    notIncluded: [
+      'Paid ads (see Google Ads)',
+      'Building the website (see Website design)',
+      'Writing or buying reviews, which we never do',
+      'More than one location or one city in the starting price',
+      'Any promise of a map position or ranking',
+    ],
+    price: prices.localSeo,
+    priceChanges: ['More than one location', 'More than one city', 'Many services that each need a page', 'Pages in more than one language'],
+    steps: [
+      { t: 'Audit', you: 'Share your profile and site.', get: 'A list of what is wrong, in priority order.' },
+      { t: 'Fix the basics', you: 'Confirm your details and send photos.', get: 'A complete profile and consistent listings.' },
+      { t: 'Build local pages', you: 'Approve the service pages.', get: 'A clear page for each main service.' },
+      { t: 'Report and improve', you: 'Read the monthly report.', get: 'What changed, and what we do next month.' },
+    ],
+    needs: ['Access to your Google Business Profile', 'Your exact business details', 'Photos of your place and team', 'Your list of services', 'The areas you serve'],
+    callout: [
+      'Maps results depend on three things Google names itself: relevance, distance and prominence. We improve the first and third. We cannot change how far someone is from you.',
+      'Review rules differ by profession. Check your professional body\'s rules before asking for reviews. We help make it easy for people to leave one. We never write them or ask on your behalf.',
+    ],
+    evidence: true,
+    faqs: [
+      { q: 'How long until I see a difference?', a: 'Some profile fixes show up within weeks. Real movement often takes a few months, and we cannot give a date. The report shows what is changing so you are not guessing.' },
+      { q: 'Is there a minimum period?', a: 'Three months, then month to month. Setup is most of the early work, and a shorter period would not show you much.' },
+      { q: 'Do you get me reviews?', a: 'No. We do not write, buy or ask for reviews for you. We make it easy for real patients or customers to leave one if they choose.' },
+      { q: 'Do I need a website first?', a: 'It helps, because Google reads your site to understand what you do. If you have none, we suggest starting with the website.' },
+      { q: 'Can you guarantee I will appear in the top three on Maps?', a: 'No, and be careful of anyone who does. We improve what we can control and report honestly.' },
+    ],
+    related: ['website-design', 'google-ads', 'pricing'],
+  },
+
+  'google-ads': {
+    name: 'Google Ads',
+    art: 'google-ads' as const,
+    title: 'Google Ads management for local businesses',
+    description: 'Search ads you own, with call and WhatsApp tracking and monthly reports. Ad spend is separate from our fee.',
+    h1: 'Ads that you own and can read',
+    lede: 'We run search ads for people who are looking for what you offer right now, and we show you exactly what each rupee did.',
+    signs: [
+      { icon: 'target', t: 'You want calls this month', d: 'Search and map results take time. Ads can start sooner.' },
+      { icon: 'eye', t: 'You cannot see where the money went', d: 'Past ads came with a vague report or none at all.' },
+      { icon: 'lock', t: 'Someone else owns your ad account', d: 'If you leave, you lose the history and the setup.' },
+      { icon: 'phone', t: 'Calls are not tracked', d: 'You cannot tell which ad made the phone ring.' },
+      { icon: 'tag', t: 'A percentage of spend is taken as a fee', d: 'The more you spend, the more they earn. That pulls the wrong way.' },
+      { icon: 'file', t: 'The ad sends people to a page that does not help', d: 'Visitors arrive and do not know what to do.' },
+    ],
+    included: [
+      'A new Google Ads account in your name, or access to your existing one',
+      'Search campaigns built around what people actually type',
+      'A landing page check, with advice on what to change',
+      'Call and WhatsApp tracking, so you can see which ads lead to contact',
+      'Regular adjustments to search terms and budget',
+      'A clear monthly report in plain language',
+    ],
+    notIncluded: [
+      'Ad spend, which you pay directly to Google',
+      'Building a new landing page (see Website design)',
+      'Video, display and social ads in the starting price',
+      'Any promise of a number of calls, leads or patients',
+      'A fee based on a share of your ad spend. Ours is flat.',
+    ],
+    price: prices.googleAds,
+    priceChanges: ['Ad spend above ₹75,000 a month', 'More than one location', 'Several services that each need their own campaign', 'Extra ad types'],
+    steps: [
+      { t: 'Audit and plan', you: 'Tell us your goal and your monthly budget.', get: 'A plan: what we will target and what to expect to track.' },
+      { t: 'Set up', you: 'Give us access to or create your account.', get: 'Campaigns and call and WhatsApp tracking in your account.' },
+      { t: 'Run and adjust', you: 'Answer questions about who is a good enquiry.', get: 'Regular tuning of search terms, ads and budget.' },
+      { t: 'Report', you: 'Read the monthly report.', get: 'What you spent, what came in and what we change next.' },
+    ],
+    needs: ['A monthly ad budget', 'A Google account for ads', 'A page for people to land on', 'The areas you serve', 'What a good enquiry looks like'],
+    callout: [
+      'Healthcare and some other businesses have rules on what ads may say. We follow the platform\'s policies and ask you to check your professional body\'s rules. We do not certify that an ad meets them.',
+    ],
+    evidence: false,
+    faqs: [
+      { q: 'How much should I spend on ads?', a: 'It depends on your area and your service. We suggest a starting budget after the audit and adjust once real data comes in. Ad spend is paid to Google, not to us.' },
+      { q: 'Will I get a set number of calls?', a: 'We cannot promise one. Results depend on your area, competition, your page and your offer. We report what happened.' },
+      { q: 'Who owns the ad account?', a: 'You do. If you leave, the account, the history and the setup stay with you.' },
+      { q: 'Why a flat fee and not a percentage?', a: 'A percentage rewards spending more. A flat fee lets us give advice that costs you less when that is the right answer.' },
+      { q: 'Do you run ads for clinics?', a: 'We can, within the platform\'s healthcare rules and your professional body\'s rules. See our clinics page for how we approach it.' },
+    ],
+    related: ['local-seo', 'website-design', 'pricing'],
+  },
+} as const;
+
+export type ServiceSlug = keyof typeof services;
+
+export const relatedLinks = {
+  'website-design': { href: '/services/website-design/', t: 'Website design', d: 'A fast, clear site' },
+  'local-seo': { href: '/services/local-seo/', t: 'Local SEO', d: 'Be found nearby' },
+  'google-ads': { href: '/services/google-ads/', t: 'Google Ads', d: 'Ads you own' },
+  pricing: { href: '/pricing/', t: 'Pricing', d: 'Starting prices and what changes them' },
+  clinics: { href: '/industries/clinics/', t: 'For clinics', d: 'What a clinic site needs' },
+} as const;

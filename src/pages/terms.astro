@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config/site';
+---
+<Base title={`Terms | ${site.name}`} description={`The terms for using this site and for working with ${site.name}.`} crumbs={[{ name: 'Terms', href: '/terms/' }]}>
+  <PageHero title="Terms" lede="Plain-language terms for this site and for working with us." crumbs={[{ name: 'Terms' }]} />
+  <section class="wrap section">
+    <div class="prose">
+      <p class="updated">Last updated {site.reviewed}. {site.legalReview}</p>
+
+      <h2>Who these terms are with</h2>
+      <p>{site.legalLine}.</p>
+
+      <h2>The free audit</h2>
+      <p>The free audit is a short review that gives you the top three fixes in priority order. It is free and carries no obligation. It is advice, not a guarantee of any result.</p>
+
+      <h2>Quotes and payment</h2>
+      <p>Work starts after you accept a written quote. The quote says what is included, the price and the payment stages. Prices on this site are starting prices before GST. {site.paymentStages}</p>
+
+      <h2>What you own</h2>
+      <p>{site.ownership}</p>
+
+      <h2>No guarantees</h2>
+      <p>We do not promise search rankings, calls, leads, patients or sales. Results depend on many things we do not control, including competition and changes made by search engines.</p>
+
+      <h2>What we need from you</h2>
+      <p>You confirm that you have the right to use the text, photos, logos and other material you give us, and that what you publish follows the rules that apply to your profession and business.</p>
+
+      <h2>Third-party services</h2>
+      <p>Your project may use services such as your domain registrar, hosting, Google Business Profile, Google Analytics and Google Ads. Their terms apply to your use of them. Costs for them are paid by you unless the quote says otherwise.</p>
+
+      <h2>Our responsibility</h2>
+      <p>We take care with our work and fix mistakes we made. To the extent the law allows, our responsibility for any claim connected with a project is limited to the fees you paid us for that project.</p>
+
+      <h2>Ending the work</h2>
+      <p>Either side may end ongoing monthly services with notice, after any minimum period in the quote. You keep what you have paid for.</p>
+
+      <h2>Changes and contact</h2>
+      <p>We may update these terms and will change the date above when we do. Questions: {site.email}.</p>
+    </div>
+  </section>
+</Base>

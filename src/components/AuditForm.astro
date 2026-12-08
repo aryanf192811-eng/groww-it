@@ -1,13 +1,14 @@
 ---
 import { auditCta, site } from '../config/site';
+const { compact = false } = Astro.props;
 ---
-<section class="form-section" id="audit" aria-labelledby="audit-h">
-  <div class="wrap form-grid">
-    <div class="form-intro">
+<section class="form-section" id="audit" aria-labelledby={compact ? undefined : 'audit-h'} aria-label={compact ? 'Free website audit request' : undefined}>
+  <div class:list={['wrap form-grid', compact && 'form-grid--solo']}>
+    {!compact && <div class="form-intro">
       <div class="kicker">Free website audit</div>
       <h2 id="audit-h">Send us your website. We'll tell you what to fix first.</h2>
       <p>You get the top three fixes in priority order, from a person. We reply within {site.replyTime}.</p>
-    </div>
+    </div>}
     <form class="audit-form" id="audit-form" method="post" action="/api/audit" data-audit-form>
       <div class="field">
         <label for="f-name">Your name</label>

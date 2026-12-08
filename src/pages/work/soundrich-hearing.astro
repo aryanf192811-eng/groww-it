@@ -1,0 +1,114 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Gallery from '../../components/Gallery.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site } from '../../config/site';
+import { gallery } from '../../content/soundrich';
+import desktop from '../../assets/soundrich/redesign-desktop.png';
+
+const decisions = [
+  {
+    t: 'Start with who the visitor is helping',
+    saw: 'The previous home page opened with a slideshow and a general "why choose us" heading. A person who is worried about a parent or a child had to work out where to go.',
+    did: 'The new home page asks one question first and offers four routes: for myself, for my parent, for my child, or I already wear one.',
+    why: 'People arrive with different worries. Letting them say which one gets them to the right page in one tap.',
+  },
+  {
+    t: 'Say what the price is, per ear and per pair',
+    saw: 'Prices appeared both per ear and per pair, which is easy to misread.',
+    did: 'A price page that says what each price covers and how to read it, with a call or WhatsApp button beside it.',
+    why: 'A price people can read plainly is easier to trust than one they have to decode.',
+  },
+  {
+    t: 'Keep Call, WhatsApp and Book within reach',
+    saw: 'Contact details sat at the very top and scrolled out of sight.',
+    did: 'A fixed bar at the bottom of the phone screen with Call, WhatsApp and Book on every page.',
+    why: 'On a phone, the thumb works the bottom of the screen. The next step should be there.',
+  },
+  {
+    t: 'Offer a short self-check, and say what it is not',
+    saw: 'A visitor who is unsure about their hearing may not be ready to book a test.',
+    did: 'A two-minute online self-check that says plainly it cannot replace a proper hearing test.',
+    why: 'A small first step is easier than a booking, and saying what the check cannot do keeps it honest.',
+  },
+  {
+    t: 'Give each centre its own page',
+    saw: 'A patient wants the centre nearest to them, not a list to search through.',
+    did: 'A page for each centre with a photo, the address and opening days.',
+    why: 'People search for a place near them. A page about that place answers the question directly.',
+  },
+];
+const measure = [
+  { icon: 'search', t: 'Search clicks', d: 'Visits that come from Google, from Search Console.' },
+  { icon: 'phone', t: 'Calls', d: 'Taps on the call button.' },
+  { icon: 'chat', t: 'WhatsApp taps', d: 'Taps on the WhatsApp button.' },
+  { icon: 'file', t: 'Booking requests', d: 'Requests sent through the Book button.' },
+];
+---
+<Base
+  title={`Soundrich Hearing website redesign (in progress) | ${site.name}`}
+  description="How we are redesigning a hearing clinic website around the first question a patient asks. Decisions, screens and what we will measure."
+  crumbs={[{ name: 'Our work', href: '/work/soundrich-hearing/' }, { name: 'Soundrich Hearing' }]}
+>
+  <PageHero kicker="Case study · redesign in progress" title="A hearing clinic website, rebuilt around the patient's first question" lede={`${site.client.name} is a hearing clinic in ${site.firstClientCity}. This page shows what we saw, what we changed and why. It has no results, because the redesign has not been measured yet.`} crumbs={[{ name: 'Our work', href: '/work/soundrich-hearing/' }, { name: 'Soundrich Hearing' }]} tone="marigold">
+    <span class="pill pill--flat">Redesign in progress</span>
+    <a class="link" href={site.client.demoUrl} rel="noopener">See the redesign in progress ↗</a>
+  </PageHero>
+
+  <section class="section" aria-labelledby="screens-h">
+    <div class="wrap"><div class="sec-head"><h2 class="sec-title" id="screens-h">Before and after, same size</h2><p class="sec-lede">The first phone is the previous site. The rest are the redesign.</p></div></div>
+    <div class="wrap"><Gallery items={gallery} label="Soundrich Hearing before and after screens. Scroll sideways to see more." /></div>
+    <p class="wrap reviewed gallery-note">{site.permission}</p>
+  </section>
+
+  <section class="section sand-section" aria-labelledby="dec-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="dec-h">Five decisions</h2><p class="sec-lede">For each one: the problem, what we changed and why.</p></div>
+      <ol>
+        {decisions.map((d, i) => (
+          <li class="decision">
+            <span class="decision-n">{i + 1}</span>
+            <div>
+              <h3>{d.t}</h3>
+              <dl>
+                <div><dt>The problem</dt><dd>{d.saw}</dd></div>
+                <div><dt>What we changed</dt><dd>{d.did}</dd></div>
+                <div><dt>Why</dt><dd>{d.why}</dd></div>
+              </dl>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="desk-h">
+    <div class="sec-head"><h2 class="sec-title" id="desk-h">On a bigger screen</h2><p class="sec-lede">The same ideas on a desktop: the question comes first, and contact stays easy to find.</p></div>
+    <figure class="evidence">
+      <div class="browser-frame"><Picture src={desktop} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 1240px) 1100px, 92vw" alt="The redesigned Soundrich Hearing home page on a desktop screen." loading="lazy" decoding="async" /></div>
+      <figcaption>The redesigned home page on desktop.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section white-section" aria-labelledby="prog-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="prog-h">What is still in progress</h2></div>
+      <div class="callout">
+        <p>The redesign is not live yet. Facts such as opening hours, phone numbers and centre details are being confirmed with the clinic before they appear. We will update this page when it launches.</p>
+        <p>Last reviewed {site.reviewed}.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="meas-h">
+    <div class="sec-head"><h2 class="sec-title" id="meas-h">What we will measure</h2><p class="sec-lede">Once the site is live we will report these, and nothing else, as results.</p></div>
+    <ul class="cards cards--3 measure">
+      {measure.map((x) => <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
+    </ul>
+  </section>
+
+  <CtaBand title="Want a site built around your visitors' first question?" />
+</Base>

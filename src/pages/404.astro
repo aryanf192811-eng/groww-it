@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, auditCta } from '../config/site';
+---
+<Base title={`Page not found | ${site.name}`} description="That page is not here." noindex>
+  <section class="wrap center-page" aria-labelledby="page-h">
+    <p class="big-404" aria-hidden="true">404</p>
+    <h1 id="page-h" class="sec-title">That page is not here</h1>
+    <p class="sec-lede">The address may have changed, or it was typed a little differently. These might help.</p>
+    <p class="page-hero-actions"><a class="btn" href="/">Go to the homepage</a><a class="btn btn--light btn--sm" href="/free-audit/">{auditCta}</a><a class="link" href="/contact/">Contact us</a></p>
+  </section>
+</Base>

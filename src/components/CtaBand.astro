@@ -1,0 +1,14 @@
+---
+import { auditCta, site } from '../config/site';
+interface Props { title?: string; text?: string }
+const { title = 'Find out what to fix first', text = `Send us your website and we will reply with the top three fixes within ${site.replyTime}.` } = Astro.props;
+---
+<section class="cta-band" aria-labelledby="cta-h">
+  <div class="wrap cta-inner">
+    <div><h2 id="cta-h">{title}</h2><p>{text}</p></div>
+    <div class="cta-actions">
+      <a class="btn" href="/free-audit/">{auditCta} <span aria-hidden="true">↗</span></a>
+      <a class="link" href={site.whatsappHref}>or message us on WhatsApp</a>
+    </div>
+  </div>
+</section>

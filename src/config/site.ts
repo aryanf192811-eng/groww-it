@@ -37,6 +37,15 @@ export const site = {
   },
   priceNote: 'Prices are before GST. GST is added where it applies.',
 
+  // Assumptions to confirm (see docs/plan.md section 8). Change here and every page follows.
+  timeline: 'three to four weeks',
+  supportDays: 30,
+  paymentStages: needed('payment stages, for example half to start and half before launch'),
+  ownership: 'Yes. Once you have paid for the work, the website, domain, content and accounts are yours.',
+  reviewed: '8 December 2026', // shown as "Last reviewed" on pricing, clinics and the case study
+  legalReview: needed('lawyer review of this page before launch'),
+  permission: needed('Soundrich Hearing written permission, stored'),
+
   social: [] as { label: string; url: string }[], // add Instagram / LinkedIn here when supplied
   socialMissing: needed('official Instagram and LinkedIn links'),
 

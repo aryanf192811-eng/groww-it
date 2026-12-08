@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AuditForm from '../components/AuditForm.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import { site } from '../config/site';
+
+const checks = [
+  { icon: 'phone', t: 'Mobile experience', d: 'How the site feels and works on a phone.' },
+  { icon: 'speed', t: 'Page speed', d: 'How quickly it opens on a normal connection.' },
+  { icon: 'search', t: 'Search basics', d: 'Titles, headings and whether Google can read the pages.' },
+  { icon: 'pin', t: 'Google Business Profile', d: 'Whether your profile is complete and correct.' },
+  { icon: 'chat', t: 'Contact journey', d: 'How easy it is to call, message or book.' },
+  { icon: 'shield', t: 'Clarity and trust', d: 'Whether a stranger understands what you do and why to trust you.' },
+];
+const faqs = [
+  { q: 'Is it really free?', a: 'Yes. There is no charge and no obligation. We may suggest how we could help, and you can say no.' },
+  { q: 'Who reads my request?', a: 'One of the two founders. See the About page for who we are.' },
+  { q: 'What do you do with my details?', a: 'We use them to reply to this request and keep them for up to 12 months. Our privacy policy has the details.' },
+  { q: 'What if I have no website?', a: 'Type "no website" and add your Google profile link in the problem box. We review that instead.' },
+];
+---
+<Base
+  title={`Free website audit | ${site.name}`}
+  description={`Send your website and we will reply with the top three fixes in priority order within ${site.replyTime}.`}
+  crumbs={[{ name: 'Free website audit', href: '/free-audit/' }]}
+  focus
+>
+  <PageHero kicker="Free website audit" title="Send us your website. We'll tell you what to fix first." lede={`A short review by a person. You get the top three fixes in priority order. We reply within ${site.replyTime}.`} crumbs={[{ name: 'Free website audit' }]} tone="sand" />
+  <AuditForm compact />
+
+  <section class="wrap section" aria-labelledby="checks-h">
+    <div class="sec-head"><h2 class="sec-title" id="checks-h">What we check</h2><p class="sec-lede">Six things, looked at the way a visitor would.</p></div>
+    <ul class="cards cards--3">
+      {checks.map((x) => <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
+    </ul>
+    <div class="callout callout--gap"><p><b>This is a short review, not a full strategy.</b> It shows you the three things worth fixing first. It does not promise rankings, calls or any result.</p></div>
+  </section>
+
+  <Faq items={faqs} title="Before you send it" />
+</Base>

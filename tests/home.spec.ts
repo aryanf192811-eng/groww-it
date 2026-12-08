@@ -45,47 +45,28 @@ test('hero field accepts a bare domain and carries it into the form', async ({ p
   await expect(page.locator('#f-name')).toBeFocused(); // first empty field
 });
 
-test('phone switch: intro plays once, buttons announce state, never relies on colour alone', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
-  const phone = page.locator('[data-phone]');
-  await expect(phone).toHaveAttribute('data-state', 'redesign', { timeout: 4000 });
-  await page.getByRole('button', { name: 'Previous' }).click();
-  await expect(phone).toHaveAttribute('data-state', 'previous');
-  await expect(page.getByRole('button', { name: 'Previous' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('[data-phone-status]')).toHaveText('Showing the previous website');
-  await page.waitForTimeout(1500);
-  await expect(phone).toHaveAttribute('data-state', 'previous'); // the visitor is in charge now
-});
-
-test('reduced motion: redesign shows immediately', async ({ browser }) => {
-  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
-  const page = await ctx.newPage();
-  await page.goto('/');
-  await expect(page.locator('[data-phone]')).toHaveAttribute('data-state', 'redesign');
-  await ctx.close();
-});
-
 test('sticky bar: hidden on first screen, shown after the hero, hidden at the form and while typing', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const bar = page.locator('[data-sticky]');
   await expect(bar).not.toHaveClass(/is-visible/);
-  await page.locator('#work').scrollIntoViewIfNeeded();
-  await page.evaluate(() => window.scrollTo(0, 1400));
+    await page.evaluate(() => window.scrollTo(0, 1400));
   await expect(bar).toHaveClass(/is-visible/);
   await page.locator('#audit').scrollIntoViewIfNeeded();
   await expect(bar).not.toHaveClass(/is-visible/);
 });
 
-test('no JavaScript: nav links, redesign screenshot and form are all there', async ({ browser }) => {
+test('no JavaScript: nav links and form are all there', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   await page.goto('/');
   await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Pricing' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
-  await expect(page.locator('.shot-redesign')).toHaveCSS('opacity', '1');
-  await expect(page.locator('.shot-previous')).toHaveCSS('opacity', '0');
   await expect(page.locator('#f-name')).toBeAttached();
   await ctx.close();
+});
+
+test('the homepage is about us: no client name or client screens', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('body')).not.toContainText(/soundrich/i);
 });
