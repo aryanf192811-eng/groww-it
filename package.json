@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "test:worker": "node --test tests/worker/audit.test.ts",
+    "check:links": "node scripts/check-links.mjs",
     "check:launch": "node scripts/check-launch.mjs",
     "shots": "node scripts/shots.mjs"
   },

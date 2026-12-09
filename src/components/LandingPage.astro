@@ -8,7 +8,7 @@ import Icon from './Icon.astro';
 import WaIcon from './WaIcon.astro';
 import Illustration from './Illustration.astro';
 import { site } from '../config/site';
-import { ui, langOf } from '../config/ui';
+import { ui, langOf, auditWa } from '../config/ui';
 const { p } = Astro.props;
 const lang = langOf(Astro.url.pathname);
 const t = ui(lang);
@@ -22,8 +22,8 @@ const hi = lang === 'hi';
       <p class="lead">{p.lede}</p>
       <p class="lp-price"><b>{p.price.from}</b> {hi ? 'से' : 'from'} <small>{hi ? p.priceLabel : `${p.priceLabel}. ${site.priceNote}`}</small></p>
       <div class="lp-actions">
-        <a class="btn" href="#audit">{p.cta} <span aria-hidden="true">↗</span></a>
-        <a class="btn btn--wa btn--wa-hero" href={site.whatsappHref}><WaIcon />{hi ? 'WhatsApp पर संदेश भेजें' : 'Message us on WhatsApp'}</a>
+        <a class="btn btn--wa" href={auditWa(p.lang)}><WaIcon />{p.cta}</a>
+        <a class="btn btn--ghost" href="#audit">{hi ? 'या फ़ॉर्म भरें' : 'Or fill the form'}</a>
       </div>
     </div>
     <div class="heroart lp-art"><Illustration name={p.art} /></div>

@@ -1,3 +1,4 @@
+import { site } from './site';
 // Interface strings for the shared components, English and Hindi. Page copy lives with the pages.
 export type Lang = 'en' | 'hi';
 export const langOf = (pathname: string): Lang => (pathname.startsWith('/hi/') || pathname === '/hi' ? 'hi' : 'en');
@@ -5,13 +6,14 @@ export const home = (l: Lang) => (l === 'hi' ? '/hi/' : '/');
 
 const en = {
   htmlLang: 'en-IN', ogLocale: 'en_IN', skip: 'Skip to main content',
-  nav: { home: 'Home', services: 'Services', work: 'Our work', pricing: 'Pricing', faq: 'FAQ', about: 'About', contact: 'Contact', menu: 'Menu', whatsapp: 'WhatsApp', other: 'हिन्दी', otherLabel: 'यह पेज हिन्दी में पढ़ें' },
+  nav: { home: 'Home', services: 'Services', work: 'Our work', pricing: 'Pricing', faq: 'FAQ', about: 'About', contact: 'Contact', menu: 'Menu', close: 'Close', whatsapp: 'WhatsApp', other: 'हिन्दी', otherLabel: 'यह पेज हिन्दी में पढ़ें' },
   audit: 'Get a free website audit',
+  waText: 'Hi, I would like a free website audit. My website or Google profile link: ',
   hrefs: { services: '/#services', work: '/work/', pricing: '/pricing/', faq: '/faq/', about: '/about/', contact: '/contact/', audit: '/free-audit/', privacy: '/privacy-policy/', terms: '/terms/', clinics: '/industries/clinics/' },
   crumbHome: 'Home',
-  footer: { blurb: 'Websites and local search for clinics and local businesses.', services: 'Services', company: 'Company', talk: 'Talk to us', chat: 'Chat on WhatsApp', waLabel: 'WhatsApp', reply: (t: string) => `We reply within ${t}.`, privacy: 'Privacy policy', terms: 'Terms', analytics: 'Analytics choice', websiteDesign: 'Website design', localSeo: 'Local SEO', googleAds: 'Google Ads', clinics: 'For clinics' },
+  footer: { blurb: 'Websites, local search and Google Ads for businesses of every kind.', services: 'Services', company: 'Company', talk: 'Talk to us', chat: 'Chat on WhatsApp', waLabel: 'WhatsApp', reply: (t: string) => `We reply within ${t}.`, privacy: 'Privacy policy', terms: 'Terms', analytics: 'Analytics choice', websiteDesign: 'Website design', localSeo: 'Local SEO', googleAds: 'Google Ads', clinics: 'For clinics' },
   cta: { title: 'Find out what to fix first', text: (t: string) => `Send us your website and we will reply with the top three fixes within ${t}.`, or: 'or message us on WhatsApp' },
-  sticky: { label: 'Quick actions', wa: 'WhatsApp' },
+  sticky: { label: 'Quick actions', form: 'Form' },
   faq: { title: 'Questions, answered', lead: 'Straight answers on price, time, ownership and what we can and cannot promise.', more: 'More questions', still: 'Still have a question?', person: 'A person replies, not a bot.', msg: 'Message us on WhatsApp' },
   consent: { label: 'Analytics choice', text: 'May we use Google Analytics to count visits and button taps? It stays off unless you say yes, and it never sees what you type in a form.', yes: 'Yes, count my visit', no: 'No thanks' },
   form: {
@@ -28,13 +30,14 @@ const en = {
 
 const hi: typeof en = {
   htmlLang: 'hi-IN', ogLocale: 'hi_IN', skip: 'मुख्य सामग्री पर जाएँ',
-  nav: { home: 'होम', services: 'सेवाएँ', work: 'हमारा काम', pricing: 'कीमतें', faq: 'सवाल', about: 'हमारे बारे में', contact: 'संपर्क', menu: 'मेन्यू', whatsapp: 'WhatsApp', other: 'English', otherLabel: 'Read this page in English' },
+  nav: { home: 'होम', services: 'सेवाएँ', work: 'हमारा काम', pricing: 'कीमतें', faq: 'सवाल', about: 'हमारे बारे में', contact: 'संपर्क', menu: 'मेन्यू', close: 'बंद करें', whatsapp: 'WhatsApp', other: 'English', otherLabel: 'Read this page in English' },
   audit: 'मुफ़्त वेबसाइट ऑडिट पाएँ',
+  waText: 'नमस्ते, मुझे मुफ़्त वेबसाइट ऑडिट चाहिए। मेरी वेबसाइट या Google प्रोफ़ाइल का लिंक: ',
   hrefs: { services: '/hi/#services', work: '/work/', pricing: '/hi/pricing/', faq: '/hi/faq/', about: '/about/', contact: '/contact/', audit: '/hi/free-audit/', privacy: '/privacy-policy/', terms: '/terms/', clinics: '/industries/clinics/' },
   crumbHome: 'होम',
-  footer: { blurb: 'क्लिनिक और स्थानीय व्यवसायों के लिए वेबसाइट और लोकल सर्च।', services: 'सेवाएँ', company: 'कंपनी', talk: 'हमसे बात करें', chat: 'WhatsApp पर बात करें', waLabel: 'WhatsApp', reply: (t: string) => `हम ${t} के भीतर जवाब देते हैं।`, privacy: 'प्राइवेसी पॉलिसी (अंग्रेज़ी)', terms: 'शर्तें (अंग्रेज़ी)', analytics: 'एनालिटिक्स विकल्प', websiteDesign: 'वेबसाइट डिज़ाइन', localSeo: 'लोकल SEO', googleAds: 'गूगल विज्ञापन', clinics: 'क्लिनिक के लिए' },
+  footer: { blurb: 'हर तरह के व्यवसाय के लिए वेबसाइट, लोकल सर्च और Google Ads।', services: 'सेवाएँ', company: 'कंपनी', talk: 'हमसे बात करें', chat: 'WhatsApp पर बात करें', waLabel: 'WhatsApp', reply: (t: string) => `हम ${t} के भीतर जवाब देते हैं।`, privacy: 'प्राइवेसी पॉलिसी (अंग्रेज़ी)', terms: 'शर्तें (अंग्रेज़ी)', analytics: 'एनालिटिक्स विकल्प', websiteDesign: 'वेबसाइट डिज़ाइन', localSeo: 'लोकल SEO', googleAds: 'गूगल विज्ञापन', clinics: 'क्लिनिक के लिए' },
   cta: { title: 'पहले क्या ठीक करना है, जानिए', text: (t: string) => `अपनी वेबसाइट भेजिए। हम ${t} के भीतर सबसे ज़रूरी तीन सुधार बताएँगे।`, or: 'या WhatsApp पर संदेश भेजिए' },
-  sticky: { label: 'त्वरित विकल्प', wa: 'WhatsApp' },
+  sticky: { label: 'त्वरित विकल्प', form: 'फ़ॉर्म' },
   faq: { title: 'आपके सवाल, सीधे जवाब', lead: 'कीमत, समय, मालिकाना हक़ और हम क्या वादा कर सकते हैं और क्या नहीं, इन पर सीधे जवाब।', more: 'और सवाल देखें', still: 'कोई और सवाल है?', person: 'जवाब इंसान देता है, बॉट नहीं।', msg: 'WhatsApp पर संदेश भेजें' },
   consent: { label: 'एनालिटिक्स विकल्प', text: 'क्या हम विज़िट और बटन टैप गिनने के लिए Google Analytics इस्तेमाल कर सकते हैं? आपकी हाँ के बिना यह बंद रहता है, और फ़ॉर्म में आप जो लिखते हैं वह इसे कभी नहीं दिखता।', yes: 'हाँ, मेरी विज़िट गिनें', no: 'नहीं, धन्यवाद' },
   form: {
@@ -50,3 +53,6 @@ const hi: typeof en = {
 };
 
 export const ui = (l: Lang) => (l === 'hi' ? hi : en);
+
+/** WhatsApp link that opens with the audit request already typed. */
+export const auditWa = (lang: Lang, extra = '') => site.waLink(ui(lang).waText + extra);

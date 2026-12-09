@@ -27,7 +27,7 @@ test.describe('every page', () => {
       const desc = await page.locator('meta[name=description]').getAttribute('content');
       expect(desc!.length).toBeGreaterThan(40); expect(desc!.length).toBeLessThanOrEqual(165);
       await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `https://groww-it.com${path}`);
-      expect(await page.locator('html').getAttribute('lang')).toBe('en-IN');
+      expect(await page.locator('html').getAttribute('lang')).toBe(path.startsWith('/hi/') ? 'hi-IN' : 'en-IN');
       const robots = await page.locator('meta[name=robots]').count();
       expect(robots).toBe(path === '/thank-you/' ? 1 : 0);
       for (const raw of await page.locator('script[type="application/ld+json"]').allTextContents()) {

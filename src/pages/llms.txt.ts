@@ -9,11 +9,11 @@ const price = (p: { from: string; unit: string }) => `from ${p.from} ${p.unit}`;
 export const GET = () => {
   const body = `# ${site.name}
 
-> ${site.name} builds fast, mobile-first websites and sets up local search for clinics and local businesses ${site.area}. Founders: ${site.founders.map((f) => f.name).join(' and ')}. We reply to every request within ${site.replyTime}.
+> ${site.name} builds fast, mobile-first websites and sets up local search and Google Ads for businesses of every kind ${site.area}. Founders: ${site.founders.map((f) => f.name).join(' and ')}. We reply to every request within ${site.replyTime}.
 
 ## Facts
 - Services and starting prices, before GST: website design ${price(site.prices.website)}; local SEO ${price(site.prices.localSeo)}; Google Ads management ${price(site.prices.googleAds)} (flat fee, ad spend is paid to Google).
-- Who we serve: clinics and local businesses ${site.area}, remotely.
+- Who we serve: businesses of every kind ${site.area}, remotely: shops, services, startups, clinics and more.
 - Free website audit: send a website, get the top three fixes in priority order within ${site.replyTime}.
 - Ownership: ${site.ownership}
 - What we do not do: promise rankings, leads or patient numbers; write or buy reviews; charge per lead or a share of ad spend.

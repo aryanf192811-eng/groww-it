@@ -25,4 +25,4 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Skip layout and paint for plain-background sections below the first screen until they are near the viewport.
    Sections with their own background colour are left out: contrast checkers cannot see their colours while skipped. */
-.section:not(.sand-section, .white-section, .services, #process) { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+.section:not(.sand-section, .white-section, .services, .faq-sec, #process) { content-visibility: auto; contain-intrinsic-size: auto 640px; }

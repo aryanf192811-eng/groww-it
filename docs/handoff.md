@@ -112,3 +112,11 @@ All phases are built: 14 pages, Worker, SEO files, tests. Nothing is deployed.
 - **FAQ**: pages show 6 questions, then "More questions" to `/faq/` (`/hi/faq/`) with all of them; the WhatsApp card sits below the list. Shared FAQs live in `src/content/faqs.ts`.
 - Sitemap: 40 indexable URLs. Playwright: 428 passed on the previous build; audit-pages clean on 46 pages.
 - Lighthouse (3-run median, 4x CPU throttle): every page 100/100/100/100 on desktop; mobile 100 except the three `/hi/services/*` pages at 98-99 (TBT about 150 ms, all Style & Layout from Devanagari text; font-display, content-visibility and text-wrap experiments did not move it). Revisit if it matters; the Hindi pages are still LCP 0.76 s, CLS under 0.03.
+
+## 9 December (night): any-business positioning, WhatsApp-first audit, header
+- Positioning is "businesses of every kind" (shops, services, startups, clinics), not clinics only. The clinics page stays as one industry page; a general landing page `/lp/business-website/` (and `/hi/lp/business-website/`) is the main ads page.
+- **Every "Get a free website audit" button opens WhatsApp with the request already typed** (`auditWa()` in `src/config/ui.ts`, `site.waLink()` in `site.ts`). The hero field adds the typed website to the message. The audit form stays for people who prefer it (second button, `/free-audit/`). This depends on `site.whatsapp` being filled in.
+- Phone header: globe icon switches language (English/Hindi; pages without a translation lead to the other language's home), icon-only menu button turns into an X. Contact is now in the main menu.
+- `npm run check:links` verifies every internal link, anchor, canonical, hreflang and og:image path in `dist/`; all 17 external links were checked (LinkedIn answers bots with 999).
+- The 404 you may see on localhost is the preview server while `dist/` is being rebuilt; stop rebuilding while browsing, or rerun `npm run build`.
+- Known: Hindi home scores 92 on mobile Lighthouse (TBT ~300 ms at 4x throttle, Devanagari layout). English pages are 100. Animations, font-display, text-wrap and content-visibility experiments did not remove it.

@@ -7,7 +7,7 @@ export const services = {
   'website-design': {
     name: 'Website design',
     art: 'website' as const,
-    title: 'Website design for small businesses and clinics',
+    title: 'Website design for any business',
     description: 'Mobile-first websites with clear contact paths, fast loading and basic SEO. See what is included, the starting price and how it works.',
     h1: 'A website that makes the next step obvious',
     lede: 'Most of your visitors arrive on a phone and want one thing: to call, message or find you. We build the site around that.',
@@ -15,7 +15,7 @@ export const services = {
       { icon: 'phone', t: 'It is hard to use on a phone', d: 'Tiny text, crowded menus, buttons that are hard to tap.' },
       { icon: 'chat', t: 'People cannot find how to contact you', d: 'The phone number or WhatsApp link is buried or missing.' },
       { icon: 'speed', t: 'It loads slowly', d: 'Heavy images and old code make visitors give up before it opens.' },
-      { icon: 'search', t: 'Google barely shows it', d: 'Your own name or your clinic name does not bring up a clear result.' },
+      { icon: 'search', t: 'Google barely shows it', d: 'Your own name or your business name does not bring up a clear result.' },
       { icon: 'edit', t: 'You cannot change it yourself', d: 'A small edit means waiting for someone, or paying again.' },
       { icon: 'shield', t: 'It feels out of date', d: 'The look does not match the care you put into the work.' },
     ],

@@ -1,6 +1,6 @@
 ---
 import { site } from '../config/site';
-import { langOf, ui } from '../config/ui';
+import { langOf, ui, auditWa } from '../config/ui';
 interface Props { title?: string; text?: string }
 const lang = langOf(Astro.url.pathname);
 const t = ui(lang);
@@ -10,7 +10,7 @@ const { title = t.cta.title, text = t.cta.text(lang === 'hi' ? site.replyTimeHi 
   <div class="wrap cta-inner">
     <div><h2 id="cta-h">{title}</h2><p>{text}</p></div>
     <div class="cta-actions">
-      <a class="btn" href={t.hrefs.audit}>{t.audit} <span aria-hidden="true">↗</span></a>
+      <a class="btn" href={auditWa(lang)}>{t.audit} <span aria-hidden="true">↗</span></a>
       <a class="link" href={site.whatsappHref}>{t.cta.or}</a>
     </div>
   </div>

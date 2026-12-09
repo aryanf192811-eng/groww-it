@@ -2,11 +2,11 @@
 import WaIcon from './WaIcon.astro';
 import Logo from './Logo.astro';
 import { site } from '../config/site';
-import { langOf, ui, home } from '../config/ui';
+import { langOf, ui, home, auditWa } from '../config/ui';
 const lang = langOf(Astro.url.pathname);
 const t = ui(lang);
 const p = lang === 'hi' ? '/hi' : '';
-const auditHref = Astro.url.pathname === home(lang) ? '#audit' : t.hrefs.audit;
+const auditHref = auditWa(lang);
 const services = [
   { href: `${p}/services/website-design/`, label: t.footer.websiteDesign },
   { href: `${p}/services/local-seo/`, label: t.footer.localSeo },

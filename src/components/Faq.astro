@@ -9,7 +9,7 @@ const more = !all && every.length > limit;
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 import { site } from '../config/site';
 ---
-<section class="wrap section" aria-labelledby="faq-h">
+<section class="wrap section faq-sec" aria-labelledby="faq-h">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <div class="faq">
     <aside class="faq-side">

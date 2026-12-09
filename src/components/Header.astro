@@ -2,17 +2,19 @@
 import Logo from './Logo.astro';
 import WaIcon from './WaIcon.astro';
 import { site } from '../config/site';
-import { langOf, ui, home } from '../config/ui';
-const { focus = false, alt } = Astro.props;
+import { langOf, ui, home, auditWa } from '../config/ui';
+const { focus = false, alt: altIn } = Astro.props;
 const lang = langOf(Astro.url.pathname);
+const alt = altIn ?? (lang === 'hi' ? '/' : '/hi/'); // pages with no translation lead to the other language's home
 const t = ui(lang);
-const auditHref = Astro.url.pathname === home(lang) ? '#audit' : t.hrefs.audit;
+const auditHref = auditWa(lang);
 const links = [
   { href: home(lang), label: t.nav.home },
   { href: t.hrefs.services, label: t.nav.services },
   { href: t.hrefs.work, label: t.nav.work },
   { href: t.hrefs.pricing, label: t.nav.pricing },
   { href: t.hrefs.about, label: t.nav.about },
+  { href: t.hrefs.contact, label: t.nav.contact },
 ];
 ---
 <header class="site-header" data-header>
@@ -23,11 +25,17 @@ const links = [
     {focus ? (
       <nav class="nav-links nav-links--focus" aria-label="Main"><a href={t.hrefs.contact}>{t.nav.contact}</a></nav>
     ) : (<>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>{t.nav.menu}</button>
+    <a class="lang-ic" href={alt} hreflang={lang === 'hi' ? 'en-IN' : 'hi-IN'} lang={lang === 'hi' ? 'en' : 'hi'} aria-label={t.nav.otherLabel} title={t.nav.otherLabel}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.600 3.900 5.600 3.900 9S14.600 18.400 12 21c-2.600-2.600-3.900-5.600-3.900-9S9.400 5.600 12 3z"/></g></svg>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={t.nav.menu} data-menu>
+      <svg class="ic-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <svg class="ic-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
     <nav id="site-nav" class="nav-links" aria-label="Main">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
       <a class="btn btn--sm btn--wa-outline" href={site.whatsappHref}><WaIcon />{t.nav.whatsapp}</a>
-      {alt && <a class="lang-switch" href={alt} hreflang={lang === 'hi' ? 'en-IN' : 'hi-IN'} lang={lang === 'hi' ? 'en' : 'hi'} aria-label={t.nav.otherLabel}>{t.nav.other}</a>}
+      <a class="lang-switch" href={alt} hreflang={lang === 'hi' ? 'en-IN' : 'hi-IN'} lang={lang === 'hi' ? 'en' : 'hi'} aria-label={t.nav.otherLabel}>{t.nav.other}</a>
       <a class="btn btn--sm" href={auditHref}>{t.audit} <span aria-hidden="true">↗</span></a>
     </nav>
     </>)}

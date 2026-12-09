@@ -19,18 +19,14 @@ if (header && menuBtn) {
   matchMedia('(min-width: 900px)').addEventListener('change', (e) => e.matches && setOpen(false));
 }
 
-// Hero form: carry the website into the full form, then focus the next empty field.
+// Hero form: open WhatsApp with the audit request and the typed website already in the message.
 const hero = $('[data-hero-form]');
 const full = $('[data-audit-form]');
-if (hero && full) {
+if (hero) {
   hero.addEventListener('submit', (e) => {
     e.preventDefault();
     const value = $('input', hero).value.trim();
-    const site = $('[name=website]', full);
-    if (value) site.value = value;
-    $('#audit').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-    const next = [...full.querySelectorAll('input:not([name=company]), textarea')].find((f) => !f.value);
-    setTimeout(() => (next || site).focus({ preventScroll: true }), reduced ? 0 : 450);
+    location.href = hero.dataset.wa + (value ? encodeURIComponent(value) : '');
   });
 }
 

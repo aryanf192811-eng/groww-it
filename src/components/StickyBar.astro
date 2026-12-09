@@ -1,12 +1,11 @@
 ---
-import { site } from '../config/site';
-import { langOf, ui, home } from '../config/ui';
+import { langOf, ui, home, auditWa } from '../config/ui';
 const lang = langOf(Astro.url.pathname);
 const t = ui(lang);
 const { here = false } = Astro.props; // here: the page has its own #audit form (landing pages)
-const auditHref = here || Astro.url.pathname === home(lang) ? '#audit' : t.hrefs.audit;
+const formHref = here || Astro.url.pathname === home(lang) ? '#audit' : t.hrefs.audit;
 ---
 <aside class="sticky-bar" data-sticky aria-label={t.sticky.label}>
-  <a class="btn btn--sm" href={auditHref}>{t.audit} <span aria-hidden="true">↗</span></a>
-  <a class="btn btn--sm btn--wa" href={site.whatsappHref}>{t.sticky.wa}</a>
+  <a class="btn btn--sm btn--wa" href={auditWa(lang)}>{t.audit} <span aria-hidden="true">↗</span></a>
+  <a class="btn btn--sm btn--ghost" href={formHref}>{t.sticky.form}</a>
 </aside>

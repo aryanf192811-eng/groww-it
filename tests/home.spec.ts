@@ -36,13 +36,26 @@ test('phone: only one audit button on the first screen', async ({ page }) => {
   expect(heroBtn).toBe(true);
 });
 
-test('hero field accepts a bare domain and carries it into the form', async ({ page }) => {
+test('audit buttons open WhatsApp with the request already typed', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page.locator('#hero-site').fill('myclinic.com');
-  await page.locator('#hero-form button').click();
-  await expect(page.locator('#f-website')).toHaveValue('myclinic.com');
-  await expect(page.locator('#f-name')).toBeFocused(); // first empty field
+  expect(await page.locator('#hero-form').getAttribute('data-wa')).toContain('text=Hi%2C%20I%20would%20like%20a%20free%20website%20audit');
+  for (const l of await page.getByRole('link', { name: /Get a free website audit/ }).all()) expect(await l.getAttribute('href')).toContain('text=');
+});
+
+test('phone header: globe switches language, menu button becomes a visible close', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/');
+  await expect(page.locator('.lang-ic')).toBeVisible();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(page.locator('.menu-btn .ic-close')).toBeVisible();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(page.locator('#site-nav')).toBeHidden();
+  await page.locator('.lang-ic').click();
+  await expect(page).toHaveURL(/\/hi\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'hi-IN');
+  await page.locator('.lang-ic').click();
+  await expect(page).toHaveURL(/localhost:\d+\/$/);
 });
 
 test('sticky bar: hidden on first screen, shown after the hero, hidden at the form and while typing', async ({ page }) => {

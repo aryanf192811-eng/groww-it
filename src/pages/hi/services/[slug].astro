@@ -1,4 +1,5 @@
 ---
+import { auditWa } from '../../../config/ui';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import Illustration from '../../../components/Illustration.astro';
@@ -23,7 +24,7 @@ const serviceSchema = {
 ---
 <Base alt={`/services/${slug}/`} title={`${s.title} | ${site.name}`} description={s.description} crumbs={[{ name: s.name, href: Astro.url.pathname }]} schema={[serviceSchema]}>
   <PageHero kicker="सेवा" title={s.h1} lede={s.lede} crumbs={crumbs} tone="sand">
-    <a class="btn" href="/hi/free-audit/">मुफ़्त वेबसाइट ऑडिट पाएँ <span aria-hidden="true">↗</span></a>
+    <a class="btn" href={auditWa('hi')}>मुफ़्त वेबसाइट ऑडिट पाएँ <span aria-hidden="true">↗</span></a>
     <span class="link-note"><b>{s.price.from}</b> से, {s.unit}</span>
     <Fragment slot="art"><Illustration name={s.art} /></Fragment>
   </PageHero>

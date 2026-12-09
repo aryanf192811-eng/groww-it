@@ -16,7 +16,7 @@ export const faqsEn = [
   { q: 'Do you work with businesses outside my city?', a: `Yes. We work remotely with businesses ${site.area}, so you do not need to be in the same city as us. Everything happens over WhatsApp, calls and shared documents.` },
   { q: 'What do you need from me to start?', a: 'Your website or Google profile link, a short description of the problem you want solved, and a WhatsApp number. For a new website we also ask for your photos, services and contact details, and we help you collect them.' },
   { q: 'What happens to the details I send?', a: 'We use them only to reply to your request. We keep them for up to 12 months and then delete them. Read the privacy policy for the full detail.' },
-  { q: 'Do you only work with clinics?', a: `No. Clinics are our focus, but we also work with other local businesses ${site.area}, such as dental practices, physiotherapists, salons and coaching centres.` },
+  { q: 'Which kinds of business do you work with?', a: `Any kind. Shops, clinics, salons, restaurants, coaching centres, service firms and startups ${site.area}. We also build web apps and internal tools, as our work page shows.` },
 ];
 
 export const faqsHi = [
@@ -33,5 +33,5 @@ export const faqsHi = [
   { q: 'क्या आप मेरे शहर के बाहर के व्यवसायों के साथ काम करते हैं?', a: 'हाँ। हम पूरे भारत के व्यवसायों के साथ दूर से काम करते हैं, इसलिए आपको हमारे शहर में होने की ज़रूरत नहीं। सब कुछ WhatsApp, कॉल और साझा दस्तावेज़ों से होता है।' },
   { q: 'शुरू करने के लिए आपको मुझसे क्या चाहिए?', a: 'आपकी वेबसाइट या Google प्रोफ़ाइल का लिंक, जो समस्या सुलझानी है उसका छोटा विवरण, और एक WhatsApp नंबर। नई वेबसाइट के लिए हम आपकी तस्वीरें, सेवाएँ और संपर्क जानकारी भी माँगते हैं, और इकट्ठा करने में मदद करते हैं।' },
   { q: 'मैं जो जानकारी भेजता हूँ उसका क्या होता है?', a: 'हम उसे सिर्फ़ आपके अनुरोध का जवाब देने के लिए इस्तेमाल करते हैं। उसे 12 महीने तक रखते हैं और फिर मिटा देते हैं। पूरा विवरण प्राइवेसी पॉलिसी (अंग्रेज़ी में) में है।' },
-  { q: 'क्या आप सिर्फ़ क्लिनिक के साथ काम करते हैं?', a: 'नहीं। हमारा ध्यान क्लिनिक पर है, पर हम डेंटल क्लिनिक, फ़िज़ियोथेरेपिस्ट, सैलून और कोचिंग सेंटर जैसे दूसरे स्थानीय व्यवसायों के साथ भी पूरे भारत में काम करते हैं।' },
+  { q: 'आप किस तरह के व्यवसायों के साथ काम करते हैं?', a: 'हर तरह के। दुकान, क्लिनिक, सैलून, रेस्टोरेंट, कोचिंग सेंटर, सेवा फ़र्म और स्टार्टअप, पूरे भारत में। हम वेब ऐप और आंतरिक टूल भी बनाते हैं, जैसा हमारा काम पेज दिखाता है।' },
 ];

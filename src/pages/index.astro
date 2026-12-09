@@ -11,6 +11,7 @@ import Illustration from '../components/Illustration.astro';
 import FounderPhoto from '../components/FounderPhoto.astro';
 import { site, auditCta } from '../config/site';
 import { faqsEn as faqs } from '../content/faqs';
+import { auditWa } from '../config/ui';
 
 const { prices } = site;
 const services = [
@@ -46,22 +47,22 @@ const steps = [
   { t: 'Launch', art: 'launch', you: 'Approve the final version.', get: 'A live site with tracking, redirects from your old site and a handover.' },
   { t: 'Improve', art: 'improve', you: 'Read a short monthly report.', get: 'The next fixes, based on real calls and messages.' },
 ];
-const searches = ['website for clinic', 'doctor website design', 'dental clinic website', 'physiotherapy website', 'local business website', 'small business website India', 'website design cost India', 'local SEO India', 'Google Business Profile setup', 'Google Maps ranking help', 'Google Ads for clinics', 'Google Ads management', 'free website audit', 'website speed check', 'mobile friendly website', 'website with WhatsApp button', 'Hindi website design', 'website redesign', 'clinic near me marketing', 'digital marketing for clinics'];
+const searches = ['website for small business', 'website for shop', 'startup website India', 'website for clinic', 'doctor website design', 'salon website', 'restaurant website', 'coaching centre website', 'local business website', 'small business website India', 'website design cost India', 'local SEO India', 'Google Business Profile setup', 'Google Maps ranking help', 'Google Ads for clinics', 'Google Ads management', 'free website audit', 'website speed check', 'mobile friendly website', 'website with WhatsApp button', 'Hindi website design', 'website redesign', 'clinic near me marketing', 'digital marketing for clinics'];
 ---
 <Base
   alt="/hi/"
   home
-  title={`${site.name}: websites and local SEO for clinics and local businesses`}
+  title={`${site.name}: websites, local SEO and Google Ads for any business`}
   description={`We build fast websites and set up local search so more people call or WhatsApp you. Get a free website audit from ${site.name}.`}
 >
   <section class="wrap hero" aria-labelledby="hero-h">
     <div>
       <div class="pill"><Icon name="search" />Websites &amp; local search for businesses {site.area}</div>
       <h1 id="hero-h">We build websites that turn <em>searches into calls.</em></h1>
-      <p class="lead">For clinics and local businesses that want more people to find them, trust them and get in touch.</p>
-            <form class="auditbox" id="hero-form" action="/free-audit/" method="get" data-hero-form>
-        <label class="sr-only" for="hero-site">Your website, for example myclinic.com</label>
-        <input id="hero-site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="Your website, e.g. myclinic.com" />
+      <p class="lead">For shops, services, startups, clinics and every local business that wants more people to find them, trust them and get in touch.</p>
+            <form class="auditbox" id="hero-form" action={site.whatsappHref} method="get" data-hero-form data-wa={auditWa('en')}>
+        <label class="sr-only" for="hero-site">Your website, for example yourbusiness.com</label>
+        <input id="hero-site" name="text" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="Your website, e.g. yourbusiness.com" />
         <button class="btn" type="submit">{auditCta} <span aria-hidden="true">↗</span></button>
       </form>
       <ul class="tagrow" aria-label="What we do">{site.taglineKeywords.map((k, i) => <li><Icon name={['phone', 'pin', 'growth'][i]} />{k}</li>)}</ul>
@@ -117,7 +118,7 @@ const searches = ['website for clinic', 'doctor website design', 'dental clinic 
       <div>
         <ul class="checklist">{checks.map((c) => <li class="check">{c}</li>)}</ul>
         <p class="band-get"><b>You get:</b> the top three fixes in priority order, from a person. We reply within {site.replyTime}.</p>
-        <a class="btn" href="#audit">{auditCta} <span aria-hidden="true">↗</span></a>
+        <a class="btn" href={auditWa('en')}>{auditCta} <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>

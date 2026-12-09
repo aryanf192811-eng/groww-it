@@ -491,3 +491,20 @@
 /* FAQ: capped list, link to the full page, WhatsApp card after the questions */
 .faq-more { margin: 22px 0 0; }
 .wa-card--after { margin-top: 28px; }
+
+/* Mobile header: globe icon for language, icon-only menu button that becomes an X */
+.lang-ic { display: none; }
+.menu-btn .ic-close { display: none; }
+.menu-btn[aria-expanded='true'] .ic-close { display: block; }
+.menu-btn[aria-expanded='true'] .ic-open { display: none; }
+@media (max-width: 899px) {
+  .nav { gap: 6px; }
+  .brand { margin-right: auto; }
+  .lang-ic { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: var(--maroon); }
+  .lang-ic:hover { background: var(--sand, #f6e9d9); }
+  .menu-btn { width: 44px; padding: 0; justify-content: center; border-radius: 50%; }
+  .nav-links a.lang-switch { display: none; }
+}
+
+/* Devanagari is costly to lay out; skip off-screen sections on Hindi pages too. */
+:lang(hi-IN) :is(.sand-section, .white-section, .services, #process) { content-visibility: auto; contain-intrinsic-size: auto 640px; }
