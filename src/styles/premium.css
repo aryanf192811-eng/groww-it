@@ -461,3 +461,12 @@
 .legal > *, .legal-toc { min-width: 0; }
 .lsec a { padding-block: 14px; margin-block: -14px; }
 @media (min-width: 1000px) { .legal-toc a { min-height: 44px; } }
+
+/* real screens on story pages */
+.shots { display: grid; gap: 16px; margin: 6px 0 26px; align-items: start; }
+.shot { margin: 0; } .shot figcaption, .shot-wide figcaption { margin-top: 10px; text-align: center; font-size: 15px; font-weight: 700; color: var(--muted); }
+.shots .phone.mini { width: 100%; box-shadow: var(--shadow); }
+.shots-wide { display: grid; gap: 22px; margin-top: 8px; } .shot-wide { margin: 0; }
+.shot-wide .browser-frame img { width: 100%; height: auto; display: block; }
+@media (max-width: 699px) { .shots.rail > li { flex-basis: min(62%, 250px); } .shots-wide { gap: 26px; } }
+@media (min-width: 700px) { .shots { grid-template-columns: repeat(auto-fit, minmax(160px, 200px)); justify-content: center; gap: 18px; } .shots-wide { grid-template-columns: repeat(2, 1fr); } .shots-wide--one { grid-template-columns: minmax(0, 880px); justify-content: center; } }

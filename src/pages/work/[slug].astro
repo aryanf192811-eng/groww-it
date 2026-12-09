@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
@@ -22,7 +23,11 @@ const title = t1.length <= 65 ? t1 : `${p.title} case study | ${site.name}`;
 const description = `${p.line} Built by ${people.map((f) => f.name).join(' and ')}.`.slice(0, 160);
 let n = 0;
 const tag = () => ++n;
-const hasPhones = !!p.phones?.length;
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/work/*/*.jpg', { eager: true });
+const shots = (p.shots ?? []).map((s) => ({ ...s, img: imgs[`../../assets/work/${p.slug}/${s.f}.jpg`]?.default })).filter((s) => s.img);
+const phoneShots = shots.filter((s) => s.kind === 'phone');
+const wideShots = shots.filter((s) => s.kind === 'wide');
+const hasPhones = !!p.phones?.length && phoneShots.length === 0;
 ---
 <Base
   title={title}
@@ -52,6 +57,34 @@ const hasPhones = !!p.phones?.length;
       <li><span class="story-ico story-ico--t"><Icon name="chart" /></span><b>Where it stands</b><span>{p.state}</span></li>
     </ol>
   </section>
+
+  {shots.length > 0 && (
+    <section class="wrap section" aria-labelledby="screens-h">
+      <div class="sec-head"><p class="chapter-tag"><span>{tag()}</span> Real screens</p><h2 class="chapter-title" id="screens-h">See it in use</h2></div>
+      {phoneShots.length > 0 && (
+        <ul class="shots rail" tabindex="0" aria-label="App screens, swipe for more">
+          {phoneShots.map((s) => (
+            <li>
+              <figure class="shot">
+                <div class="phone mini"><div class="phone-screen"><Picture src={s.img} formats={['avif', 'webp']} widths={[240, 360, 480]} sizes="(min-width: 1000px) 230px, 62vw" alt={s.alt} loading="lazy" decoding="async" /></div></div>
+                <figcaption>{s.cap}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )}
+      {wideShots.length > 0 && (
+        <div class:list={['shots-wide', wideShots.length === 1 && 'shots-wide--one']}>
+          {wideShots.map((s) => (
+            <figure class="shot-wide">
+              <div class="browser-frame"><Picture src={s.img} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 1000px) 600px, 92vw" alt={s.alt} loading="lazy" decoding="async" /></div>
+              <figcaption>{s.cap}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </section>
+  )}
 
   {p.cast && (
     <section class="section sand-section" aria-labelledby="cast-h">

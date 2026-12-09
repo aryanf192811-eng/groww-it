@@ -11,6 +11,7 @@ export type Project = {
   cast?: Item[]; castTitle?: string;
   flow?: Item[]; flowTitle?: string;
   phones?: string[];
+  shots?: { f: string; cap: string; alt: string; kind: 'phone' | 'wide' }[]; // real screens in src/assets/work/<slug>/<f>.jpg
   decisions?: { t: string; d: string }[];
   built: string[]; stack: string[];
   href?: string; demo?: string;
@@ -49,6 +50,16 @@ export const projects: Project[] = [
       { t: 'Numbers are never invented', d: 'The AI narrates results from real data. It does not make up costs or distances.' },
       { t: 'Attacked before it was called done', d: 'The backend went through 13 rounds of adversarial testing, and the issues found were closed.' },
     ],
+    shots: [
+      { f: 'tourist-home', kind: 'phone', cap: 'Tourist app: home', alt: 'The Aaraksha tourist app on a phone: a welcome screen, a Discover Northeast India card, a safety shortcut and destination cards with safety badges.' },
+      { f: 'tourist-providers', kind: 'phone', cap: 'Verified local providers', alt: 'The tourist app listing government-registered local guides, lodges and tour operators with Call, Chat and Request to book buttons.' },
+      { f: 'tourist-safety', kind: 'phone', cap: 'Safety centre and SOS', alt: 'The tourist app safety centre with a large Send SOS button, specific emergency types and a Dead Man’s Switch.' },
+      { f: 'tourist-trip', kind: 'phone', cap: 'A trip with its safety index', alt: 'A trip screen showing a Travel Safety Index of 83, Low Risk, with itinerary, budget and packing tabs.' },
+      { f: 'rescuer-job', kind: 'phone', cap: 'Rescuer app: active job', alt: 'The rescuer app showing an active rescue job on a map with a route and a Start navigation button.' },
+      { f: 'guardian-live', kind: 'phone', cap: 'Family tracking link', alt: 'The no-login family link showing a rescuer’s live position on a map.' },
+      { f: 'govt-dashboard', kind: 'wide', cap: 'Government command centre', alt: 'The government command-centre dashboard showing SOS incidents over time and emergency types.' },
+      { f: 'govt-map', kind: 'wide', cap: 'Live tourist map', alt: 'The government live tourist map of Northeast India with active tourists marked.' },
+    ],
     built: ['An AI travel assistant that plans and costs a real itinerary.', 'A directory of verified hotels, homestays, guides and artisan cooperatives, shown inside the trip.', 'Offline SOS over SMS and a Dead Man’s Switch that fires if you go silent.', 'A rescuer network with live location and road routing.', 'A tamper-evident trip record using a SHA-256 hash chain.', 'An E-FIR report flow that reaches the right officer queue.'],
     stack: ['Node.js', 'Express', 'PostgreSQL', 'Socket.IO', 'React 19', 'TypeScript', 'MapLibre', 'Twilio', 'Gemini'],
   },
@@ -86,6 +97,12 @@ export const projects: Project[] = [
       { t: 'Distress Sale Shield', d: 'If a farmer lists 20% or more below the fair price, the bot steps in with the real numbers and options before the sale.' },
       { t: 'Honest about what is mock', d: 'Every integration that is not live is labelled as a sandbox, not passed off as real.' },
       { t: 'Tested, not assumed', d: 'A regression suite of 189 checks runs against the real database and server.' },
+    ],
+    shots: [
+      { f: 'farmer', kind: 'phone', cap: 'Farmer dashboard', alt: 'The BharatPure farmer dashboard showing a trust score, live demand signals and recent batches.' },
+      { f: 'trust', kind: 'phone', cap: 'Trust score', alt: 'The BharatPure trust score screen showing a score of 67 with its breakdown.' },
+      { f: 'browse', kind: 'phone', cap: 'Consumer marketplace', alt: 'The BharatPure consumer marketplace listing verified produce with quality scores and prices.' },
+      { f: 'trace', kind: 'phone', cap: 'QR batch trace', alt: 'The BharatPure QR trace screen showing a batch’s farm-to-fork event timeline.' },
     ],
     built: ['A WhatsApp bot with voice notes in Hindi, Hinglish and English.', 'QR-verified provenance for consumers.', 'Escrow-protected checkout with zero commission to farmers.', 'Cold-chain breach auto-reroute.', 'Trust score tiers and a micro-credit eligibility indicator.', 'A next-season crop advisory from the demand forecast.'],
     stack: ['Node.js', 'PostgreSQL', 'FastAPI', 'OR-Tools', 'Gemini', 'PWA', 'WhatsApp'],
@@ -146,7 +163,7 @@ export const projects: Project[] = [
     keywords: ['social network development', 'campus app', 'real-time feed', 'marketplace app development', 'Razorpay payment integration', 'event management app', 'React Node.js development'],
     problem: 'Campus life is scattered across group chats, notice boards and separate apps for events, buying and selling, and the mess.',
     approach: 'One place for the whole campus, with real-time updates, a calm glass-style interface and payments built in.',
-    state: 'Built and deployed as a full-stack project.', demo: 'https://latent-mu.vercel.app',
+    state: 'Built as a full-stack project.',
     numbers: [{ n: '50k', l: 'students it is designed for' }, { n: '8', l: 'modules in one app' }],
     castTitle: 'Eight modules, one login', cast: [
       { icon: 'chat', t: 'Campus feed', d: 'Real-time posts, announcements and polls.' },
@@ -186,19 +203,23 @@ export const projects: Project[] = [
     stack: ['Node.js', 'Express', 'PostgreSQL', 'React 19', 'Zustand', 'React Query', 'Tailwind'],
   },
   {
-    slug: 'hrms-dashboard', title: 'HRMS Dashboard', kind: 'build', badge: 'Founder build', category: 'HR dashboard interface',
+    slug: 'hrms-dashboard', title: 'Dayflow HRMS', kind: 'build', badge: 'Founder build', category: 'HR dashboard interface',
     founders: [G], art: 'office', tone: 't',
-    line: 'A clean HR management interface with dashboard and profile views, built from a Figma design.',
+    line: 'An HR command centre for employees, attendance, leave and payroll, built from a Figma design.',
     keywords: ['HR dashboard design', 'HRMS interface', 'admin dashboard UI', 'React dashboard', 'Figma to code', 'employee portal design'],
     problem: 'HR software is often crowded and hard to scan. A good interface comes before good data.',
     approach: 'Turn a Figma design into a fast React single-page app with proper routing, using sample data so the experience can be reviewed before the backend exists.',
-    state: 'An interface build running on sample data, deployed for review.', demo: 'https://hrms69.vercel.app',
+    state: 'An interface build on sample data, deployed for review. Sample logins are shown on its sign-in page.', demo: 'https://hrms69.vercel.app',
     flowTitle: 'Design to deployed', flow: [
       { icon: 'edit', t: 'Figma design', d: 'The layout and components come from a design file.' },
       { icon: 'list', t: 'React and Vite', d: 'Components, routing and responsive layouts.' },
       { icon: 'speed', t: 'Deployed on Vercel', d: 'A single-page app with correct fallback routing.' },
     ],
-    built: ['Dashboard and profile views.', 'Client-side routing for each screen.', 'Sample data so the flows can be shown before a backend.'],
+    shots: [
+      { f: 'desktop', kind: 'wide', cap: 'HR command centre', alt: 'The Dayflow HR dashboard showing employee, leave and absence cards, a retention risk panel and an intervention queue.' },
+      { f: 'mobile', kind: 'phone', cap: 'On a phone', alt: 'The Dayflow HR dashboard on a phone.' },
+    ],
+    built: ['A dashboard for headcount, leave requests and absences, with a retention-risk panel.', 'Separate employee and HR views: profile, attendance, leave and payroll.', 'Client-side routing for each screen.', 'Sample data so the flows can be shown before a backend.'],
     stack: ['React', 'Vite', 'Figma', 'Vercel'],
   },
   {
@@ -232,6 +253,9 @@ export const projects: Project[] = [
       { icon: 'lock', t: 'Local model converts it', d: 'Inference runs locally through Ollama.' },
       { icon: 'speed', t: 'Run and compare', d: 'Run both versions and compare the output and complexity.' },
     ],
+    shots: [
+      { f: 'app', kind: 'wide', cap: 'The CodeVerter app', alt: 'CodeVerter converting code between languages, with source and result side by side.' },
+    ],
     built: ['Conversion across 25+ languages.', 'A Run and Compare view.', 'Optional cloud fallback, off by default.'],
     stack: ['TypeScript', 'React', 'Ollama', 'C++'],
   },
@@ -264,8 +288,11 @@ export const projects: Project[] = [
       { t: 'Real-time where it matters', d: 'Socket.IO powers queues, tracking and emergency alerts.' },
       { t: 'Wellness, not just illness', d: 'Mood tracking, habits and workouts sit beside hospital care.' },
     ],
+    shots: [
+      { f: 'home', kind: 'wide', cap: 'Healthcare+ home', alt: 'The Healthcare+ home page with an emergency dispatch button and the headline The Future of Smart Healthcare.' },
+    ],
     built: ['Appointments, queues and consultations.', 'Prescriptions with a pharmacy workflow.', 'Lab orders and results.', 'Billing and payments.', 'An emergency SOS with live tracking.', 'Mental and physical wellness journeys.'],
-    stack: ['Node.js', 'React', 'PostgreSQL', 'Prisma', 'Socket.IO'], demo: 'https://healthcare-coral-delta.vercel.app',
+    stack: ['Node.js', 'React', 'PostgreSQL', 'Prisma', 'Socket.IO'],
   },
   {
     slug: 'deliveriq', title: 'DeliverIQ', kind: 'build', badge: 'Founder build', category: 'Data analytics dashboard',
@@ -274,7 +301,7 @@ export const projects: Project[] = [
     keywords: ['data analytics dashboard', 'business intelligence dashboard', 'Python FastAPI development', 'Pandas data processing', 'Chart.js dashboard', 'CSV and Excel export', 'delivery analytics'],
     problem: 'Raw delivery spreadsheets hide the answer to a simple question: where are orders slowest, and where is the margin?',
     approach: 'Clean and analyse the data in Python, then show it in an interactive React dashboard with filters that recompute every chart.',
-    state: 'Built as a full-stack analytics project.', demo: 'https://food-delivery-dashboard-sandy.vercel.app',
+    state: 'Built as a full-stack analytics project.',
     numbers: [{ n: '35', l: 'locations analysed' }, { n: '33', l: 'rating tiers handled' }, { n: '4', l: 'core analyses' }],
     flowTitle: 'From spreadsheet to insight', flow: [
       { icon: 'file', t: 'Ingest', d: 'Load the Excel dataset and clean it.' },
@@ -300,6 +327,10 @@ export const projects: Project[] = [
       { icon: 'pin', t: 'Local trust', d: 'Service areas and a ~20 km radius are stated plainly.' },
     ],
     phones: ['hero', 'cards', 'form'],
+    shots: [
+      { f: 'mobile', kind: 'phone', cap: 'On a phone', alt: 'The Suraj Kumar Waterproofing home page on a phone, with a WhatsApp inspection button and a call button.' },
+      { f: 'desktop', kind: 'wide', cap: 'On a desktop', alt: 'The Suraj Kumar Waterproofing home page on a desktop screen.' },
+    ],
     built: ['Service pages by structure zone.', 'Pre-filled English or Hinglish enquiry messages.', 'Service-area and FAQ sections.', 'Static prerendering for a fast first load.'],
     stack: ['React', 'TypeScript', 'Vite', 'Vercel'],
   },
@@ -320,6 +351,10 @@ export const projects: Project[] = [
       { icon: 'phone', t: 'Book a test ride', d: 'At the showroom or at home.' },
     ],
     phones: ['hero', 'cards', 'price'],
+    shots: [
+      { f: 'desktop', kind: 'wide', cap: 'Home showcase', alt: 'The Scooty Bazaar home page with a large scooter hero, specs strip and navigation.' },
+      { f: 'mobile', kind: 'phone', cap: 'On a phone', alt: 'The Scooty Bazaar home page on a phone.' },
+    ],
     built: ['A four-model hero slider with live colour switching.', 'A catalogue with search and filters.', 'A comparison matrix.', 'An EMI calculator.', 'A guided four-step Become a Seller flow.'],
     stack: ['React', 'JavaScript', 'CSS', 'Vercel'],
   },
