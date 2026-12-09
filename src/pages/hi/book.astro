@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import BookingForm from '../../components/BookingForm.astro';
+import Faq from '../../components/Faq.astro';
+import { site } from '../../config/site';
+
+const steps = [
+  { t: 'दिन और समय चुनिए', d: 'बताइए कॉल किस बारे में है और आपको कब सुविधा है।' },
+  { t: 'हम WhatsApp पर पक्का करते हैं', d: `एक संस्थापक ${site.replyTimeHi} के भीतर समय पक्का करने के लिए जवाब देता है।` },
+  { t: 'बात कीजिए', d: 'आप अपनी ज़रूरत बताइए। हम ईमानदारी से बताते हैं कि क्या काम आएगा और उसकी कीमत क्या होगी।' },
+];
+const faqs = [
+  { q: 'क्या कॉल का कोई शुल्क है?', a: 'नहीं। कोई शुल्क नहीं है और हमें चुनने की कोई बाध्यता नहीं।' },
+  { q: 'मैं किससे बात करूँगा/करूँगी?', a: 'तीन संस्थापकों में से एक से, जो काम भी खुद करते हैं। हम कौन हैं, यह हमारे बारे में पेज पर देखिए।' },
+  { q: 'क्या समय तुरंत पक्का हो जाता है?', a: 'नहीं। आपका चुना हुआ समय एक अनुरोध है। अंतिम समय हम WhatsApp पर आपके साथ पक्का करते हैं।' },
+];
+---
+<Base
+  alt="/book/"
+  title={`कॉल बुक करें | ${site.name}`}
+  description="अपनी वेबसाइट, लोकल सर्च या Google Ads के बारे में कॉल के लिए दिन और समय चुनिए। एक संस्थापक WhatsApp पर समय पक्का करता है।"
+  crumbs={[{ name: 'कॉल बुक करें', href: '/hi/book/' }]}
+  focus
+>
+  <PageHero kicker="कॉल बुक करें" title="अपने व्यवसाय के बारे में एक संस्थापक से बात कीजिए" lede={`दिन और समय चुनिए। हम ${site.replyTimeHi} के भीतर WhatsApp पर उसे पक्का करते हैं।`} crumbs={[{ name: 'कॉल बुक करें' }]} scene="contact" />
+  <BookingForm />
+  <section class="wrap section" aria-labelledby="how-h">
+    <div class="sec-head"><h2 class="sec-title" id="how-h">इसके बाद क्या होता है</h2></div>
+    <ol class="process process--3 rail" tabindex="0">
+      {steps.map((s, i) => <li class="step"><small>0{i + 1}</small><h3>{s.t}</h3><p>{s.d}</p></li>)}
+    </ol>
+  </section>
+  <Faq items={faqs} title="बुक करने से पहले" />
+</Base>

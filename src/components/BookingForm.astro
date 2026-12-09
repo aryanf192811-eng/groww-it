@@ -1,0 +1,65 @@
+---
+import { site } from '../config/site';
+import { langOf, ui } from '../config/ui';
+const lang = langOf(Astro.url.pathname);
+const t = ui(lang);
+const f = t.form, b = t.book;
+const reply = lang === 'hi' ? site.replyTimeHi : site.replyTime;
+const msgs = JSON.stringify({ sending: f.sending, sent: b.sentWa, failed: f.failed, network: f.network, wa: f.waLink, check: f.check });
+const tpl = b.msg.replace('{name}', site.name);
+const labels = JSON.stringify({ topics: b.topics, slots: b.slots });
+---
+<section class="form-section" id="audit" aria-labelledby="book-h">
+  <div class="wrap form-grid">
+    <div class="form-intro">
+      <div class="kicker">{b.kicker}</div>
+      <h2 id="book-h">{b.h}</h2>
+      <p>{b.intro(reply)}</p>
+      <p class="field-hint">{b.hint}</p>
+    </div>
+    <form class="audit-form" method="post" action="/api/book" data-audit-form data-msgs={msgs} data-wa-tpl={tpl} data-wa={site.whatsappHref} data-labels={labels}>
+      <div class="field">
+        <label for="b-name">{f.name}</label>
+        <input id="b-name" name="name" required maxlength="100" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="b-whatsapp">{f.wa}</label>
+        <input id="b-whatsapp" name="whatsapp" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="98765 43210" />
+      </div>
+      <div class="field field--full">
+        <label for="b-topic">{b.topic}</label>
+        <select id="b-topic" name="topic" required>
+          {Object.entries(b.topics).map(([v, l]) => <option value={v}>{l}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="b-date">{b.date}</label>
+        <input id="b-date" name="date" type="date" required data-date />
+      </div>
+      <div class="field">
+        <label for="b-slot">{b.slot}</label>
+        <select id="b-slot" name="slot" required>
+          {Object.entries(b.slots).map(([v, l]) => <option value={v}>{l}</option>)}
+        </select>
+      </div>
+      <div class="field field--full">
+        <label for="b-website">{b.siteOpt}</label>
+        <input id="b-website" name="website" type="text" inputmode="url" maxlength="300" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="mybusiness.com" />
+      </div>
+      <div class="field field--full">
+        <label for="b-note">{b.note}</label>
+        <textarea id="b-note" name="note" maxlength="500" placeholder={b.notePh}></textarea>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="b-company">{f.honeypot}</label>
+        <input id="b-company" name="company" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="field field--full field--check">
+        <label class="consent-line" for="b-consent"><input id="b-consent" name="consent" type="checkbox" value="yes" required /><span>{f.consent.replace('{name}', site.name)} <a class="link" href={t.hrefs.privacy}>{f.privacyLink}</a>{f.consentEnd}</span></label>
+      </div>
+      <button class="btn" type="submit">{b.submit} <span aria-hidden="true">↗</span></button>
+      <p class="form-privacy">{b.privacy}</p>
+      <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+    </form>
+  </div>
+</section>

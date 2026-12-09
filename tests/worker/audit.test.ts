@@ -1,8 +1,8 @@
 // Run with: npm run test:worker   (Node's built-in test runner, no extra packages)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { handleAudit, type Env } from '../../worker/index.ts';
-import { validate, normaliseWhatsapp, normaliseWebsite } from '../../worker/validate.ts';
+import { handleAudit, handleBook, bookingRow, type Env } from '../../worker/index.ts';
+import { validate, validateBooking, normaliseWhatsapp, normaliseWebsite } from '../../worker/validate.ts';
 
 const base: Env = { ASSETS: { fetch: async () => new Response('') }, ALLOWED_ORIGINS: 'https://groww-it.com', NOTIFY_TO: 'a@b.c', MAIL_FROM: 'x@groww-it.com', SALT: 's', SHEET_ID: 'id', SHEET_TAB: 'Requests', GOOGLE_SA_EMAIL: 'sa@x', GOOGLE_SA_KEY: 'not-a-key', MOCK: '1' };
 const good = { name: 'Dr Rao', whatsapp: '98765 43210', website: 'myclinic.com', problem: 'Few calls', consent: 'yes', company: '' };
@@ -94,4 +94,49 @@ test('Google Sheets: signs a real RS256 JWT, appends with RAW, and deletes old r
     const del = JSON.parse(calls.at(-1)!.init!.body as string);
     assert.deepEqual(del.requests[0].deleteDimension.range, { sheetId: 7, dimension: 'ROWS', startIndex: 1, endIndex: 3 });
   } finally { globalThis.fetch = realFetch; }
+});
+
+// ---------- Call booking ----------
+const day = (plus: number) => new Date(Date.now() + 5.5 * 3600e3 + plus * 864e5).toISOString().slice(0, 10);
+const bookGood = { name: 'Asha', whatsapp: '98765 43210', website: '', topic: 'website', date: day(2), slot: 'morning', note: '', consent: 'yes', company: '' };
+const book = (fields: Record<string, string>) =>
+  new Request('https://groww-it.com/api/book', { method: 'POST', headers: { origin: 'https://groww-it.com', 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' }, body: new URLSearchParams(fields).toString() });
+
+test('booking: valid request succeeds', async () => { const r = await handleBook(book(bookGood), base); assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true }); });
+test('booking: needs a date inside the next 30 days, a slot, a topic and consent', async () => {
+  const bad = await handleBook(book({ ...bookGood, date: day(-1), slot: 'night', topic: 'x', consent: '' }), base);
+  assert.equal(bad.status, 400);
+  assert.deepEqual(Object.keys(((await bad.json()) as { errors: Record<string, string> }).errors).sort(), ['consent', 'date', 'slot', 'topic']);
+  assert.equal((await handleBook(book({ ...bookGood, date: day(31) }), base)).status, 400);
+  assert.equal((await handleBook(book({ ...bookGood, date: day(0) }), base)).status, 200);
+});
+test('booking: website is optional but must be valid when given, audit fields are not accepted', async () => {
+  assert.equal((await handleBook(book({ ...bookGood, website: 'mybusiness.com' }), base)).status, 200);
+  assert.equal((await handleBook(book({ ...bookGood, website: 'javascript:alert(1)' }), base)).status, 400);
+  assert.equal((await handleBook(book({ ...bookGood, problem: 'x' }), base)).status, 400);
+  assert.equal((await handleAudit(book({ ...bookGood }), base)).status, 400); // booking fields are unexpected on the audit endpoint
+});
+test('booking: the sheet row uses the audit columns with source "booking", and formulas stay plain text', () => {
+  const r = validateBooking({ ...bookGood, note: '=1+2' });
+  assert.ok(r.ok);
+  const row = bookingRow(r.value, 'T');
+  assert.equal(row.length, 7); assert.equal(row[5], 'booking'); assert.equal(row[3], '-'); assert.match(row[4], /Call .* \(morning\), topic: website\. =1\+2/);
+});
+
+// ---------- Hardening ----------
+test('cross-site and non-navigational posts are refused when the browser labels them', async () => {
+  assert.equal((await handleAudit(post(good, { 'sec-fetch-site': 'cross-site' }), base)).status, 403);
+  assert.equal((await handleAudit(post(good, { 'sec-fetch-site': 'same-site' }), base)).status, 403);
+  assert.equal((await handleAudit(post(good, { 'sec-fetch-site': 'same-origin' }), base)).status, 200);
+});
+test('one phone number is limited separately from the address', async () => {
+  const keys: string[] = [];
+  const env = { ...base, RATE: { limit: async (o: { key: string }) => { keys.push(o.key); return { success: keys.length < 2 }; } } };
+  assert.equal((await handleAudit(post(good), env)).status, 429); // second call (phone key) is refused
+  assert.equal(keys.length, 2); assert.notEqual(keys[0], keys[1]);
+});
+test('API responses carry no-store and anti-sniffing headers and never echo the visitor input', async () => {
+  const r = await handleAudit(post({ ...good, whatsapp: '123' }), base);
+  assert.equal(r.headers.get('cache-control'), 'no-store'); assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
+  assert.ok(!(await r.text()).includes('Dr Rao'));
 });

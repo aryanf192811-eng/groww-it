@@ -7,7 +7,7 @@ const indexable = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)
 const all = [...indexable, '/thank-you/'];
 
 test('sitemap lists every indexable page and nothing else', () => {
-  expect(indexable.length).toBe(40);
+  expect(indexable.length).toBe(42);
   expect(indexable).not.toContain('/thank-you/');
 });
 

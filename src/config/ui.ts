@@ -9,7 +9,7 @@ const en = {
   nav: { home: 'Home', services: 'Services', work: 'Our work', pricing: 'Pricing', faq: 'FAQ', about: 'About', contact: 'Contact', menu: 'Menu', close: 'Close', whatsapp: 'WhatsApp', other: 'हिन्दी', otherLabel: 'यह पेज हिन्दी में पढ़ें' },
   audit: 'Get a free website audit',
   waText: 'Hi, I would like a free website audit. My website or Google profile link: ',
-  hrefs: { services: '/#services', work: '/work/', pricing: '/pricing/', faq: '/faq/', about: '/about/', contact: '/contact/', audit: '/free-audit/', privacy: '/privacy-policy/', terms: '/terms/', clinics: '/industries/clinics/' },
+  hrefs: { services: '/#services', work: '/work/', pricing: '/pricing/', faq: '/faq/', book: '/book/', about: '/about/', contact: '/contact/', audit: '/free-audit/', privacy: '/privacy-policy/', terms: '/terms/', clinics: '/industries/clinics/' },
   crumbHome: 'Home',
   footer: { blurb: 'Websites, local search and Google Ads for businesses of every kind.', services: 'Services', company: 'Company', talk: 'Talk to us', chat: 'Chat on WhatsApp', book: 'Book a call', waCall: 'Hi, I would like to book a call about my website. A good time for me: ', waLabel: 'WhatsApp', reply: (t: string) => `We reply within ${t}.`, privacy: 'Privacy policy', terms: 'Terms', analytics: 'Analytics choice', websiteDesign: 'Website design', localSeo: 'Local SEO', googleAds: 'Google Ads', clinics: 'For clinics' },
   cta: { title: 'Find out what to fix first', text: (t: string) => `Send us your website and we will reply with the top three fixes within ${t}.`, or: 'or message us on WhatsApp' },
@@ -26,6 +26,16 @@ const en = {
     sending: 'Sending…', sent: 'Sent. Taking you to the next step…', failed: 'Something went wrong. Your text is still here.', network: 'We could not reach the server. Your text is still here. Please try again.', waLink: 'Message us on WhatsApp', check: 'Please check this field.',
   },
   audit_cta: 'Get a free website audit',
+  book: {
+    label: 'Book a call', kicker: 'Book a call', h: 'Pick a day and time for a call.', intro: (t: string) => `Tell us when suits you. We confirm the time with you on WhatsApp within ${t}.`,
+    topic: 'What is the call about?', topics: { website: 'A new website or redesign', 'local-seo': 'Local SEO and Google Maps', 'google-ads': 'Google Ads', 'not-sure': 'Not sure yet' },
+    date: 'Preferred date', slot: 'Preferred time', slots: { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening' }, siteOpt: 'Website or Google profile link (optional)',
+    note: 'Anything we should know? (optional)', notePh: 'For example: I run a shop in Jaipur and want orders on WhatsApp', submit: 'Request this call',
+    privacy: 'We use your details only to arrange this call and delete them after 12 months.', hint: 'This is a request. The time is confirmed once we reply on WhatsApp.',
+    sentWa: 'Request saved. Opening WhatsApp so you can send us the details…',
+    msg: 'Hi, I have just requested a call on the {name} website. Name: {nm}. Date: {date}. Time: {slot}. About: {topic}. Please confirm the time.',
+    thanksH: 'Thank you. Your call request is in.', thanksP: 'We confirm the time with you on WhatsApp. If WhatsApp did not open, message us there and mention your name and date.',
+  },
 };
 
 const hi: typeof en = {
@@ -33,7 +43,7 @@ const hi: typeof en = {
   nav: { home: 'होम', services: 'सेवाएँ', work: 'हमारा काम', pricing: 'कीमतें', faq: 'सवाल', about: 'हमारे बारे में', contact: 'संपर्क', menu: 'मेन्यू', close: 'बंद करें', whatsapp: 'WhatsApp', other: 'English', otherLabel: 'Read this page in English' },
   audit: 'मुफ़्त वेबसाइट ऑडिट पाएँ',
   waText: 'नमस्ते, मुझे मुफ़्त वेबसाइट ऑडिट चाहिए। मेरी वेबसाइट या Google प्रोफ़ाइल का लिंक: ',
-  hrefs: { services: '/hi/#services', work: '/work/', pricing: '/hi/pricing/', faq: '/hi/faq/', about: '/about/', contact: '/contact/', audit: '/hi/free-audit/', privacy: '/privacy-policy/', terms: '/terms/', clinics: '/industries/clinics/' },
+  hrefs: { services: '/hi/#services', work: '/work/', pricing: '/hi/pricing/', faq: '/hi/faq/', book: '/hi/book/', about: '/about/', contact: '/contact/', audit: '/hi/free-audit/', privacy: '/privacy-policy/', terms: '/terms/', clinics: '/industries/clinics/' },
   crumbHome: 'होम',
   footer: { blurb: 'हर तरह के व्यवसाय के लिए वेबसाइट, लोकल सर्च और Google Ads।', services: 'सेवाएँ', company: 'कंपनी', talk: 'हमसे बात करें', chat: 'WhatsApp पर बात करें', book: 'कॉल बुक करें', waCall: 'नमस्ते, मैं अपनी वेबसाइट के बारे में एक कॉल बुक करना चाहता/चाहती हूँ। मेरे लिए सही समय: ', waLabel: 'WhatsApp', reply: (t: string) => `हम ${t} के भीतर जवाब देते हैं।`, privacy: 'प्राइवेसी पॉलिसी (अंग्रेज़ी)', terms: 'शर्तें (अंग्रेज़ी)', analytics: 'एनालिटिक्स विकल्प', websiteDesign: 'वेबसाइट डिज़ाइन', localSeo: 'लोकल SEO', googleAds: 'गूगल विज्ञापन', clinics: 'क्लिनिक के लिए' },
   cta: { title: 'पहले क्या ठीक करना है, जानिए', text: (t: string) => `अपनी वेबसाइट भेजिए। हम ${t} के भीतर सबसे ज़रूरी तीन सुधार बताएँगे।`, or: 'या WhatsApp पर संदेश भेजिए' },
@@ -50,6 +60,16 @@ const hi: typeof en = {
     sending: 'भेज रहे हैं…', sent: 'भेज दिया गया। अगले पेज पर ले जा रहे हैं…', failed: 'कुछ गड़बड़ हो गई। आपका लिखा हुआ यहीं है।', network: 'सर्वर तक नहीं पहुँच सके। आपका लिखा हुआ यहीं है। कृपया दोबारा कोशिश करें।', waLink: 'WhatsApp पर संदेश भेजें', check: 'कृपया यह फ़ील्ड जाँचें।',
   },
   audit_cta: 'मुफ़्त वेबसाइट ऑडिट पाएँ',
+  book: {
+    label: 'कॉल बुक करें', kicker: 'कॉल बुक करें', h: 'कॉल के लिए दिन और समय चुनिए।', intro: (t: string) => `आपको कब सुविधा है, बताइए। हम ${t} के भीतर WhatsApp पर समय पक्का करते हैं।`,
+    topic: 'कॉल किस बारे में है?', topics: { website: 'नई वेबसाइट या रीडिज़ाइन', 'local-seo': 'लोकल SEO और गूगल मैप', 'google-ads': 'Google Ads', 'not-sure': 'अभी पक्का नहीं' },
+    date: 'पसंदीदा तारीख़', slot: 'पसंदीदा समय', slots: { morning: 'सुबह', afternoon: 'दोपहर', evening: 'शाम' }, siteOpt: 'वेबसाइट या Google प्रोफ़ाइल का लिंक (वैकल्पिक)',
+    note: 'कुछ और बताना चाहें तो (वैकल्पिक)', notePh: 'जैसे: मेरी जयपुर में दुकान है और मुझे WhatsApp पर ऑर्डर चाहिए', submit: 'यह कॉल माँगें',
+    privacy: 'हम आपकी जानकारी सिर्फ़ इस कॉल का इंतज़ाम करने के लिए इस्तेमाल करते हैं और 12 महीने बाद मिटा देते हैं।', hint: 'यह एक अनुरोध है। समय तब पक्का होता है जब हम WhatsApp पर जवाब दें।',
+    sentWa: 'अनुरोध सहेज लिया। WhatsApp खुल रहा है ताकि आप हमें जानकारी भेज सकें…',
+    msg: 'नमस्ते, मैंने अभी {name} की वेबसाइट पर कॉल के लिए अनुरोध किया है। नाम: {nm}। तारीख़: {date}। समय: {slot}। विषय: {topic}। कृपया समय पक्का कीजिए।',
+    thanksH: 'धन्यवाद। आपका कॉल अनुरोध मिल गया।', thanksP: 'हम WhatsApp पर समय पक्का करेंगे। अगर WhatsApp नहीं खुला, तो वहाँ हमें अपना नाम और तारीख़ बताकर संदेश भेजिए।',
+  },
 };
 
 export const ui = (l: Lang) => (l === 'hi' ? hi : en);

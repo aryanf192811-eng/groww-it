@@ -95,6 +95,14 @@ if (full) {
   full.addEventListener('input', (e) => { e.target.removeAttribute?.('aria-invalid'); $(`#err-${e.target.name}`, full)?.remove(); });
   const m = JSON.parse(full.dataset.msgs || '{}'); // Hindi pages pass their own messages; English falls back to the defaults below
   const hi = document.documentElement.lang === 'hi-IN';
+  // Booking form: after the request is saved, open WhatsApp with the details already typed.
+  const bookingWa = () => {
+    const L = JSON.parse(full.dataset.labels || '{}'), v = (n) => full.elements[n].value;
+    const text = full.dataset.waTpl.replace('{nm}', v('name')).replace('{date}', v('date')).replace('{slot}', L.slots?.[v('slot')] || v('slot')).replace('{topic}', L.topics?.[v('topic')] || v('topic'));
+    return `${full.dataset.wa}?text=${encodeURIComponent(text)}`;
+  };
+  const day = $('[data-date]', full);
+  if (day) { const d = new Date(), f = (x) => new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); day.min = f(d); day.max = f(new Date(d.getTime() + 30 * 864e5)); }
   full.addEventListener('submit', async (e) => {
     if (!window.fetch) return; // falls back to the normal form post
     e.preventDefault();
@@ -103,7 +111,7 @@ if (full) {
     try {
       const res = await fetch(full.action, { method: 'POST', headers: { accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(full)) });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) { track('audit_submit'); status.textContent = m.sent || 'Sent. Taking you to the next step…'; location.assign('/thank-you/'); return; }
+      if (res.ok && data.ok) { track(full.dataset.waTpl ? 'booking_submit' : 'audit_submit'); status.textContent = m.sent || 'Sent. Taking you to the next step…'; { const u = full.dataset.waTpl ? bookingWa() : ''; location.assign(u.startsWith('http') ? u : '/thank-you/'); } return; }
       status.textContent = (!hi && data.message) || m.failed || 'Something went wrong. Your text is still here.';
       if (data.errors) showErrors(hi ? Object.fromEntries(Object.keys(data.errors).map((k) => [k, m.check])) : data.errors);
       else { const wa = document.querySelector('a[href*="wa.me"]'); if (wa) { status.append(' ', Object.assign(document.createElement('a'), { href: wa.href, className: 'link', textContent: m.wa || 'Message us on WhatsApp' })); } }

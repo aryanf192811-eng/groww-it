@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import BookingForm from '../components/BookingForm.astro';
+import Faq from '../components/Faq.astro';
+import { site } from '../config/site';
+
+const steps = [
+  { t: 'Pick a day and time', d: 'Choose what the call is about and when suits you.' },
+  { t: 'We confirm on WhatsApp', d: `A founder replies within ${site.replyTime} to fix the time.` },
+  { t: 'Talk it through', d: 'You describe what you need. We tell you honestly what would help, and what it costs.' },
+];
+const faqs = [
+  { q: 'Does the call cost anything?', a: 'No. There is no charge and no obligation to hire us.' },
+  { q: 'Who will I speak to?', a: 'One of the three founders, who will also do the work. See the About page for who we are.' },
+  { q: 'Is the time confirmed straight away?', a: 'No. Your choice is a request. We confirm the final time with you on WhatsApp.' },
+];
+---
+<Base
+  alt="/hi/book/"
+  title={`Book a call | ${site.name}`}
+  description="Pick a day and time for a call about your website, local search or Google Ads. A founder confirms the time with you on WhatsApp."
+  crumbs={[{ name: 'Book a call', href: '/book/' }]}
+  focus
+>
+  <PageHero kicker="Book a call" title="Talk to a founder about your business" lede={`Choose a day and time. We confirm it with you on WhatsApp within ${site.replyTime}.`} crumbs={[{ name: 'Book a call' }]} scene="contact" />
+  <BookingForm />
+  <section class="wrap section" aria-labelledby="how-h">
+    <div class="sec-head"><h2 class="sec-title" id="how-h">What happens next</h2></div>
+    <ol class="process process--3 rail" tabindex="0">
+      {steps.map((s, i) => <li class="step"><small>0{i + 1}</small><h3>{s.t}</h3><p>{s.d}</p></li>)}
+    </ol>
+  </section>
+  <Faq items={faqs} title="Before you book" />
+</Base>

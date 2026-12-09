@@ -1,6 +1,6 @@
 // /api/audit: validates, stores the request in a Google Sheet, emails the founders. See docs/plan.md section 5.
 // Static pages are served by Workers Static Assets. This Worker runs first only for /api/*.
-import { FIELDS, validate } from './validate.ts';
+import { FIELDS, BOOK_FIELDS, validate, validateBooking, type Clean, type Booking } from './validate.ts';
 import { appendRow, deleteOlderThan, type SheetsEnv } from './google.ts';
 
 export interface Env extends SheetsEnv {
@@ -20,6 +20,9 @@ const headers = (extra: Record<string, string> = {}) => ({
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
   'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+  'cross-origin-resource-policy': 'same-origin',
+  'strict-transport-security': 'max-age=31536000',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=()',
   ...extra,
 });
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: headers({ 'content-type': 'application/json' }) });
@@ -31,17 +34,33 @@ async function hashKey(ip: string, salt: string) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
 }
 
-export async function handleAudit(request: Request, env: Env): Promise<Response> {
+type Spec<V> = {
+  fields: readonly string[];
+  check: (input: Record<string, string>) => { ok: true; value: V } | { ok: false; errors: Record<string, string> };
+  row: (v: V, when: string) => string[];
+  subject: (v: V) => string;
+  body: (v: V, when: string, stored: boolean) => string;
+  mock: string;
+  back: string;
+  phone: (v: V) => string;
+};
+
+// Shared path for every form: origin, size, field allow-list, honeypot, rate limit, validation, store, notify.
+async function intake<V>(request: Request, env: Env, spec: Spec<V>): Promise<Response> {
   const asJson = wantsJson(request);
   const fail = (status: number, message: string, errors?: unknown) =>
     asJson ? json({ ok: false, message, errors }, status)
-      : new Response(`<!doctype html><meta charset="utf-8"><title>${message}</title><p style="font:18px system-ui;max-width:32rem;margin:3rem auto;padding:0 1rem">${message} <a href="/free-audit/">Go back</a> or <a href="/contact/">contact us</a>.</p>`, { status, headers: headers({ 'content-type': 'text/html; charset=utf-8' }) });
+      : new Response(`<!doctype html><meta charset="utf-8"><title>${message}</title><p style="font:18px system-ui;max-width:32rem;margin:3rem auto;padding:0 1rem">${message} <a href="${spec.back}">Go back</a> or <a href="/contact/">contact us</a>.</p>`, { status, headers: headers({ 'content-type': 'text/html; charset=utf-8' }) });
 
   if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: headers({ allow: 'POST' }) });
 
   const origin = request.headers.get('origin');
   const allowed = env.ALLOWED_ORIGINS.split(',').map((s) => s.trim());
   if (!origin || !allowed.includes(origin)) return fail(403, 'This request did not come from our site.');
+
+  // Browsers always label cross-site requests. Anything not from our own pages is refused (CSRF and drive-by posts).
+  const site = request.headers.get('sec-fetch-site');
+  if (site && site !== 'same-origin') return fail(403, 'This request did not come from our site.');
 
   const type = request.headers.get('content-type') ?? '';
   if (!type.includes('application/x-www-form-urlencoded')) return fail(415, 'Unsupported form type.');
@@ -52,7 +71,7 @@ export async function handleAudit(request: Request, env: Env): Promise<Response>
   const params = new URLSearchParams(text);
   const input: Record<string, string> = {};
   for (const [k, v] of params) {
-    if (!(FIELDS as readonly string[]).includes(k)) return fail(400, 'Unexpected form field.');
+    if (!spec.fields.includes(k)) return fail(400, 'Unexpected form field.');
     input[k] = v;
   }
 
@@ -64,25 +83,23 @@ export async function handleAudit(request: Request, env: Env): Promise<Response>
     if (!(await env.RATE.limit({ key })).success) return fail(429, 'Too many requests. Please try again in a minute.');
   }
 
-  const result = validate(input);
+  const result = spec.check(input);
   if (!result.ok) return fail(400, 'Please check the highlighted fields.', result.errors);
-  const { name, whatsapp, website, problem } = result.value;
+  const v = result.value;
+
+  // A second limit per phone number, so one number cannot be used to flood the sheet or the inbox from many addresses.
+  if (env.RATE && !(await env.RATE.limit({ key: await hashKey(`n:${spec.phone(v)}`, env.SALT) })).success) return fail(429, 'Too many requests. Please try again in a minute.');
 
   const when = new Date().toISOString();
   let stored = false, emailed = false;
   if (env.MOCK === '1') {
-    console.log('MOCK audit request', { when, name, whatsapp, website, problem });
+    console.log(spec.mock, { when, ...v });
     stored = true;
   } else {
-    try { await appendRow(env, [when, name, whatsapp, website, problem, 'website', 'consent: yes']); stored = true; } catch (e) { console.error('sheet failed', String(e)); }
+    try { await appendRow(env, spec.row(v, when)); stored = true; } catch (e) { console.error('sheet failed', String(e)); }
     try {
       if (!env.EMAIL) throw new Error('no email binding');
-      await env.EMAIL.send({
-        to: env.NOTIFY_TO,
-        from: env.MAIL_FROM,
-        subject: `New audit request: ${name.slice(0, 60)}`,
-        text: `New free audit request\n\nName: ${name}\nWhatsApp: ${whatsapp}\nWebsite: ${website}\n\nProblem:\n${problem}\n\nReceived: ${when}\nSaved to sheet: ${stored ? 'yes' : 'NO, this email is the only copy'}\n`,
-      });
+      await env.EMAIL.send({ to: env.NOTIFY_TO, from: env.MAIL_FROM, subject: spec.subject(v), text: spec.body(v, when, stored) });
       emailed = true;
     } catch (e) { console.error('email failed', String(e)); }
   }
@@ -92,10 +109,30 @@ export async function handleAudit(request: Request, env: Env): Promise<Response>
   return asJson ? json({ ok: true }) : Response.redirect(new URL('/thank-you/', request.url).href, 303);
 }
 
+const saved = (stored: boolean) => `Saved to sheet: ${stored ? 'yes' : 'NO, this email is the only copy'}`;
+
+export const handleAudit = (request: Request, env: Env) => intake(request, env, {
+  fields: FIELDS, check: validate, back: '/free-audit/', mock: 'MOCK audit request', phone: (v) => v.whatsapp,
+  row: (v: Clean, when) => [when, v.name, v.whatsapp, v.website, v.problem, 'website', 'consent: yes'],
+  subject: (v) => `New audit request: ${v.name.slice(0, 60)}`,
+  body: (v, when, stored) => `New free audit request\n\nName: ${v.name}\nWhatsApp: ${v.whatsapp}\nWebsite: ${v.website}\n\nProblem:\n${v.problem}\n\nReceived: ${when}\n${saved(stored)}\n`,
+});
+
+export const bookingRow = (v: Booking, when: string) => [when, v.name, v.whatsapp, v.website || '-', `Call ${v.date} (${v.slot}), topic: ${v.topic}${v.note ? `. ${v.note}` : ''}`, 'booking', 'consent: yes'];
+
+// Same sheet tab and columns as the audit: the "Source" column says "booking" and the request column holds the call details.
+export const handleBook = (request: Request, env: Env) => intake(request, env, {
+  fields: BOOK_FIELDS, check: validateBooking, back: '/book/', mock: 'MOCK call booking', phone: (v) => v.whatsapp,
+  row: bookingRow,
+  subject: (v) => `New call booking: ${v.name.slice(0, 60)} on ${v.date}`,
+  body: (v, when, stored) => `New call booking\n\nName: ${v.name}\nWhatsApp: ${v.whatsapp}\nWebsite: ${v.website || '-'}\nTopic: ${v.topic}\nPreferred: ${v.date}, ${v.slot}\nNote: ${v.note || '-'}\n\nReceived: ${when}\n${saved(stored)}\nConfirm the time with them on WhatsApp.\n`,
+});
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname === '/api/audit') return handleAudit(request, env);
+    if (pathname === '/api/book') return handleBook(request, env);
     if (pathname.startsWith('/api/')) return new Response('Not found', { status: 404, headers: headers() });
     return env.ASSETS.fetch(request);
   },

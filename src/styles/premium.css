@@ -69,7 +69,7 @@
 /* audit form card */
 .form-section .form-grid { padding: 32px 22px; border-radius: 30px; background: #fdf0dc; box-shadow: var(--shadow-sm); }
 @media (min-width: 900px) { .form-section .form-grid { padding: 48px 56px; } }
-.form-section .form-grid .field input, .form-section .form-grid .field textarea { background: #fff; }
+.form-section .form-grid .field input, .form-section .form-grid .field textarea, .form-section .form-grid .field select { background: #fff; }
 .form-section .form-grid--solo { padding: 0; background: none; box-shadow: none; }
 
 /* FAQ: sticky left column */
@@ -509,12 +509,67 @@
 /* Devanagari is costly to lay out; skip off-screen sections on Hindi pages too. */
 :lang(hi-IN) :is(.sand-section, .white-section, .services, #process) { content-visibility: auto; contain-intrinsic-size: auto 640px; }
 
-/* Sticky action dock (phones): floating card with two clear, equal-weight actions */
+/* Sticky action dock (phones): frosted glass, in the style of Apple's liquid glass */
 @media (max-width: 760px) {
-  .sticky-bar { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 8px; gap: 8px; border: 1px solid var(--line); border-radius: 26px; background: #fffdf9f2; box-shadow: 0 16px 40px -10px #4a0d2b55, 0 2px 6px #4a0d2b1a; transform: translateY(140%); }
-  .sticky-bar .btn { min-height: 52px; gap: 9px; border-radius: 18px; font-size: 16px; font-weight: 800; white-space: nowrap; }
+  .sticky-bar {
+    left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 7px; gap: 7px; border-radius: 30px;
+    background: linear-gradient(180deg, #ffffffb8, #ffffff80);
+    -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid #ffffffc9;
+    box-shadow: 0 18px 44px -12px #4a0d2b66, 0 2px 8px #4a0d2b26, inset 0 1.5px 0 #ffffffe6, inset 0 -1px 0 #4a0d2b14;
+    transform: translateY(150%);
+  }
+  .sticky-bar .btn { position: relative; overflow: hidden; min-height: 52px; gap: 9px; border-radius: 23px; font-size: 16px; font-weight: 800; letter-spacing: -.005em; white-space: nowrap; border: 1px solid #ffffff59; }
+  .sticky-bar .btn::before { content: ''; position: absolute; inset: 0 0 52% 0; border-radius: inherit; background: linear-gradient(180deg, #ffffff59, #ffffff00); pointer-events: none; }
   .sticky-bar .btn svg { flex: none; }
-  .sticky-bar .btn--wa { box-shadow: 0 6px 14px -6px #0f7a3eaa; }
-  .sticky-bar .btn--book { background: var(--maroon); color: #fff; box-shadow: 0 6px 14px -6px #4a0d2baa; }
-  .sticky-bar .btn--book:hover { background: #650f3a; color: #fff; }
+  .sticky-bar .btn--wa { background: #0f7a3ee6; color: #fff; box-shadow: 0 8px 18px -8px #0f7a3ecc, inset 0 1px 0 #ffffff66; }
+  .sticky-bar .btn--book { background: #4a0d2be6; color: #fff; box-shadow: 0 8px 18px -8px #4a0d2bcc, inset 0 1px 0 #ffffff40; }
+  .sticky-bar .btn:active { transform: scale(.97); }
 }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { @media (max-width: 760px) { .sticky-bar { background: #fffdf9; } } }
+.field select { appearance: auto; }
+.field select[aria-invalid='true'] { border-color: #8a1230; border-width: 2px; }
+@media (max-width: 760px) and (prefers-reduced-transparency: reduce) { .sticky-bar { background: #fffdf9; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* Phones: the first screen ends at the WhatsApp button (headline, promise, audit field, WhatsApp). The tag chips return from tablet width up. */
+@media (max-width: 760px) {
+  .hero:not(.lp-hero) .tagrow, .hero:not(.lp-hero) .subnote { display: none; }
+}
+
+/* Footer: premium layout. Brand, two link columns and a contact card; a quiet legal bar underneath. */
+.footer { position: relative; padding: 56px 0 28px; background: var(--maroon); color: #fff; }
+.footer::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--marigold); }
+.foot-main { display: grid; gap: 34px 20px; grid-template-columns: 1fr 1fr; }
+.foot-brand, .foot-card { grid-column: 1 / -1; }
+.foot-blurb { margin: 16px 0 6px; max-width: 34ch; font-size: 17px; line-height: 1.55; color: #fff; }
+.foot-area { margin: 0; max-width: 34ch; font-size: 15px; color: #e3cbd7; }
+.foot-col h2, .foot-card h2 { margin: 0 0 12px; font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--marigold); }
+:lang(hi-IN) .foot-col h2, :lang(hi-IN) .foot-card h2 { letter-spacing: 0; text-transform: none; font-size: 15px; }
+.foot-col ul { margin: 0; padding: 0; list-style: none; }
+.foot-col a { display: inline-flex; align-items: center; min-height: 40px; color: #f0dde7; font-size: 16px; text-decoration: none; transition: color .15s, transform .15s; }
+.foot-col a:hover { color: #fff; transform: translateX(3px); }
+.foot-card { padding: 22px; border: 1px solid #ffffff24; border-radius: 26px; background: linear-gradient(160deg, #ffffff14, #ffffff08); box-shadow: inset 0 1px 0 #ffffff26; }
+.footer-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+.footer-cta .btn { margin: 0; flex: 1 1 128px; justify-content: center; min-height: 52px; padding-inline: 14px; font-size: 16px; }
+.btn--wa-footer { box-shadow: none; }
+.foot-contact { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.foot-contact li { display: flex; align-items: center; gap: 12px; min-height: 40px; color: #f0dde7; font-size: 16px; }
+.foot-contact svg { flex: none; color: var(--marigold); }
+.foot-contact a { color: inherit; text-decoration: none; word-break: break-word; }
+.foot-contact a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.foot-reply { margin: 12px 0 0; padding-top: 14px; border-top: 1px solid #ffffff1f; font-size: 14.5px; color: #e3cbd7; }
+.foot-bar { display: grid; gap: 10px; margin-top: 36px; padding-top: 20px; border-top: 1px solid #ffffff26; font-size: 14px; color: #e3cbd7; }
+.foot-bar p { margin: 0; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.foot-links a, .foot-links .link-btn { display: inline-flex; align-items: center; min-height: 40px; color: #f0dde7; text-decoration: none; font-size: 14px; }
+.foot-links a:hover, .foot-links .link-btn:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 760px) {
+  .footer { padding: 72px 0 32px; }
+  .foot-main { grid-template-columns: 1.25fr .7fr .7fr 1.2fr; gap: 44px; align-items: start; }
+  .foot-brand, .foot-card { grid-column: auto; }
+  .foot-bar { grid-template-columns: 1fr auto; align-items: center; margin-top: 48px; }
+}
+@media (max-width: 759px) {
+  .foot-contact .f-wa-line { display: none; }
+}
+.foot-social-missing { display: inline-flex; align-items: center; min-height: 40px; }

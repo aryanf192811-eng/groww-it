@@ -46,3 +46,33 @@ export function validate(input: Record<string, string>): Result {
   if (Object.keys(errors).length) return { ok: false, errors };
   return { ok: true, value: { name, whatsapp: whatsapp!, website: website!, problem } };
 }
+
+// ---------- Call booking ----------
+export const BOOK_FIELDS = ['name', 'whatsapp', 'website', 'topic', 'date', 'slot', 'note', 'consent', 'company'] as const;
+export const TOPICS = ['website', 'local-seo', 'google-ads', 'not-sure'] as const;
+export const SLOTS = ['morning', 'afternoon', 'evening'] as const;
+export type Booking = { name: string; whatsapp: string; website: string; topic: string; date: string; slot: string; note: string };
+export type BookResult = { ok: true; value: Booking } | { ok: false; errors: Record<string, string> };
+
+const istDay = (now: Date, plusDays = 0) => new Date(now.getTime() + 5.5 * 3600e3 + plusDays * 864e5).toISOString().slice(0, 10);
+
+export function validateBooking(input: Record<string, string>, now = new Date()): BookResult {
+  const errors: Record<string, string> = {};
+  const name = clean(input.name ?? '');
+  const note = clean(input.note ?? '', true);
+  const whatsapp = normaliseWhatsapp(input.whatsapp ?? '');
+  const rawSite = (input.website ?? '').trim();
+  const website = rawSite ? normaliseWebsite(rawSite) : '';
+  const date = (input.date ?? '').trim();
+  const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date)) && date >= istDay(now) && date <= istDay(now, 30);
+  if (name.length < 1 || name.length > 100) errors.name = 'Please enter your name (up to 100 characters).';
+  if (!whatsapp) errors.whatsapp = 'Please enter a WhatsApp number, for example 98765 43210.';
+  if (website === null) errors.website = 'Please enter a website like mybusiness.com, or leave it empty.';
+  if (!(TOPICS as readonly string[]).includes(input.topic ?? '')) errors.topic = 'Please choose what the call is about.';
+  if (!dateOk) errors.date = 'Please choose a date from today up to 30 days ahead.';
+  if (!(SLOTS as readonly string[]).includes(input.slot ?? '')) errors.slot = 'Please choose a time of day.';
+  if (note.length > 500) errors.note = 'Please keep the note under 500 characters.';
+  if (input.consent !== 'yes') errors.consent = 'Please tick the box so we know you are happy for us to use your details to reply.';
+  if (Object.keys(errors).length) return { ok: false, errors };
+  return { ok: true, value: { name, whatsapp: whatsapp!, website: website || '', topic: input.topic, date, slot: input.slot, note } };
+}

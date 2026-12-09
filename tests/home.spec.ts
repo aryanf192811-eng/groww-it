@@ -83,3 +83,39 @@ test('the homepage is about us: no client name or client screens', async ({ page
   await page.goto('/');
   await expect(page.locator('body')).not.toContainText(/soundrich/i);
 });
+
+test('booking form: validates, posts to /api/book and hands over to WhatsApp or the thank-you page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let body = '';
+  await page.route('**/api/book', async (r) => { body = r.request().postData() ?? ''; await r.fulfill({ json: { ok: true } }); });
+  await page.goto('/book/');
+  const min = await page.locator('#b-date').getAttribute('min');
+  expect(min).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  await page.locator('#b-name').fill('Asha');
+  await page.locator('#b-whatsapp').fill('98765 43210');
+  await page.locator('#b-topic').selectOption('local-seo');
+  await page.locator('#b-date').fill(min!);
+  await page.locator('#b-slot').selectOption('evening');
+  await page.locator('#b-consent').check();
+  await page.getByRole('button', { name: /Request this call/ }).click();
+  await expect(page).toHaveURL(/thank-you/); // no WhatsApp number yet, so the fallback page opens
+  expect(body).toContain('topic=local-seo'); expect(body).toContain('slot=evening'); expect(body).toContain(`date=${min}`);
+});
+
+test('booking form: both buttons on the phone dock lead to the right places', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  expect(await page.locator('.sticky-bar .btn--wa').getAttribute('href')).toBe(await page.locator('.footer a.btn--wa-footer').getAttribute('href'));
+  expect(await page.locator('.sticky-bar .btn--book').getAttribute('href')).toBe('/book/');
+});
+
+for (const [w, h] of [[360, 740], [390, 844]]) {
+  test(`phone first screen ${w}x${h} reaches the WhatsApp button`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    for (const path of ['/', '/hi/']) {
+      await page.goto(path);
+      const bottom = await page.locator('.btn--wa-hero').evaluate((e) => e.getBoundingClientRect().bottom);
+      expect(bottom, path).toBeLessThanOrEqual(h);
+    }
+  });
+}
