@@ -4,6 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
 import PhoneStrip from '../../components/PhoneStrip.astro';
 import Icon from '../../components/Icon.astro';
+import FounderPhoto from '../../components/FounderPhoto.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { site, projects } from '../../config/site';
 
@@ -56,7 +57,7 @@ const hasPhones = !!p.phones?.length;
     <section class="section sand-section" aria-labelledby="cast-h">
       <div class="wrap">
         <div class="sec-head"><p class="chapter-tag"><span>{tag()}</span> Who it serves</p><h2 class="chapter-title" id="cast-h">{p.castTitle}</h2></div>
-        <ul class="cast">
+        <ul class="cast rail" tabindex="0" aria-label="Who it serves, swipe for more">
           {p.cast.map((c, i) => <li class={`cast-${T[i % 3]}`}><span class="cast-ico"><Icon name={c.icon} /></span><h3>{c.t}</h3><p>{c.d}</p></li>)}
         </ul>
       </div>
@@ -83,7 +84,7 @@ const hasPhones = !!p.phones?.length;
   {p.decisions && (
     <section class="wrap section" aria-labelledby="dec-h">
       <div class="sec-head"><p class="chapter-tag"><span>{tag()}</span> Engineering</p><h2 class="chapter-title" id="dec-h">Decisions that matter</h2></div>
-      <ul class="beats beats--two">
+      <ul class="beats beats--two rail" tabindex="0" aria-label="Decisions, swipe for more">
         {p.decisions.map((d, i) => <li class={`beat beat--${T[i % 3]}`}><span class="beat-k">{d.t}</span><p>{d.d}</p></li>)}
       </ul>
     </section>
@@ -114,7 +115,7 @@ const hasPhones = !!p.phones?.length;
     <ul class="pick pick--row">
       {people.map((f, i) => (
         <li class={`pick-card pick-card--${T[i % 3]}`}>
-          <span class="pick-mono" aria-hidden="true">{f.name.split(' ').map((w) => w[0]).join('')}</span>
+          <FounderPhoto class="pick-photo" photo={f.photo} name={f.name} size={96} />
           <h3>{f.name}</h3>
           <p class="pick-role">{f.role}</p>
           <a class="pick-link" href={f.portfolio} rel="noopener">Their portfolio <span aria-hidden="true">↗</span></a>
@@ -127,7 +128,7 @@ const hasPhones = !!p.phones?.length;
   <section class="section sand-section" aria-labelledby="more-h">
     <div class="wrap">
       <div class="sec-head"><h2 class="sec-title" id="more-h">More of our work</h2></div>
-      <ul class="proj-grid">
+      <ul class="proj-grid rail">
         {others.map((x) => (
           <li class={`proj proj--${x.tone}`}>
             <div class="proj-art"><ProjectArt name={x.art} /></div>

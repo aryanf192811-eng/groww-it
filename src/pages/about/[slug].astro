@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import FounderPhoto from '../../components/FounderPhoto.astro';
+import ProjectArt from '../../components/ProjectArt.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { site, projects } from '../../config/site';
+
+export function getStaticPaths() {
+  return site.founders.map((f) => ({ params: { slug: f.slug }, props: { f } }));
+}
+const { f } = Astro.props;
+const mine = projects.filter((p) => p.founders.includes(f.name) && p.slug !== 'soundrich-hearing'); // that client appears only under /work/
+const others = site.founders.filter((x) => x.slug !== f.slug);
+const T = ['c', 'y', 't'];
+const facts = [
+  { icon: 'file', t: 'Education', d: f.education },
+  ...(f.experience ? [{ icon: 'users', t: 'Client experience', d: f.experience }] : []),
+];
+const crumbs = [{ name: 'About', href: '/about/' }, { name: f.name }];
+const t1 = `${f.name}: founder, ${f.role.toLowerCase()} | ${site.name}`;
+---
+<Base
+  title={t1.length <= 65 ? t1 : `${f.name}, founder | ${site.name}`}
+  description={`${f.name} is a founder of ${site.name}. ${f.bio} See their background, skills and the projects they have built.`}
+  crumbs={crumbs}
+  schema={[{ '@context': 'https://schema.org', '@type': 'Person', name: f.name, jobTitle: `Founder, ${f.role}`, url: `${site.url}/about/${f.slug}/`, worksFor: { '@id': `${site.url}/#org` }, sameAs: [f.linkedin, f.github, f.portfolio], knowsAbout: [...f.focus, ...f.skills] }]}
+>
+  <section class={`page-hero page-hero--${f.tone === 'y' ? 'marigold' : 'sand'}`} aria-labelledby="page-h">
+    <div class="wrap page-hero-inner">
+      <Breadcrumbs crumbs={crumbs} />
+      <div class="bio-hero">
+        <FounderPhoto class="bio-photo" photo={f.photo} name={f.name} size={240} />
+        <div class="page-hero-copy">
+          <div class="kicker">Founder</div>
+          <h1 id="page-h">{f.name}</h1>
+          <p class="lead">{f.role}. {f.bio}</p>
+          <div class="page-hero-actions">
+            <a class="btn" href={f.linkedin} rel="me noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="link" href={f.github} rel="noopener">GitHub ↗</a>
+            <a class="link" href={f.portfolio} rel="noopener">Portfolio ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="story-h">
+    <div class="bio-grid">
+      <div>
+        <h2 class="sec-title" id="story-h">About {f.short}</h2>
+        {f.story.map((t) => <p class="bio-p">{t}</p>)}
+        <ul class="fit-tags fit-tags--light" aria-label="Focus areas">{f.focus.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <ul class="bio-facts">
+        {facts.map((x, i) => <li class={`cast-${T[i % 3]}`}><span class="cast-ico"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section sand-section" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="skills-h">Tools {f.short} works with</h2></div>
+      <ul class="stack stack--big">{f.skills.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+
+  {(f.recognition.length > 0 || f.credentials.length > 0) && (
+    <section class="wrap section" aria-labelledby="rec-h">
+      <div class="sec-head"><h2 class="sec-title" id="rec-h">Recognition and credentials</h2></div>
+      <ul class="tick">
+        {[...f.recognition, ...f.credentials].map((x, i) => <li class={`tick-${T[i % 3]}`}><span aria-hidden="true">✓</span>{x}</li>)}
+      </ul>
+    </section>
+  )}
+
+  <section class="section white-section" aria-labelledby="proj-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="proj-h">Projects by {f.short}</h2><p class="sec-lede">Each opens as a short story.</p></div>
+      <ul class="proj-grid rail">
+        {mine.map((x) => (
+          <li class={`proj proj--${x.tone}`}>
+            <div class="proj-art"><ProjectArt name={x.art} /></div>
+            <div class="proj-body"><span class="badge">{x.badge}</span><h3><a class="proj-link" href={x.href ?? `/work/${x.slug}/`}>{x.title}</a></h3><p class="proj-cat">{x.category}</p><p>{x.line}</p><span class="proj-cta">Read the story <span aria-hidden="true">→</span></span></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="team-h">
+    <div class="sec-head"><h2 class="sec-title" id="team-h">Meet the other founders</h2></div>
+    <ul class="pick pick--row">
+      {others.map((x) => (
+        <li class={`pick-card pick-card--${x.tone}`}>
+          <FounderPhoto class="pick-photo" photo={x.photo} name={x.name} size={96} />
+          <h3>{x.name}</h3>
+          <p class="pick-role">{x.role}</p>
+          <a class="pick-link" href={`/about/${x.slug}/`}>Read {x.short}’s bio <span aria-hidden="true">→</span></a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <CtaBand title={`Want to work with ${f.short}?`} />
+</Base>

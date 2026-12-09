@@ -2,11 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
+import FounderPhoto from '../../components/FounderPhoto.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { site, projects } from '../../config/site';
 
 const slugOf = (n: string) => n.toLowerCase().replace(/[^a-z]+/g, '-');
-const initials = (n: string) => n.split(' ').map((w) => w[0]).join('');
 const hrefOf = (p: (typeof projects)[number]) => p.href ?? `/work/${p.slug}/`;
 const tones = ['c', 'y', 't'];
 const people = site.founders.map((f, i) => ({ ...f, id: slugOf(f.name), tone: tones[i % 3], list: projects.filter((p) => p.founders.includes(f.name)) }));
@@ -25,10 +25,10 @@ const client = projects.filter((p) => p.kind === 'client');
 
   <section class="wrap section" id="founders" aria-labelledby="who-h">
     <div class="sec-head"><h2 class="sec-title" id="who-h">Start with who built it</h2><p class="sec-lede">Three founders, three kinds of strength. Choose one to jump to their projects.</p></div>
-    <ul class="pick">
+    <ul class="pick rail">
       {people.map((f) => (
         <li class={`pick-card pick-card--${f.tone}`}>
-          <span class="pick-mono" aria-hidden="true">{initials(f.name)}</span>
+          <FounderPhoto class="pick-photo" photo={f.photo} name={f.name} size={96} />
           <h3>{f.name}</h3>
           <p class="pick-role">{f.role}</p>
           <p class="pick-n">{f.list.length} {f.list.length === 1 ? 'project' : 'projects'} shown</p>
@@ -41,7 +41,7 @@ const client = projects.filter((p) => p.kind === 'client');
   <section class="section sand-section" id="client" aria-labelledby="cl-h">
     <div class="wrap">
       <div class="sec-head"><h2 class="sec-title" id="cl-h">Client work</h2><p class="sec-lede">The real thing: businesses with real visitors. We claim no results until we have measured them.</p></div>
-      <ul class="proj-grid">
+      <ul class="proj-grid rail">
         {client.map((p) => (
           <li class={`proj proj--${p.tone}`}>
             <div class="proj-art"><ProjectArt name={p.art} /></div>
@@ -62,11 +62,11 @@ const client = projects.filter((p) => p.kind === 'client');
   {people.map((f) => (
     <section class="wrap section" id={`f-${f.id}`} aria-labelledby={`h-${f.id}`}>
       <div class="by">
-        <span class={`pick-mono pick-mono--${f.tone}`} aria-hidden="true">{initials(f.name)}</span>
+        <FounderPhoto class={`pick-photo pick-photo--${f.tone}`} photo={f.photo} name={f.name} size={72} />
         <div><h2 class="sec-title" id={`h-${f.id}`}>{f.name}</h2><p class="by-role">{f.role}</p>{f.list.some((p) => p.kind === 'template') && <p class="by-role by-tpl">Templates are customised and shipped within 24 hours, or sooner.</p>}</div>
         <a class="link by-link" href={f.portfolio} rel="noopener">Full portfolio ↗</a>
       </div>
-      <ul class="proj-grid">
+      <ul class="proj-grid rail">
         {f.list.map((p) => (
           <li class={`proj proj--${p.tone}`}>
             <div class="proj-art"><ProjectArt name={p.art} /></div>

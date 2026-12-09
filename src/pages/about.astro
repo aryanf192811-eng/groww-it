@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
+import FounderPhoto from '../components/FounderPhoto.astro';
 import { site } from '../config/site';
 
 const principles = [
@@ -30,11 +31,11 @@ const wont = [
     <div class="founders-two">
       {site.founders.map((f) => (
         <article class="founder-card">
-          <div class="founder-photo">{f.photoMissing}</div>
+          <div class="founder-photo"><FounderPhoto photo={f.photo} name={f.name} size={140} /></div>
           <div>
             <h3>{f.name}</h3>
             <p><b>{f.role}.</b> {f.bio}</p>
-            <a class="link" href={f.portfolio} rel="noopener">Portfolio ↗</a>
+            <p class="founder-links"><a class="link" href={`/about/${f.slug}/`}>Read the bio</a> <a class="link" href={f.linkedin} rel="me noopener">LinkedIn ↗</a> <a class="link" href={f.portfolio} rel="noopener">Portfolio ↗</a></p>
           </div>
         </article>
       ))}

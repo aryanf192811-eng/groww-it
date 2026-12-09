@@ -7,6 +7,7 @@ import HeroArt from '../components/HeroArt.astro';
 import WaIcon from '../components/WaIcon.astro';
 import Icon from '../components/Icon.astro';
 import Illustration from '../components/Illustration.astro';
+import FounderPhoto from '../components/FounderPhoto.astro';
 import { site, auditCta } from '../config/site';
 
 const { prices } = site;
@@ -171,7 +172,7 @@ const faqs = [
       <div class="founder-grid">
         {site.founders.map((f) => (
           <div class="founder">
-            <div class="founder-photo">{f.photoMissing}</div>
+            <div class="founder-photo"><FounderPhoto photo={f.photo} name={f.name} size={140} /></div>
             <div>
               <h3>{f.name}</h3>
               <p>{f.role}. {f.bio}</p>

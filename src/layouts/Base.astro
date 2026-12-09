@@ -34,7 +34,7 @@ const organization = {
   url: site.url,
   areaServed: 'IN',
   logo: `${site.url}/logo/mark-512.png`,
-  founder: site.founders.map((f) => ({ '@type': 'Person', name: f.name, url: f.portfolio })),
+  founder: site.founders.map((f) => ({ '@type': 'Person', name: f.name, url: `${site.url}/about/${f.slug}/`, sameAs: [f.linkedin, f.github, f.portfolio] })),
   ...(have(site.email) && { email: site.email }),
   ...(have(site.phone) && { telephone: site.phone }),
   ...(site.social.length && { sameAs: site.social.map((s) => s.url) }),
