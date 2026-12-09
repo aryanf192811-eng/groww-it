@@ -120,3 +120,20 @@ All phases are built: 14 pages, Worker, SEO files, tests. Nothing is deployed.
 - `npm run check:links` verifies every internal link, anchor, canonical, hreflang and og:image path in `dist/`; all 17 external links were checked (LinkedIn answers bots with 999).
 - The 404 you may see on localhost is the preview server while `dist/` is being rebuilt; stop rebuilding while browsing, or rerun `npm run build`.
 - Known: Hindi home scores 92 on mobile Lighthouse (TBT ~300 ms at 4x throttle, Devanagari layout). English pages are 100. Animations, font-display, text-wrap and content-visibility experiments did not remove it.
+
+## 9 December (end of session): state and what to do next
+**Live preview:** https://groww-it.groww-it-site.workers.dev (Cloudflare Worker `groww-it`, workers.dev, `noindex, nofollow`). Deployed from commit 9f44245 plus a temporary `X-Robots-Tag: noindex, nofollow` line in `public/_headers` that was NOT committed. Production domain is not connected. Wrangler is logged in on this machine.
+- Git: everything up to 6828309 is pushed; 9f44245 (CSP `form-action` allows `https://wa.me`) is committed locally, not pushed.
+- Verified: Playwright 467 passed (3 browsers, axe on every page), audit-pages clean on 48 pages, `npm run check:links` clean, external links 200. Lighthouse: all pages 100 on desktop and mobile except the Hindi pages on mobile (service pages 98-99, Hindi home 92, TBT from Devanagari layout).
+- On the preview, these do not work yet: WhatsApp audit buttons (no number), contact details (`[[NEEDED]]`), the audit form (no Worker secrets), analytics (no GA4 ID).
+
+**What I need from you to finish (then redeploy the preview, then production)**
+1. Business WhatsApp number, phone, public email, working hours, Instagram and LinkedIn links (all in `src/config/site.ts`).
+2. Payment stages wording, grievance officer name and contact, courts jurisdiction city, legal review date (privacy policy and terms).
+3. GA4 measurement ID (optional until ads start).
+4. Google Cloud service account + Google Sheet (with a Consent column), email sending setup, then the six Worker secrets: `GOOGLE_SA_EMAIL`, `GOOGLE_SA_KEY`, `SHEET_ID`, `NOTIFY_TO`, `MAIL_FROM`, `SALT` (`npx wrangler secret put NAME`).
+5. Permission check: the wedding, proposal and birthday demo pages contain real family names.
+6. A native Hindi reader for the `/hi/` pages and `/hi/faq/`.
+7. Your explicit yes for: connecting `groww-it.com`, the production deploy (build without the noindex header), Search Console and Bing verification.
+
+**Steps once the details arrive:** fill `site.ts` → `npm run check:launch` must pass → set secrets → `npm run build && npx playwright test && node scripts/audit-pages.mjs && npm run check:links` → preview redeploy (add the noindex header line for preview only) → test the form and WhatsApp buttons on a phone → production deploy after your yes → Search Console, Bing, GBP, GA4 and Google Ads conversion setup.
