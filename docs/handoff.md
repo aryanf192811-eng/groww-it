@@ -137,3 +137,9 @@ All phases are built: 14 pages, Worker, SEO files, tests. Nothing is deployed.
 7. Your explicit yes for: connecting `groww-it.com`, the production deploy (build without the noindex header), Search Console and Bing verification.
 
 **Steps once the details arrive:** fill `site.ts` → `npm run check:launch` must pass → set secrets → `npm run build && npx playwright test && node scripts/audit-pages.mjs && npm run check:links` → preview redeploy (add the noindex header line for preview only) → test the form and WhatsApp buttons on a phone → production deploy after your yes → Search Console, Bing, GBP, GA4 and Google Ads conversion setup.
+
+## 9 December (late): booking, security, dock, footer
+- `/book/` and `/hi/book/`: appointment request form (topic, date, time of day, optional site and note, consent). Posts to `/api/book`, which writes the same Sheet tab (Source column = `booking`) and emails the founders; the browser then opens WhatsApp with the details typed. The footer and phone dock "Book a call" buttons lead here.
+- Security: see `docs/security.md` (origin and `Sec-Fetch-Site` checks, per-address and per-number rate limits, strict validation, no endpoint that reads leads, headers). The account-level steps there (2FA, Sheet not shared by link, service account only for this Sheet, `workers_dev:false` at production) are yours.
+- Phone dock is frosted glass (WhatsApp + Book a call). First phone screen ends at the WhatsApp button (tested at 360x740 and 390x844). Footer redesigned (brand, two link columns, contact card, legal bar).
+- Preview redeployed from commit 53f24a6 (version 6671ec7e). Live Lighthouse on the preview: 99 / 100 / 100 / SEO 69. The SEO 69 is only the preview's `noindex` header (`is-crawlable`); the production build will not have it.
