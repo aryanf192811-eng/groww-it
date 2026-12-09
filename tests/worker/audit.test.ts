@@ -1,7 +1,7 @@
 // Run with: npm run test:worker   (Node's built-in test runner, no extra packages)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { handleAudit, handleBook, bookingRow, type Env } from '../../worker/index.ts';
+import { handleAudit, handleBook, bookingRow, verifyTurnstile, type Env } from '../../worker/index.ts';
 import { validate, validateBooking, normaliseWhatsapp, normaliseWebsite } from '../../worker/validate.ts';
 
 const base: Env = { ASSETS: { fetch: async () => new Response('') }, ALLOWED_ORIGINS: 'https://groww-it.com', NOTIFY_TO: 'a@b.c', MAIL_FROM: 'x@groww-it.com', SALT: 's', SHEET_ID: 'id', SHEET_TAB: 'Requests', GOOGLE_SA_EMAIL: 'sa@x', GOOGLE_SA_KEY: 'not-a-key', MOCK: '1' };
@@ -37,15 +37,21 @@ test('validation errors come back per field', async () => {
   assert.deepEqual(Object.keys(body.errors).sort(), ['name', 'website', 'whatsapp']);
 });
 test('rate limit returns 429', async () => { const r = await handleAudit(post(good), { ...base, RATE: { limit: async () => ({ success: false }) } }); assert.equal(r.status, 429); });
-test('if the sheet fails but the email works, the visitor sees success', async () => {
+// Production-like env: real Turnstile check (stubbed to pass) so the storage paths can be tested.
+const withTurnstile = async <T>(f: () => Promise<T>) => {
+  const orig = globalThis.fetch; globalThis.fetch = (async () => new Response(JSON.stringify({ success: true }))) as typeof fetch;
+  try { return await f(); } finally { globalThis.fetch = orig; }
+};
+const live = { ...base, MOCK: '0', TURNSTILE_SECRET: 's' };
+test('if the sheet fails but the email works, the visitor sees success', () => withTurnstile(async () => {
   let sent = '';
-  const r = await handleAudit(post(good), { ...base, MOCK: '0', EMAIL: { send: async (m) => { sent = m.text; } } });
+  const r = await handleAudit(post({ ...good, 'cf-turnstile-response': 'tok' }), { ...live, EMAIL: { send: async (m) => { sent = m.text; } } });
   assert.equal(r.status, 200); assert.match(sent, /this email is the only copy/);
-});
-test('if both fail, the visitor gets an error and a way out', async () => {
-  const r = await handleAudit(post(good), { ...base, MOCK: '0' });
+}));
+test('if both fail, the visitor gets an error and a way out', () => withTurnstile(async () => {
+  const r = await handleAudit(post({ ...good, 'cf-turnstile-response': 'tok' }), live);
   assert.equal(r.status, 502); assert.match(((await r.json()) as { message: string }).message, /WhatsApp/);
-});
+}));
 test('formula-like input stays plain text and line breaks in single-line fields are removed', () => {
   const v = validate({ ...good, name: '=HYPERLINK("x")\nboss', problem: '=1+2' });
   assert.ok(v.ok); if (v.ok) { assert.equal(v.value.name, '=HYPERLINK("x") boss'); assert.equal(v.value.problem, '=1+2'); }
@@ -139,4 +145,25 @@ test('API responses carry no-store and anti-sniffing headers and never echo the 
   const r = await handleAudit(post({ ...good, whatsapp: '123' }), base);
   assert.equal(r.headers.get('cache-control'), 'no-store'); assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
   assert.ok(!(await r.text()).includes('Dr Rao'));
+});
+
+// ---------- Turnstile ----------
+test('turnstile: without a secret, or without a token, the request is refused (fails closed)', async () => {
+  const live = { ...base, MOCK: '0' };
+  assert.equal((await handleAudit(post(good), live)).status, 403);
+  assert.equal((await handleAudit(post({ ...good, 'cf-turnstile-response': 'tok' }), live)).status, 403); // no secret configured
+  assert.equal(await verifyTurnstile({ ...live, TURNSTILE_SECRET: 's' }, '', '1.2.3.4'), false);
+});
+test('turnstile: Cloudflare says yes or no, errors count as no', async () => {
+  const orig = globalThis.fetch; const env = { ...base, MOCK: '0', TURNSTILE_SECRET: 'secret' };
+  try {
+    let sent = '';
+    globalThis.fetch = (async (_u: unknown, init?: RequestInit) => { sent = String(init?.body); return new Response(JSON.stringify({ success: true })); }) as typeof fetch;
+    assert.equal(await verifyTurnstile(env, 'tok', '1.2.3.4'), true);
+    assert.match(sent, /secret=secret/); assert.match(sent, /response=tok/);
+    globalThis.fetch = (async () => new Response(JSON.stringify({ success: false }))) as typeof fetch;
+    assert.equal(await verifyTurnstile(env, 'tok', '1.2.3.4'), false);
+    globalThis.fetch = (async () => { throw new Error('down'); }) as typeof fetch;
+    assert.equal(await verifyTurnstile(env, 'tok', '1.2.3.4'), false);
+  } finally { globalThis.fetch = orig; }
 });

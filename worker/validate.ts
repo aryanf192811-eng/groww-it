@@ -1,7 +1,7 @@
 // Server-side validation for the audit form. Pure functions, no network, easy to test.
 // The submitted website is only ever stored as text. We never fetch it.
 
-export const FIELDS = ['name', 'whatsapp', 'website', 'problem', 'consent', 'company'] as const;
+export const FIELDS = ['name', 'whatsapp', 'website', 'problem', 'consent', 'company', 'cf-turnstile-response'] as const;
 export type Field = (typeof FIELDS)[number];
 export type Clean = { name: string; whatsapp: string; website: string; problem: string };
 export type Result = { ok: true; value: Clean } | { ok: false; errors: Partial<Record<Field, string>> };
@@ -48,7 +48,7 @@ export function validate(input: Record<string, string>): Result {
 }
 
 // ---------- Call booking ----------
-export const BOOK_FIELDS = ['name', 'whatsapp', 'website', 'topic', 'date', 'slot', 'note', 'consent', 'company'] as const;
+export const BOOK_FIELDS = ['name', 'whatsapp', 'website', 'topic', 'date', 'slot', 'note', 'consent', 'company', 'cf-turnstile-response'] as const;
 export const TOPICS = ['website', 'local-seo', 'google-ads', 'not-sure'] as const;
 export const SLOTS = ['morning', 'afternoon', 'evening'] as const;
 export type Booking = { name: string; whatsapp: string; website: string; topic: string; date: string; slot: string; note: string };

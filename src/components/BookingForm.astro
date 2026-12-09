@@ -57,6 +57,7 @@ const labels = JSON.stringify({ topics: b.topics, slots: b.slots });
       <div class="field field--full field--check">
         <label class="consent-line" for="b-consent"><input id="b-consent" name="consent" type="checkbox" value="yes" required /><span>{f.consent.replace('{name}', site.name)} <a class="link" href={t.hrefs.privacy}>{f.privacyLink}</a>{f.consentEnd}</span></label>
       </div>
+      <div class="cf-turnstile ts-box" data-ts data-sitekey={site.turnstileSiteKey} data-size="flexible" data-theme="light" data-language={lang === 'hi' ? 'hi' : 'en'} hidden></div>
       <button class="btn" type="submit">{b.submit} <span aria-hidden="true">↗</span></button>
       <p class="form-privacy">{b.privacy}</p>
       <p class="form-status" role="status" aria-live="polite" data-form-status></p>

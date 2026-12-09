@@ -573,3 +573,4 @@
   .foot-contact .f-wa-line { display: none; }
 }
 .foot-social-missing { display: inline-flex; align-items: center; min-height: 40px; }
+.ts-box { min-height: 65px; grid-column: 1 / -1; }

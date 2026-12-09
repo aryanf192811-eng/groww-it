@@ -11,6 +11,7 @@ export interface Env extends SheetsEnv {
   NOTIFY_TO: string;
   MAIL_FROM: string;
   SALT: string;
+  TURNSTILE_SECRET?: string; // Cloudflare Turnstile secret key (Worker secret)
   MOCK?: string; // "1" in local dev: skip Google and email, log instead
 }
 
@@ -87,6 +88,8 @@ async function intake<V>(request: Request, env: Env, spec: Spec<V>): Promise<Res
   if (!result.ok) return fail(400, 'Please check the highlighted fields.', result.errors);
   const v = result.value;
 
+  if (!(await verifyTurnstile(env, input['cf-turnstile-response'] ?? '', request.headers.get('cf-connecting-ip') ?? ''))) return fail(403, 'Please wait a moment for the security check to finish, then send again. Or message us on WhatsApp.');
+
   // A second limit per phone number, so one number cannot be used to flood the sheet or the inbox from many addresses.
   if (env.RATE && !(await env.RATE.limit({ key: await hashKey(`n:${spec.phone(v)}`, env.SALT) })).success) return fail(429, 'Too many requests. Please try again in a minute.');
 
@@ -107,6 +110,19 @@ async function intake<V>(request: Request, env: Env, spec: Spec<V>): Promise<Res
   // Success only if at least one copy is safe. Otherwise the visitor keeps their text and gets a WhatsApp route.
   if (!stored && !emailed) return fail(502, 'We could not save your request. Please message us on WhatsApp instead.');
   return asJson ? json({ ok: true }) : Response.redirect(new URL('/thank-you/', request.url).href, 303);
+}
+
+// Cloudflare Turnstile: the browser proves it is a real visitor; we check the token with Cloudflare. Fails closed.
+export async function verifyTurnstile(env: Env, token: string, ip: string): Promise<boolean> {
+  if (env.MOCK === '1') return true;
+  if (!env.TURNSTILE_SECRET || !token || token.length > 2048) return false;
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip }),
+    });
+    return res.ok && ((await res.json()) as { success?: boolean }).success === true;
+  } catch { return false; }
 }
 
 const saved = (stored: boolean) => `Saved to sheet: ${stored ? 'yes' : 'NO, this email is the only copy'}`;

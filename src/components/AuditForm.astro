@@ -40,6 +40,7 @@ const msgs = JSON.stringify({ sending: f.sending, sent: f.sent, failed: f.failed
       <div class="field field--full field--check">
         <label class="consent-line" for="f-consent"><input id="f-consent" name="consent" type="checkbox" value="yes" required /><span>{f.consent.replace('{name}', site.name)} <a class="link" href={t.hrefs.privacy}>{f.privacyLink}</a>{f.consentEnd}</span></label>
       </div>
+      <div class="cf-turnstile ts-box" data-ts data-sitekey={site.turnstileSiteKey} data-size="flexible" data-theme="light" data-language={lang === 'hi' ? 'hi' : 'en'} hidden></div>
       <button class="btn" type="submit">{t.audit} <span aria-hidden="true">↗</span></button>
       <p class="form-privacy">{f.privacy}</p>
       <p class="form-status" role="status" aria-live="polite" data-form-status></p>

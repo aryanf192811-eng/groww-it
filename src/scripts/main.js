@@ -93,6 +93,15 @@ if (full) {
     first?.focus();
   };
   full.addEventListener('input', (e) => { e.target.removeAttribute?.('aria-invalid'); $(`#err-${e.target.name}`, full)?.remove(); });
+  // Cloudflare Turnstile loads only when the form is about to be seen, so it never costs the first paint.
+  const ts = $('[data-ts]', full);
+  if (ts && 'IntersectionObserver' in window && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { // not on a local preview: the widget only works on our own domains
+    new IntersectionObserver((e, o) => {
+      if (!e[0].isIntersecting) return;
+      o.disconnect(); ts.hidden = false;
+      document.head.append(Object.assign(document.createElement('script'), { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js', async: true, defer: true }));
+    }, { rootMargin: '500px' }).observe(full);
+  }
   const m = JSON.parse(full.dataset.msgs || '{}'); // Hindi pages pass their own messages; English falls back to the defaults below
   const hi = document.documentElement.lang === 'hi-IN';
   // Booking form: after the request is saved, open WhatsApp with the details already typed.
@@ -119,5 +128,6 @@ if (full) {
       status.textContent = m.network || 'We could not reach the server. Your text is still here. Please try again.';
     }
     submit.removeAttribute('aria-busy');
+    window.turnstile?.reset(); // a token works once; ask for a fresh one before the next try
   });
 }

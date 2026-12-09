@@ -25,6 +25,7 @@ export const site = {
   phoneHref: isNeeded(phone) ? phone : `tel:+${withCode(phone)}`,
   whatsapp,
   whatsappHref: isNeeded(whatsapp) ? whatsapp : `https://wa.me/${withCode(whatsapp)}`,
+  turnstileSiteKey: '0x4AAAAAAGnwsg1L8rcFfmgY', // public by design; the secret lives in the Worker
   waLink: (text: string) => `${isNeeded(whatsapp) ? whatsapp : `https://wa.me/${withCode(whatsapp)}`}?text=${encodeURIComponent(text)}`,
   email,
   emailHref: isNeeded(email) ? email : `mailto:${email}`,
