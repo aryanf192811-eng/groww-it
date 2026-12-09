@@ -31,8 +31,11 @@ const { compact = false } = Astro.props;
         <label for="f-company">Leave this blank</label>
         <input id="f-company" name="company" tabindex="-1" autocomplete="off" />
       </div>
+      <div class="field field--full field--check">
+        <label class="check" for="f-consent"><input id="f-consent" name="consent" type="checkbox" value="yes" required /><span>I agree that {site.name} may use these details to reply to my request, as set out in the <a class="link" href="/privacy-policy/">privacy policy</a>. I can withdraw this at any time.</span></label>
+      </div>
       <button class="btn" type="submit">{auditCta} <span aria-hidden="true">↗</span></button>
-      <p class="form-privacy">We use your details only to reply to this request. We keep them for up to 12 months. See our <a class="link" href="/privacy-policy/">privacy policy</a>.</p>
+      <p class="form-privacy">We use your details only to reply to this request and delete them after 12 months. Please do not put patient details in the form.</p>
       <p class="form-status" role="status" aria-live="polite" data-form-status></p>
     </form>
   </div>

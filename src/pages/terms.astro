@@ -1,43 +1,166 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
 import { site } from '../config/site';
+
+const toc = [
+  ['who', 'Who you are dealing with'],
+  ['site', 'Using this website'],
+  ['audit', 'The free audit'],
+  ['quote', 'Quotes and agreeing to work'],
+  ['fees', 'Fees, GST and payment'],
+  ['yours', 'What we need from you'],
+  ['delivery', 'Delivery, changes and support'],
+  ['own', 'Who owns what'],
+  ['nopromise', 'No promised results'],
+  ['rules', 'Rules for your industry'],
+  ['third', 'Third-party services'],
+  ['data', 'Personal data and confidentiality'],
+  ['liability', 'Our responsibility'],
+  ['end', 'Ending the work and refunds'],
+  ['events', 'Events outside our control'],
+  ['law', 'Governing law and disputes'],
+  ['complaints', 'Complaints'],
+  ['general', 'General'],
+];
 ---
-<Base title={`Terms | ${site.name}`} description={`The terms for using this site and for working with ${site.name}.`} crumbs={[{ name: 'Terms', href: '/terms/' }]}>
-  <PageHero title="Terms" lede="Plain-language terms for this site and for working with us." crumbs={[{ name: 'Terms' }]} scene="legal" />
-  <section class="wrap section">
-    <div class="prose">
-      <p class="updated">Last updated {site.reviewed}. {site.legalReview}</p>
-
-      <h2>Who these terms are with</h2>
-      <p>{site.legalLine}.</p>
-
-      <h2>The free audit</h2>
-      <p>The free audit is a short review that gives you the top three fixes in priority order. It is free and carries no obligation. It is advice, not a guarantee of any result.</p>
-
-      <h2>Quotes and payment</h2>
-      <p>Work starts after you accept a written quote. The quote says what is included, the price and the payment stages. Prices on this site are starting prices before GST. {site.paymentStages}</p>
-
-      <h2>What you own</h2>
-      <p>{site.ownership}</p>
-
-      <h2>No guarantees</h2>
-      <p>We do not promise search rankings, calls, leads, patients or sales. Results depend on many things we do not control, including competition and changes made by search engines.</p>
-
-      <h2>What we need from you</h2>
-      <p>You confirm that you have the right to use the text, photos, logos and other material you give us, and that what you publish follows the rules that apply to your profession and business.</p>
-
-      <h2>Third-party services</h2>
-      <p>Your project may use services such as your domain registrar, hosting, Google Business Profile, Google Analytics and Google Ads. Their terms apply to your use of them. Costs for them are paid by you unless the quote says otherwise.</p>
-
-      <h2>Our responsibility</h2>
-      <p>We take care with our work and fix mistakes we made. To the extent the law allows, our responsibility for any claim connected with a project is limited to the fees you paid us for that project.</p>
-
-      <h2>Ending the work</h2>
-      <p>Either side may end ongoing monthly services with notice, after any minimum period in the quote. You keep what you have paid for.</p>
-
-      <h2>Changes and contact</h2>
-      <p>We may update these terms and will change the date above when we do. Questions: {site.email}.</p>
+<Base title={`Terms | ${site.name}`} description={`The terms for using this site and for working with ${site.name}: quotes, payment, ownership, no promised results, refunds and how disputes are handled.`} crumbs={[{ name: 'Terms', href: '/terms/' }]}>
+  <PageHero title="Terms" lede="Plain-language terms for this site and for working with us. Fair to both sides, and short enough to read." crumbs={[{ name: 'Terms' }]} scene="legal" />
+  <div class="wrap legal">
+    <aside class="legal-side">
+      <nav class="legal-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
+      </nav>
+      <div class="legal-ask">
+        <b>Questions?</b>
+        <p>A person answers, not a bot.</p>
+        <a class="btn btn--sm btn--wa" href={site.whatsappHref}>Ask on WhatsApp</a>
+      </div>
+    </aside>
+    <div class="legal-main">
+      <p class="updated">Last updated {site.legalUpdated}. {site.legalReview}</p>
+      <ul class="legal-glance rail" tabindex="0" aria-label="At a glance">
+          <li class="lg-y"><span class="lg-ico"><Icon name="search" /></span><b>Free audit</b><span>No cost and no obligation.</span></li>
+          <li class="lg-c"><span class="lg-ico"><Icon name="file" /></span><b>Written quote</b><span>Scope, price and stages agreed before work starts.</span></li>
+          <li class="lg-t"><span class="lg-ico"><Icon name="lock" /></span><b>You own it</b><span>Website, content and accounts are yours once paid.</span></li>
+          <li class="lg-y"><span class="lg-ico"><Icon name="target" /></span><b>No promised results</b><span>We never guarantee rankings, calls or sales.</span></li>
+      </ul>
+      <section class="lsec" id="who" aria-labelledby="h-who">
+        <h2 id="h-who">Who you are dealing with</h2>
+      <p>{site.legalLine} (“we”, “us”). The founders run Groww-It together and are jointly responsible for it. We work remotely for businesses across India.</p>
+      <p>“You” means the person or business using this site or hiring us. If you accept a quote for a business, you confirm you have the authority to bind it.</p>
+      </section>
+      <section class="lsec" id="site" aria-labelledby="h-site">
+        <h2 id="h-site">Using this website</h2>
+      <ul>
+        <li>Use the site lawfully. Do not attack it, overload it, try to break into it or send false requests.</li>
+        <li>The text, illustrations, logo and design on this site belong to us or are used with permission. You may link to it and quote short parts with credit. Do not copy it as your own.</li>
+        <li>Prices, timelines and examples on the site are for information. Your written quote is what counts.</li>
+        <li>We try to keep the site accurate and current, but we do not guarantee it is free of errors.</li>
+        <li>Links to other sites are for convenience. We are not responsible for what they say or do.</li>
+      </ul>
+      </section>
+      <section class="lsec" id="audit" aria-labelledby="h-audit">
+        <h2 id="h-audit">The free audit</h2>
+      <p>The free audit is a short review that gives you the top three fixes in priority order. It is free and carries no obligation. It is advice based on what we can see, not a guarantee of any result. You do not have to hire us. See our <a href="/privacy-policy/">privacy policy</a> for how we use your details.</p>
+      </section>
+      <section class="lsec" id="quote" aria-labelledby="h-quote">
+        <h2 id="h-quote">Quotes and agreeing to work</h2>
+      <p>Paid work starts after you accept a written quote. The quote says what is included, what is not, the price, the payment stages and the expected timeline. Accepting it by email, WhatsApp message or signature is a binding agreement, as the Information Technology Act, 2000 allows. These terms are part of every quote. If the quote and these terms differ, the quote wins for that project.</p>
+      <p>Work outside the quote is a change. We will tell you the extra cost and time before doing it, and start only when you agree.</p>
+      </section>
+      <section class="lsec" id="fees" aria-labelledby="h-fees">
+        <h2 id="h-fees">Fees, GST and payment</h2>
+      <p>Prices on this site are starting prices before GST. If we are registered for GST, we add it at the rate in force and give you a proper tax invoice. If we are not, we say so on the invoice. Prices are in Indian rupees.</p>
+      <p>{site.paymentStages}</p>
+      <p>Pay each invoice by its due date. If an invoice is more than 7 days late we may pause work until it is paid, and we may charge simple interest of 1% a month on the overdue amount. We will warn you first. You pay your own bank charges and any tax you are required to deduct, and you give us the certificate for it.</p>
+      <p>Costs of third-party services (domain, hosting, ad spend, paid tools) are separate and paid by you, unless the quote says otherwise. We never take a percentage of your ad spend and we never charge per lead or per patient.</p>
+      </section>
+      <section class="lsec" id="yours" aria-labelledby="h-yours">
+        <h2 id="h-yours">What we need from you</h2>
+      <ul>
+        <li>Give us the content, access and decisions we ask for, on time. Delays on your side move our dates.</li>
+        <li>Make sure you have the right to use the text, photos, logos and other material you give us, and that nothing in it breaks anyone’s rights or the law.</li>
+        <li>Give accurate information about your business.</li>
+        <li>Check and approve work in a reasonable time. If we do not hear from you for 14 days we may pause the project and reschedule.</li>
+      </ul>
+      </section>
+      <section class="lsec" id="delivery" aria-labelledby="h-delivery">
+        <h2 id="h-delivery">Delivery, changes and support</h2>
+      <p>We aim to deliver in the time in the quote. Typical timelines on the site are estimates, not guarantees. The quote includes a set number of revision rounds. Further rounds are a change.</p>
+      <p>For {site.supportDays} days after launch we fix mistakes we made, such as broken links, layout errors and things that do not work as quoted, at no charge. This does not cover new features, new content, problems caused by edits you or others make, or third-party outages.</p>
+      </section>
+      <section class="lsec" id="own" aria-labelledby="h-own">
+        <h2 id="h-own">Who owns what</h2>
+      <ul>
+        <li><b>What we make for you.</b> {site.ownership} Copyright in the custom work made for you passes to you when you have paid in full, and this paragraph and the accepted quote are our written assignment of it.</li>
+        <li><b>Our tools.</b> We keep ownership of our own code libraries, templates, frameworks and know-how, and the general skills we use. You get the right to use them as part of your website, with no end date.</li>
+        <li><b>Other people’s material.</b> Stock fonts, icons, plugins and open-source software stay under their own licences, which we will pass on to you.</li>
+        <li><b>Your material.</b> Your content, brand and customer data stay yours.</li>
+        <li><b>Showing our work.</b> We may show the finished work and the client’s name in our portfolio. If you do not want that, tell us in writing and we will not, or we will remove it.</li>
+      </ul>
+      </section>
+      <section class="lsec" id="nopromise" aria-labelledby="h-nopromise">
+        <h2 id="h-nopromise">No promised results</h2>
+      <p>We do not promise search rankings, calls, leads, patients or sales. Results depend on things we do not control: competitors, your reputation, your prices, how you answer enquiries, and changes made by search engines and ad platforms. We will tell you what we did and show you the data we have.</p>
+      </section>
+      <section class="lsec" id="rules" aria-labelledby="h-rules">
+        <h2 id="h-rules">Rules for your industry</h2>
+      <p>You are responsible for the claims you make and for following the rules for your profession and business. For example, doctors and clinics must follow the National Medical Commission’s rules on advertising, and all advertisers must follow the Consumer Protection Act, 2019 and the Advertising Standards Council of India code. We will not knowingly publish false claims, fake reviews or patient material without consent, and we may refuse or remove anything we reasonably think breaks these rules. Nothing we write is legal or medical advice.</p>
+      </section>
+      <section class="lsec" id="third" aria-labelledby="h-third">
+        <h2 id="h-third">Third-party services</h2>
+      <p>Your project may use services such as your domain registrar, hosting, Google Business Profile, Google Analytics, WhatsApp and Google Ads. Their own terms apply, they may change or stop, and they can suspend accounts. We are not responsible for what those companies do.</p>
+      </section>
+      <section class="lsec" id="data" aria-labelledby="h-data">
+        <h2 id="h-data">Personal data and confidentiality</h2>
+      <p>How we handle personal data is in the <a href="/privacy-policy/">privacy policy</a>. If we handle personal data of your customers or patients, you decide the purpose and we act on your instructions, and we will sign a short data-processing agreement on request.</p>
+      <p>Each side keeps the other’s non-public business information confidential and uses it only for the project. This does not apply to information that is public, that the other side already had, or that the law requires us to disclose.</p>
+      </section>
+      <section class="lsec" id="liability" aria-labelledby="h-liability">
+        <h2 id="h-liability">Our responsibility</h2>
+      <p>We take care with our work and fix mistakes we made. To the extent the law allows:</p>
+      <ul>
+        <li>our total responsibility for any claim connected with a project is limited to the fees you paid us for that project;</li>
+        <li>we are not responsible for indirect or knock-on loss, such as lost profit, lost business or lost data, or for loss caused by things outside our control; and</li>
+        <li>you are responsible for the content you supply, and you will cover loss we suffer if a third party claims that content breaks their rights or the law.</li>
+      </ul>
+      <p>Nothing here limits responsibility that the law does not allow to be limited, such as for fraud or wilful wrongdoing, or any right you have under the Consumer Protection Act, 2019.</p>
+      </section>
+      <section class="lsec" id="end" aria-labelledby="h-end">
+        <h2 id="h-end">Ending the work and refunds</h2>
+      <ul>
+        <li><b>Free audit:</b> nothing to pay, nothing to refund.</li>
+        <li><b>Fixed-price projects:</b> you can stop at any time by telling us in writing. You pay for work done up to then, and we hand over what is finished once it is paid for. If we have not started, your deposit is returned in full, less any non-refundable third-party costs already paid.</li>
+        <li><b>If we do not deliver</b> what the quote promised, and we cannot put it right within a reasonable time after you tell us, we refund the payment for the part not delivered.</li>
+        <li><b>Monthly services</b> (such as local search) can be ended with 30 days’ notice, after any minimum period in the quote. A month already started is not refunded.</li>
+        <li>We may end the work if you break these terms and do not fix it within 7 days of our notice, or if you ask us to do something unlawful.</li>
+      </ul>
+      </section>
+      <section class="lsec" id="events" aria-labelledby="h-events">
+        <h2 id="h-events">Events outside our control</h2>
+      <p>Neither side is responsible for delay or failure caused by things it cannot reasonably control, such as internet or power failure, platform outages, changes to a platform’s rules, illness, or government action. We will tell you promptly and agree a new plan.</p>
+      </section>
+      <section class="lsec" id="law" aria-labelledby="h-law">
+        <h2 id="h-law">Governing law and disputes</h2>
+      <p>These terms are governed by the laws of India. If there is a disagreement, please talk to us first: write to {site.email} and we will try to settle it within 30 days. If that does not work, the courts at {site.jurisdiction} have jurisdiction.</p>
+      </section>
+      <section class="lsec" id="complaints" aria-labelledby="h-complaints">
+        <h2 id="h-complaints">Complaints</h2>
+      <p>Write to {site.email} or WhatsApp {site.whatsapp}. The person who handles complaints is {site.grievanceOfficer}. We confirm within 2 working days and aim to resolve it within 30 days.</p>
+      </section>
+      <section class="lsec" id="general" aria-labelledby="h-general">
+        <h2 id="h-general">General</h2>
+      <ul>
+        <li>If a part of these terms is found invalid, the rest stays in force.</li>
+        <li>If we do not enforce a term once, we have not given it up.</li>
+        <li>You may not transfer the agreement without our written consent. We may use helpers on a project, and we stay responsible for them.</li>
+        <li>These terms and your accepted quote are the whole agreement for a project.</li>
+        <li>We may update these terms. Changes do not affect a project already agreed unless you accept them. We will change the date at the top when we do.</li>
+      </ul>
+      </section>
     </div>
-  </section>
+  </div>
 </Base>

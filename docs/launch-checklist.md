@@ -15,6 +15,8 @@ Nothing here has been done for you. No account was created, nothing was bought a
 | payment stages | e.g. "half to start, half before launch" | `paymentStages` |
 | Google Analytics 4 measurement ID | `G-XXXXXXXXXX` from your GA4 property | `ga4` |
 | Soundrich written permission, stored | store the written yes (email or letter) somewhere safe, then set the text to where it is kept | `permission` |
+| name of the founder who handles privacy and complaint requests | one of the three founders | `grievanceOfficer` |
+| city whose courts will hear disputes | for example the founders' home city | `jurisdiction` |
 | lawyer review of this page | replace with the date a lawyer reviewed the privacy policy, terms and clinics page | `legalReview` |
 
 ## 2. Confirm the copy I assumed
@@ -36,11 +38,23 @@ These are written as plain facts on the site. Change or remove any that are not 
 
 ## 4. Accounts and secrets (you create them; tell me and I will wire them)
 1. **Cloudflare:** add `groww-it.com` (DNS on Cloudflare). Create a Workers project named `groww-it` (`wrangler.jsonc` already has the settings).
-2. **Google Sheet:** create a sheet with a tab named `Requests` and a header row: `Received, Name, WhatsApp, Website, Problem, Source`. Create a Google Cloud service account, enable the Sheets API, share the sheet with the service account's email as Editor.
+2. **Google Sheet:** create a sheet with a tab named `Requests` and a header row: `Received, Name, WhatsApp, Website, Problem, Source, Consent`. Create a Google Cloud service account, enable the Sheets API, share the sheet with the service account's email as Editor.
 3. **Email:** onboard `groww-it.com` in Cloudflare Email Service (beta) and verify your notification address (the Free plan sends only to verified addresses). Fallback if that fails: Resend.
 4. **Worker secrets** (never put these in the repo): `GOOGLE_SA_EMAIL`, `GOOGLE_SA_KEY`, `SHEET_ID`, `NOTIFY_TO`, `MAIL_FROM`, `SALT`. Set with `npx wrangler secret put NAME`. `.dev.vars.example` lists them.
 5. **Rate limit:** the binding `RATE` (5 requests a minute) is already in `wrangler.jsonc`. Change `namespace_id` only if it clashes with another Worker of yours.
 6. **GA4:** create a property and copy its measurement ID into `site.ga4`.
+
+## 4b. Privacy and legal set-up that the policy promises (do these, then tick)
+The privacy policy says we do these things. Do them before launch, or change the policy.
+- [ ] **Two-step sign-in** on Google (sheet, email), Cloudflare, GitHub and the domain registrar. Use a password manager, never share a login.
+- [ ] **Only the founders** can open the request sheet and the notification inbox.
+- [ ] **GA4:** set data retention to the shortest option (2 months), turn off Google signals and ad personalisation (already off in code), and do not collect user IDs.
+- [ ] **Delete notification emails** after 12 months (a Gmail filter or a yearly reminder), to match the sheet's automatic deletion.
+- [ ] **Write the one-page incident plan** (`docs/legal-review.md`, section 5) and run through it once.
+- [ ] **Log privacy requests** (who, what, date, answered): a simple sheet. Reply within 30 days.
+- [ ] **Store permissions** (client portfolio, couples, Soundrich) in one folder.
+- [ ] **Register the entity** (partnership deed plus registration, or LLP), then update `legalLine` and add the GSTIN when issued.
+- [ ] Read `docs/legal-review.md`, then book the single fixed-fee lawyer session (section 9).
 
 ## 5. Before the first deploy
 - `npm run build`, `npm run check:launch`, `npm run test:worker`, `npx playwright test`, `node scripts/lighthouse.mjs 3` (needs `npm run preview` running).

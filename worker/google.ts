@@ -29,7 +29,7 @@ async function accessToken(env: SheetsEnv): Promise<string> {
 
 export async function appendRow(env: SheetsEnv, row: string[]): Promise<void> {
   const token = await accessToken(env);
-  const range = encodeURIComponent(`${env.SHEET_TAB}!A:F`);
+  const range = encodeURIComponent(`${env.SHEET_TAB}!A:G`);
   const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${env.SHEET_ID}/values/${range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
     method: 'POST',
     headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },

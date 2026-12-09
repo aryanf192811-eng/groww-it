@@ -45,6 +45,9 @@ export const site = {
   ownership: 'Yes. Once you have paid for the work, the website, domain, content and accounts are yours.',
   reviewed: '8 December 2026', // shown as "Last reviewed" on pricing, clinics and the case study
   legalReview: needed('lawyer review of this page before launch'),
+  legalUpdated: '9 December 2026', // shown on the privacy policy and terms; change it whenever either page changes
+  grievanceOfficer: needed('name of the founder who handles privacy and complaint requests'),
+  jurisdiction: needed('city whose courts will hear disputes, for example the founders’ home city'),
   permission: 'Shown with the clinic’s permission.',
 
   ga4: needed('Google Analytics 4 measurement ID (G-XXXXXXXXXX)'),

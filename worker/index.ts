@@ -74,7 +74,7 @@ export async function handleAudit(request: Request, env: Env): Promise<Response>
     console.log('MOCK audit request', { when, name, whatsapp, website, problem });
     stored = true;
   } else {
-    try { await appendRow(env, [when, name, whatsapp, website, problem, 'website']); stored = true; } catch (e) { console.error('sheet failed', String(e)); }
+    try { await appendRow(env, [when, name, whatsapp, website, problem, 'website', 'consent: yes']); stored = true; } catch (e) { console.error('sheet failed', String(e)); }
     try {
       if (!env.EMAIL) throw new Error('no email binding');
       await env.EMAIL.send({

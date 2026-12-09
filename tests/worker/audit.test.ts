@@ -5,12 +5,18 @@ import { handleAudit, type Env } from '../../worker/index.ts';
 import { validate, normaliseWhatsapp, normaliseWebsite } from '../../worker/validate.ts';
 
 const base: Env = { ASSETS: { fetch: async () => new Response('') }, ALLOWED_ORIGINS: 'https://groww-it.com', NOTIFY_TO: 'a@b.c', MAIL_FROM: 'x@groww-it.com', SALT: 's', SHEET_ID: 'id', SHEET_TAB: 'Requests', GOOGLE_SA_EMAIL: 'sa@x', GOOGLE_SA_KEY: 'not-a-key', MOCK: '1' };
-const good = { name: 'Dr Rao', whatsapp: '98765 43210', website: 'myclinic.com', problem: 'Few calls', company: '' };
+const good = { name: 'Dr Rao', whatsapp: '98765 43210', website: 'myclinic.com', problem: 'Few calls', consent: 'yes', company: '' };
 const post = (fields: Record<string, string>, over: Record<string, string> = {}) =>
   new Request('https://groww-it.com/api/audit', { method: 'POST', headers: { origin: 'https://groww-it.com', 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json', ...over }, body: new URLSearchParams(fields) });
 
 test('valid request succeeds', async () => { const r = await handleAudit(post(good), base); assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true }); });
 test('no-JS post redirects to thank-you with 303', async () => { const r = await handleAudit(post(good, { accept: 'text/html' }), base); assert.equal(r.status, 303); assert.match(r.headers.get('location')!, /\/thank-you\/$/); });
+test('request without consent is refused', async () => {
+  const { consent, ...rest } = good; void consent;
+  const r = await handleAudit(post(rest), base);
+  assert.equal(r.status, 400);
+  assert.ok(((await r.json()) as { errors: Record<string, string> }).errors.consent);
+});
 test('GET is refused', async () => { const r = await handleAudit(new Request('https://groww-it.com/api/audit'), base); assert.equal(r.status, 405); });
 test('wrong or missing origin is refused', async () => {
   assert.equal((await handleAudit(post(good, { origin: 'https://evil.example' }), base)).status, 403);

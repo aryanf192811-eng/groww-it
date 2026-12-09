@@ -1,51 +1,157 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
 import { site } from '../config/site';
+
+const toc = [
+  ['who', 'Who we are'],
+  ['collect', 'What personal data we collect'],
+  ['why', 'Why we use it'],
+  ['share', 'Who we share it with'],
+  ['abroad', 'Storage and transfer outside India'],
+  ['keep', 'How long we keep it'],
+  ['safe', 'How we keep it safe'],
+  ['rights', 'Your rights'],
+  ['cookies', 'Analytics and cookies'],
+  ['children', 'Children'],
+  ['clients', 'If you hire us'],
+  ['complaints', 'Complaints and the Data Protection Board'],
+  ['changes', 'Changes to this policy'],
+];
 ---
-<Base title={`Privacy policy | ${site.name}`} description={`What ${site.name} collects when you use this site or send a request, why, and how long we keep it.`} crumbs={[{ name: 'Privacy policy', href: '/privacy-policy/' }]}>
-  <PageHero title="Privacy policy" lede="What we collect, why, where it goes and how to ask us to change or delete it." crumbs={[{ name: 'Privacy policy' }]} scene="legal" />
-  <section class="wrap section">
-    <div class="prose">
-      <p class="updated">Last updated {site.reviewed}. {site.legalReview}</p>
-
-      <h2>Who we are</h2>
-      <p>{site.legalLine}. You can reach us at {site.email} or {site.phone}.</p>
-
-      <h2>What we collect</h2>
-      <p>When you send a free audit request we collect:</p>
+<Base title={`Privacy policy | ${site.name}`} description={`What personal data ${site.name} collects, why, who sees it, how long we keep it and how to use your rights under Indian law.`} crumbs={[{ name: 'Privacy policy', href: '/privacy-policy/' }]}>
+  <PageHero title="Privacy policy" lede="What we collect, why, who sees it, how long we keep it, and how to use your rights. Written in plain language." crumbs={[{ name: 'Privacy policy' }]} scene="legal" />
+  <div class="wrap legal">
+    <aside class="legal-side">
+      <nav class="legal-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
+      </nav>
+      <div class="legal-ask">
+        <b>Questions?</b>
+        <p>A person answers, not a bot.</p>
+        <a class="btn btn--sm btn--wa" href={site.whatsappHref}>Ask on WhatsApp</a>
+      </div>
+    </aside>
+    <div class="legal-main">
+      <p class="updated">Last updated {site.legalUpdated}. {site.legalReview}</p>
+      <ul class="legal-glance rail" tabindex="0" aria-label="At a glance">
+          <li class="lg-y"><span class="lg-ico"><Icon name="users" /></span><b>We collect little</b><span>Name, WhatsApp number, website link and what you tell us.</span></li>
+          <li class="lg-c"><span class="lg-ico"><Icon name="lock" /></span><b>Never sold</b><span>No ad profiles, no unrelated marketing.</span></li>
+          <li class="lg-t"><span class="lg-ico"><Icon name="clock" /></span><b>Deleted in 12 months</b><span>Form requests are removed automatically.</span></li>
+          <li class="lg-y"><span class="lg-ico"><Icon name="shield" /></span><b>Your rights</b><span>See, correct, erase or withdraw, just by messaging us.</span></li>
+      </ul>
+      <section class="lsec" id="who" aria-labelledby="h-who">
+        <h2 id="h-who">Who we are</h2>
+      <p>{site.legalLine} (“we”, “us”). For the personal data described below we decide why and how it is used, so under the Digital Personal Data Protection Act, 2023 (“DPDP Act”) we are the “Data Fiduciary”.</p>
+      <p>Contact for anything in this policy: {site.email} or WhatsApp {site.whatsapp}. The person who handles privacy and complaint requests is {site.grievanceOfficer}.</p>
+      <p>We follow the DPDP Act and the Digital Personal Data Protection Rules, 2025 now, even though some of the Rules only start to apply later. Until then the Information Technology Act, 2000 and the Reasonable Security Practices and Procedures and Sensitive Personal Data or Information Rules, 2011 also apply, and we follow those too.</p>
+      </section>
+      <section class="lsec" id="collect" aria-labelledby="h-collect">
+        <h2 id="h-collect">What personal data we collect</h2>
+      <h3>When you send a free audit request</h3>
       <ul>
         <li>your name</li>
         <li>your WhatsApp number</li>
         <li>the website or Google profile link you give us</li>
         <li>the text you write about your problem</li>
+        <li>a record that you ticked the consent box, with the date and time</li>
       </ul>
-      <p>We do not ask for health information. Please do not put patient details in the form.</p>
-
-      <h2>Why we use it</h2>
-      <p>Only to reply to your request and, if you ask, to send a quote. We do not sell your details and we do not use them for unrelated marketing.</p>
-
-      <h2>Where it is stored</h2>
+      <h3>When you message or email us</h3>
+      <p>Whatever you choose to send: your number or email address, your name and the content of the messages.</p>
+      <h3>If you hire us</h3>
+      <p>Your business name, billing name and address, GSTIN and PAN if needed for an invoice, the content and files you give us for your project, and access to accounts we need to do the work (for example your website host or Google Business Profile).</p>
+      <h3>Automatically, when you visit this site</h3>
       <ul>
-        <li>A private Google Sheet that only the founders can open.</li>
-        <li>An email to the founders' inbox through Cloudflare, which also hosts this site.</li>
+        <li>Our hosting provider, Cloudflare, processes your IP address and basic request details to deliver the site and block abuse. These technical logs are kept by Cloudflare, not by us.</li>
+        <li>To limit spam on the form we make a one-way scrambled code from your IP address and the date. We do not store your IP address and cannot turn the code back into it.</li>
+        <li>Analytics only if you accept (see “Analytics and cookies”).</li>
       </ul>
-      <p>Google and Cloudflare act as service providers for us. Their own privacy terms apply to how they run their services.</p>
-
-      <h2>How long we keep it</h2>
-      <p>Up to 12 months after your request. A scheduled job deletes older rows from the sheet. Emails we send ourselves are deleted on the same schedule.</p>
-
-      <h2>Analytics and cookies</h2>
-      <p>This site uses Google Analytics 4 only if you choose to accept it. Until you accept, no analytics script loads and no analytics cookie is set. We record events such as button taps. We do not send your name, number, text or the website you submitted to analytics.</p>
-
-      <h2>Your choices</h2>
-      <p>You can ask us to show you, correct or delete what we hold about you by writing to {site.email}. We will reply within {site.replyTime}.</p>
-
-      <h2>Children</h2>
-      <p>This site is for business owners. We do not knowingly collect information from children.</p>
-
-      <h2>Changes</h2>
-      <p>If we change this policy we will update the date at the top.</p>
+      <h3>What we do not want</h3>
+      <p>Please do not put health information or patient details in the form or in messages. We do not need them. If you send some by mistake, tell us and we will delete it.</p>
+      <p>We do not collect sensitive information about you such as passwords, card numbers or bank details through this site. If a project needs access to an account, we will ask you to share it through the platform’s own invite or delegate feature, not by chat.</p>
+      </section>
+      <section class="lsec" id="why" aria-labelledby="h-why">
+        <h2 id="h-why">Why we use it</h2>
+      <ul>
+        <li><b>To reply to your request.</b> We read it, prepare the audit and message you back. You give us this data and agree to this use when you tick the consent box.</li>
+        <li><b>To quote and do the work.</b> If you ask for a quote or hire us, we use your details to prepare it, deliver the project, invoice you and keep in touch.</li>
+        <li><b>To follow the law.</b> For example keeping invoices and accounts as tax law requires.</li>
+        <li><b>To keep the site safe and working</b>, and to count visits if you accept analytics.</li>
+      </ul>
+      <p>We do not sell your details, we do not use them for unrelated marketing, and we do not make automated decisions about you.</p>
+      </section>
+      <section class="lsec" id="share" aria-labelledby="h-share">
+        <h2 id="h-share">Who we share it with</h2>
+      <p>Only with the services that help us run Groww-It, and only for the purposes above:</p>
+      <ul>
+        <li><b>Google</b> (Google Sheets, Gmail or Google Workspace, and Google Analytics if you accept): to store requests and email.</li>
+        <li><b>Cloudflare</b>: hosts this website, runs the form and sends the notification email.</li>
+        <li><b>WhatsApp (Meta)</b>: if you contact us or we contact you on WhatsApp, WhatsApp’s own privacy terms apply to those messages.</li>
+        <li><b>Accounting, payment and invoicing tools and advisers</b>, if you become a client.</li>
+        <li><b>Authorities</b>, if the law or a court order requires us to disclose something.</li>
+      </ul>
+      <p>These providers process data for us under their own terms and security. Only the founders open the requests.</p>
+      </section>
+      <section class="lsec" id="abroad" aria-labelledby="h-abroad">
+        <h2 id="h-abroad">Storage and transfer outside India</h2>
+      <p>Google and Cloudflare run servers in several countries, so your data may be stored or processed outside India. The DPDP Act allows this unless the Government restricts a specific country. We will follow any such restriction.</p>
+      </section>
+      <section class="lsec" id="keep" aria-labelledby="h-keep">
+        <h2 id="h-keep">How long we keep it</h2>
+      <ul>
+        <li><b>Audit requests:</b> up to 12 months, then a scheduled job deletes them from the sheet. Notification emails are deleted on the same schedule.</li>
+        <li><b>Client project records:</b> while we work together and for a reasonable time after, so we can give you support, then deleted or returned to you on request.</li>
+        <li><b>Invoices and accounts:</b> for as long as Indian tax and accounting law requires.</li>
+        <li><b>Analytics:</b> we set Google Analytics to the shortest retention it offers.</li>
+      </ul>
+      <p>If you ask us to delete your data sooner, we will, unless the law requires us to keep it.</p>
+      </section>
+      <section class="lsec" id="safe" aria-labelledby="h-safe">
+        <h2 id="h-safe">How we keep it safe</h2>
+      <ul>
+        <li>The site and form use HTTPS, so data is encrypted in transit.</li>
+        <li>The request sheet and inbox are private and open only to the founders, with two-step sign-in.</li>
+        <li>Secret keys are stored as encrypted settings, not in the website’s code.</li>
+        <li>The form limits how often it can be used and blocks automated spam.</li>
+      </ul>
+      <p>No system is perfectly secure. If a breach affects your personal data, we will tell you and the Data Protection Board of India as the law requires, and say what we are doing about it.</p>
+      </section>
+      <section class="lsec" id="rights" aria-labelledby="h-rights">
+        <h2 id="h-rights">Your rights</h2>
+      <p>Under the DPDP Act you can:</p>
+      <ul>
+        <li>ask for a summary of the personal data we hold about you and who we have shared it with;</li>
+        <li>ask us to correct, complete or update it;</li>
+        <li>ask us to erase it;</li>
+        <li>withdraw your consent at any time (this does not affect what we did before you withdrew, and it is as easy as giving it: just message us);</li>
+        <li>nominate someone to exercise these rights for you if you die or cannot act; and</li>
+        <li>get your complaint heard (see “Complaints”).</li>
+      </ul>
+      <p>To use a right, message {site.email} or WhatsApp {site.whatsapp}. We may ask you to confirm it is you, for example by replying from the same number. We aim to answer within 30 days, and always within the time the law allows.</p>
+      <p>The Act also asks you to give accurate information, not to impersonate anyone and not to make false or frivolous complaints.</p>
+      </section>
+      <section class="lsec" id="cookies" aria-labelledby="h-cookies">
+        <h2 id="h-cookies">Analytics and cookies</h2>
+      <p>This site works without cookies. We use Google Analytics 4 only if you click “Yes, count my visit”. Until then no analytics script loads and no analytics cookie is set. If you accept, we record events such as page views and button taps. We turn off Google’s advertising features, and we never send your name, number, text or the website you submitted to analytics. You can change your choice at any time with “Analytics choice” in the footer.</p>
+      </section>
+      <section class="lsec" id="children" aria-labelledby="h-children">
+        <h2 id="h-children">Children</h2>
+      <p>This site is for business owners. We do not knowingly collect personal data of anyone under 18. If you are under 18, please do not use the form. If a child’s data reaches us, a parent or guardian can ask us to delete it.</p>
+      </section>
+      <section class="lsec" id="clients" aria-labelledby="h-clients">
+        <h2 id="h-clients">If you hire us</h2>
+      <p>If your project involves personal data of your own customers or patients, you decide why it is used and we process it only on your instructions, with the safeguards above. We will tell you without delay if we learn of a breach affecting it, and we will delete or hand it back when the work ends. We can sign a short data-processing agreement if you need one. Please keep patient health records out of our hands: we do not need them to build a website.</p>
+      </section>
+      <section class="lsec" id="complaints" aria-labelledby="h-complaints">
+        <h2 id="h-complaints">Complaints and the Data Protection Board</h2>
+      <p>Start with us: write to {site.email} or WhatsApp {site.whatsapp} with “Privacy complaint” in the first line. We will confirm within 2 working days and aim to resolve it within 30 days. If you are not satisfied, you can complain to the Data Protection Board of India under the DPDP Act once that Board is operating.</p>
+      </section>
+      <section class="lsec" id="changes" aria-labelledby="h-changes">
+        <h2 id="h-changes">Changes to this policy</h2>
+      <p>If we change how we use personal data, we will update this page and the date above, and ask for your consent again where the law requires it.</p>
+      </section>
     </div>
-  </section>
+  </div>
 </Base>

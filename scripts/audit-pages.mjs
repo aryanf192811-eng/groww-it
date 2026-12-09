@@ -26,7 +26,7 @@ for (const path of paths) for (const w of [360, 390, 1440]) {
         const key = `${fg}|${bg}|${px}|${el.tagName}`;
         if (!seen.has(key)) { seen.add(key); out.text.push({ t: el.textContent.trim().slice(0, 28), fg, bg, px, w: cs.fontWeight }); if (px < 14) out.small.push(`${el.tagName}.${el.className} ${px}px`); }
       }
-      if (w < 800 && !el.closest('.gallery, .rail') && (hasText || el.matches('img,button,input,textarea,.phone')) && (r.left < 16 || w - r.right < 16)) out.edge.push(`${el.tagName}.${el.className} L${Math.round(r.left)} R${Math.round(w - r.right)}`);
+      if (w < 800 && !el.closest('.gallery, .rail, .legal-toc') && (hasText || el.matches('img,button,input,textarea,.phone')) && (r.left < 16 || w - r.right < 16)) out.edge.push(`${el.tagName}.${el.className} L${Math.round(r.left)} R${Math.round(w - r.right)}`);
       if (el.matches('a,button,input,textarea,summary') && !el.classList.contains('skip') && (r.height < 44 || r.width < 44)) out.taps.push(`${el.tagName}.${el.className} ${Math.round(r.width)}x${Math.round(r.height)} "${el.textContent.trim().slice(0, 20)}"`);
     }
     return out;

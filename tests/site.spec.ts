@@ -105,6 +105,7 @@ async function fill(page: Page) {
   await page.getByLabel('WhatsApp number').fill('98765 43210');
   await page.getByLabel('Website or Google profile link').fill('myclinic.com');
   await page.getByLabel('What is the biggest problem right now?').fill('Few calls');
+  await page.getByLabel(/I agree that Groww-It may use these details/).check();
 }
 test('form: success posts the fields and goes to the thank-you page', async ({ page }) => {
   let body = '';
