@@ -1,0 +1,53 @@
+---
+// Three abstract phone screens for mobile-first projects. Shapes only, no text.
+interface Props { kinds: string[] }
+const { kinds } = Astro.props;
+const dx = [0, 130, 260];
+const lift = [18, 0, 18];
+---
+<svg class="phone-strip" viewBox="0 0 380 270" aria-hidden="true" focusable="false">
+  <ellipse cx="190" cy="140" rx="176" ry="118" fill="#FFB81C" opacity="1" />
+  {kinds.slice(0, 3).map((k, i) => (
+    <g transform={`translate(${dx[i] + 10} ${lift[i] + 10})`}>
+      <rect x="0" y="0" width="110" height="228" rx="20" fill="#FFFDF9" stroke="#4A0D2B" stroke-width="6" />
+      <rect x="38" y="8" width="34" height="6" rx="3" fill="#4A0D2B" />
+      {k === 'map' && (<>
+        <rect x="12" y="26" width="86" height="104" rx="10" fill="#D9F2EE" />
+        <path d="M12 96l28-24 22 16 36-34" fill="none" stroke="#1FB5A3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M55 46c-8 0-13 6-13 12 0 9 13 21 13 21s13-12 13-21c0-6-5-12-13-12z" fill="#FF6B5E" /><circle cx="55" cy="58" r="4.500" fill="#FFFDF9" />
+        <rect x="12" y="142" width="86" height="10" rx="5" fill="#4A0D2B" /><rect x="12" y="160" width="60" height="8" rx="4" fill="#8B6878" />
+        <rect x="12" y="180" width="86" height="34" rx="12" fill="#4A0D2B" /><circle cx="32" cy="197" r="8" fill="#FFB81C" /><circle cx="56" cy="197" r="8" fill="#1FB5A3" /><circle cx="80" cy="197" r="8" fill="#FF6B5E" />
+      </>)}
+      {k === 'cards' && (<>
+        <rect x="12" y="28" width="86" height="46" rx="10" fill="#FFD9D4" /><rect x="12" y="82" width="86" height="46" rx="10" fill="#D9F2EE" /><rect x="12" y="136" width="86" height="46" rx="10" fill="#FFF0C2" />
+        <circle cx="30" cy="51" r="9" fill="#FF6B5E" /><circle cx="30" cy="105" r="9" fill="#1FB5A3" /><circle cx="30" cy="159" r="9" fill="#FFB81C" />
+        <rect x="46" y="44" width="42" height="8" rx="4" fill="#4A0D2B" /><rect x="46" y="58" width="30" height="6" rx="3" fill="#8B6878" />
+        <rect x="46" y="98" width="42" height="8" rx="4" fill="#4A0D2B" /><rect x="46" y="112" width="30" height="6" rx="3" fill="#8B6878" />
+        <rect x="46" y="152" width="42" height="8" rx="4" fill="#4A0D2B" /><rect x="46" y="166" width="30" height="6" rx="3" fill="#8B6878" />
+        <rect x="12" y="192" width="86" height="22" rx="11" fill="#4A0D2B" />
+      </>)}
+      {k === 'sos' && (<>
+        <circle cx="55" cy="84" r="40" fill="#FFD9D4" /><circle cx="55" cy="84" r="28" fill="#FF6B5E" class="pulse" /><path d="M43 84h24M55 72v24" stroke="#FFFDF9" stroke-width="6" stroke-linecap="round" />
+        <rect x="14" y="140" width="82" height="10" rx="5" fill="#4A0D2B" /><rect x="14" y="158" width="56" height="8" rx="4" fill="#8B6878" />
+        <path d="M22 196c10-10 22-10 32 0M32 204c6-5 14-5 20 0" fill="none" stroke="#1FB5A3" stroke-width="5" stroke-linecap="round" class="blink" />
+        <rect x="64" y="188" width="32" height="26" rx="8" fill="#FFB81C" />
+      </>)}
+      {k === 'hero' && (<>
+        <rect x="12" y="26" width="86" height="82" rx="12" fill="#4A0D2B" />
+        <circle cx="76" cy="52" r="14" fill="#FFB81C" /><rect x="22" y="74" width="54" height="9" rx="4.500" fill="#FFFDF9" /><rect x="22" y="90" width="36" height="7" rx="3.500" fill="#FF6B5E" />
+        <rect x="12" y="120" width="40" height="40" rx="10" fill="#D9F2EE" /><rect x="58" y="120" width="40" height="40" rx="10" fill="#FFD9D4" />
+        <rect x="12" y="170" width="86" height="12" rx="6" fill="#4A0D2B" /><rect x="12" y="190" width="86" height="26" rx="13" fill="#1FB5A3" />
+      </>)}
+      {k === 'form' && (<>
+        <rect x="12" y="28" width="60" height="10" rx="5" fill="#4A0D2B" />
+        <rect x="12" y="52" width="86" height="26" rx="8" fill="#FFFDF9" stroke="#8B6878" stroke-width="3" /><rect x="12" y="88" width="86" height="26" rx="8" fill="#FFFDF9" stroke="#8B6878" stroke-width="3" /><rect x="12" y="124" width="86" height="46" rx="8" fill="#FFFDF9" stroke="#8B6878" stroke-width="3" />
+        <rect x="12" y="184" width="86" height="30" rx="15" fill="#1FB5A3" /><circle cx="30" cy="199" r="6" fill="#FFFDF9" />
+      </>)}
+      {k === 'price' && (<>
+        <rect x="12" y="26" width="86" height="64" rx="12" fill="#D9F2EE" /><circle cx="55" cy="58" r="20" fill="#1FB5A3" /><path d="M45 58h20" stroke="#FFFDF9" stroke-width="6" stroke-linecap="round" />
+        <rect x="12" y="102" width="86" height="10" rx="5" fill="#4A0D2B" /><rect x="12" y="122" width="86" height="8" rx="4" fill="#FFB81C" /><rect x="12" y="138" width="60" height="8" rx="4" fill="#FF6B5E" />
+        <rect x="12" y="160" width="86" height="54" rx="12" fill="#FFF0C2" /><rect x="22" y="176" width="66" height="8" rx="4" fill="#4A0D2B" /><rect x="22" y="192" width="40" height="8" rx="4" fill="#8B6878" />
+      </>)}
+    </g>
+  ))}
+</svg>

@@ -306,3 +306,65 @@
 .beats--num { counter-reset: none; }
 .more-all { margin: 22px 0 0; }
 @media (prefers-reduced-motion: no-preference) { .proj { transition: transform .2s ease, box-shadow .2s ease; } .proj:hover { transform: translateY(-5px); box-shadow: 0 20px 40px -18px #4a0d2b66; } .proj:hover .project-art { transform: scale(1.04) rotate(-1deg); } .project-art { transition: transform .35s ease; } }
+
+/* work v2: richer story blocks */
+.proj-cat { font-size: 14px !important; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--maroon) !important; opacity: .8; }
+.by-tpl { font-weight: 800; color: var(--maroon); }
+.kw { display: flex; flex-wrap: wrap; gap: 10px; }
+.kw a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 6px 16px; border-radius: 100px; background: #fff; box-shadow: var(--shadow-sm); font-weight: 700; color: var(--maroon); text-decoration: none; }
+.kw a:hover { background: var(--maroon); color: var(--marigold); }
+
+.nums-section { padding-block: 28px 0; }
+.nums { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.nums li { display: grid; gap: 2px; padding: 20px 18px; border-radius: 24px; box-shadow: var(--shadow-sm); background: #fff7e0; }
+.nums-c { background: #fff4f2 !important; } .nums-t { background: #e8f8f5 !important; }
+.nums b { font-size: clamp(34px, 8vw, 52px); line-height: 1; letter-spacing: -.05em; color: var(--maroon); }
+.nums span { font-weight: 700; color: var(--muted); }
+@media (min-width: 900px) { .nums { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; } .nums li { padding: 28px 24px; } }
+
+.cast { display: grid; gap: 14px; margin-top: 8px; }
+.cast li { padding: 24px; border-radius: 28px; background: #fff7e0; box-shadow: var(--shadow-sm); border-top: 8px solid var(--marigold); }
+.cast-c { background: #fff4f2 !important; border-top-color: #ff6b5e !important; } .cast-t { background: #e8f8f5 !important; border-top-color: #1fb5a3 !important; }
+.cast-ico { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 12px; border-radius: 16px; background: var(--maroon); color: var(--marigold); transform: rotate(-4deg); }
+.cast-ico svg { width: 28px; height: 28px; display: block; }
+.cast h3 { margin: 0 0 6px; font-size: 23px; letter-spacing: -.03em; } .cast p { margin: 0; color: var(--muted); }
+@media (min-width: 700px) { .cast { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
+@media (min-width: 1100px) { .cast { grid-template-columns: repeat(4, 1fr); } }
+
+.flow { position: relative; display: grid; gap: 12px; counter-reset: none; }
+.flow::before { content: ''; position: absolute; left: 24px; top: 24px; bottom: 24px; width: 4px; background: var(--maroon); opacity: .18; border-radius: 4px; }
+.flow li { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 6px 16px; align-items: start; padding: 16px 16px 16px 14px; border-radius: 20px; background: #fff; box-shadow: var(--shadow-sm); }
+.flow-n { grid-row: 1 / span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: var(--maroon); color: var(--marigold); font-weight: 800; font-size: 20px; z-index: 1; }
+.flow-n svg { width: 28px; height: 28px; display: block; } .flow small { display: block; font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.flow b { display: block; font-size: 20px; letter-spacing: -.02em; } .flow p { margin: 2px 0 0; color: var(--muted); font-size: 17px; }
+.flow-c .flow-n { background: #ff6b5e; color: #2b0a1b; } .flow-t .flow-n { background: #1fb5a3; color: #0b2b27; } .flow-y .flow-n { background: var(--marigold); color: var(--maroon); }
+.flow li > div { grid-column: 2; }
+.flow--row { margin-top: 8px; }
+@media (min-width: 900px) {
+  .flow--row { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; }
+  .flow--row::before { left: 24px; right: 24px; top: 36px; bottom: auto; width: auto; height: 4px; }
+  .flow--row li { grid-template-columns: 1fr; padding: 18px; }
+  .flow--row .flow-n { grid-row: auto; margin-bottom: 8px; } .flow--row li > div { grid-column: 1; }
+}
+.chapter-media--phones { justify-content: center; } .phone-strip { width: min(100%, 420px); height: auto; }
+@media (min-width: 900px) { .chapter-grid:has(.chapter-media--phones) { grid-template-columns: .85fr 1.15fr; } }
+
+.beats--two { margin-top: 8px; }
+@media (min-width: 900px) { .beats--two { grid-template-columns: repeat(2, 1fr); gap: 16px; } .beats--two .beat { padding: 20px 24px; } .beats--two .beat p { font-size: 18px; } }
+
+.tick { display: grid; gap: 12px; margin-top: 8px; }
+.tick li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; padding: 16px 18px; border-radius: 18px; background: #fff7e0; box-shadow: var(--shadow-sm); font-size: 18px; }
+.tick li > span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--marigold); color: var(--maroon); font-weight: 800; }
+.tick-c { background: #fff4f2 !important; } .tick-c > span { background: #ff6b5e !important; color: #2b0a1b !important; } .tick-t { background: #e8f8f5 !important; } .tick-t > span { background: #1fb5a3 !important; color: #0b2b27 !important; }
+@media (min-width: 800px) { .tick { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+
+.fit { display: grid; gap: 24px; padding: 28px 22px; border-radius: 34px; background: var(--maroon); color: #fff; }
+.fit .sec-title { color: var(--marigold); } .fit .sec-lede { color: #f0dde7; }
+.fit-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 0; }
+.fit-tags { display: flex; flex-wrap: wrap; gap: 10px; align-content: center; }
+.fit-tags li { padding: 8px 16px; border-radius: 100px; background: #5c1c3b; color: #fff; font-weight: 700; font-size: 16px; }
+@media (min-width: 900px) { .fit { grid-template-columns: 1fr 1fr; gap: 48px; padding: 52px 56px; align-items: center; } }
+.flow-n, .cast-ico { background: none !important; transform: none; }
+.flow-n svg, .cast-ico svg { width: 100%; height: 100%; }
+.cast-ico { width: 56px; height: 56px; }
+.flow-c .flow-n > svg > circle, .cast-c .cast-ico > svg > circle { fill: #ff6b5e; } .flow-t .flow-n > svg > circle, .cast-t .cast-ico > svg > circle { fill: #1fb5a3; }

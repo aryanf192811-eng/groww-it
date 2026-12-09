@@ -16,8 +16,9 @@ const client = projects.filter((p) => p.kind === 'client');
   title={`Our work: what the three founders have built | ${site.name}`}
   description={`Websites and web apps built by the three ${site.name} founders. Pick a project to read how it was made, step by step.`}
   crumbs={[{ name: 'Our work' }]}
+  schema={[{ '@context': 'https://schema.org', '@type': 'ItemList', name: `Work by ${site.name}`, itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: `${site.url}${hrefOf(p)}` })) }]}
 >
-  <PageHero kicker="Our work" title="Built by the three of us, start to finish" lede="Pick a founder or a project. Each one opens as a short story: the problem, what we built and where it stands. We only claim what we can show." crumbs={[{ name: 'Our work' }]} tone="marigold" scene="work">
+  <PageHero kicker="Our work" title="Websites, apps and platforms we have built, told as stories" lede={`${projects.length} projects across clinics, local businesses, travel, farming, HR, logistics and more. Pick a builder or a project to read how it was made. We only claim what we can show.`} crumbs={[{ name: 'Our work' }]} tone="marigold" scene="work">
     <a class="btn" href="#client">See client work</a>
     <a class="link" href="#founders">or meet the builders</a>
   </PageHero>
@@ -39,14 +40,15 @@ const client = projects.filter((p) => p.kind === 'client');
 
   <section class="section sand-section" id="client" aria-labelledby="cl-h">
     <div class="wrap">
-      <div class="sec-head"><h2 class="sec-title" id="cl-h">Client work</h2><p class="sec-lede">The real thing: a business with real visitors. Shown with the client’s permission and with no results claimed before we have measured them.</p></div>
-      <ul class="proj-grid proj-grid--feature">
+      <div class="sec-head"><h2 class="sec-title" id="cl-h">Client work</h2><p class="sec-lede">The real thing: businesses with real visitors. We claim no results until we have measured them.</p></div>
+      <ul class="proj-grid">
         {client.map((p) => (
-          <li class={`proj proj--${p.tone} proj--wide`}>
+          <li class={`proj proj--${p.tone}`}>
             <div class="proj-art"><ProjectArt name={p.art} /></div>
             <div class="proj-body">
               <span class="badge badge--solid">{p.badge}</span>
               <h3><a class="proj-link" href={hrefOf(p)}>{p.title}</a></h3>
+              <p class="proj-cat">{p.category}</p>
               <p>{p.line}</p>
               <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
               <span class="proj-cta">Read the story <span aria-hidden="true">→</span></span>
@@ -61,7 +63,7 @@ const client = projects.filter((p) => p.kind === 'client');
     <section class="wrap section" id={`f-${f.id}`} aria-labelledby={`h-${f.id}`}>
       <div class="by">
         <span class={`pick-mono pick-mono--${f.tone}`} aria-hidden="true">{initials(f.name)}</span>
-        <div><h2 class="sec-title" id={`h-${f.id}`}>{f.name}</h2><p class="by-role">{f.role}</p></div>
+        <div><h2 class="sec-title" id={`h-${f.id}`}>{f.name}</h2><p class="by-role">{f.role}</p>{f.list.some((p) => p.kind === 'template') && <p class="by-role by-tpl">Templates are customised and shipped within 24 hours, or sooner.</p>}</div>
         <a class="link by-link" href={f.portfolio} rel="noopener">Full portfolio ↗</a>
       </div>
       <ul class="proj-grid">
@@ -71,6 +73,7 @@ const client = projects.filter((p) => p.kind === 'client');
             <div class="proj-body">
               <span class="badge">{p.badge}</span>
               <h3><a class="proj-link" href={hrefOf(p)}>{p.title}</a></h3>
+              <p class="proj-cat">{p.category}</p>
               <p>{p.line}</p>
               {p.founders.length > 1 && <p class="proj-with">With {p.founders.filter((n) => n !== f.name).join(', ')}</p>}
               <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
@@ -82,11 +85,20 @@ const client = projects.filter((p) => p.kind === 'client');
     </section>
   ))}
 
+  <section class="section sand-section" aria-labelledby="kw-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="kw-h">Looking for something specific?</h2><p class="sec-lede">Each of these links to a project we have already built that is close to it.</p></div>
+      <ul class="kw">
+        {projects.flatMap((p) => p.keywords.slice(0, 3).map((k) => <li><a href={hrefOf(p)}>{k}</a></li>))}
+      </ul>
+    </div>
+  </section>
+
   <section class="section white-section" aria-labelledby="honest-h">
     <div class="wrap">
       <div class="callout">
         <h2 class="sec-title" id="honest-h">How to read this page</h2>
-        <p>“Client project” means a business paid us. “Founder build” and “Hackathon finalist” are projects we made ourselves, to learn and to show how we work. We do not present them as client results, and we do not quote traffic or sales figures we have not measured.</p>
+        <p>“Client project” means a business paid us. “Ready-made template” is something we customise and ship quickly. Hackathon and founder builds are projects we made ourselves, to learn and to show how we work. We do not present them as client results, and we do not quote traffic or sales figures we have not measured.</p>
         <p>More work is added as it is finished. Last reviewed {site.reviewed}.</p>
       </div>
     </div>

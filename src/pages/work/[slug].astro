@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
+import PhoneStrip from '../../components/PhoneStrip.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { site, projects } from '../../config/site';
@@ -10,39 +11,101 @@ export function getStaticPaths() {
   return projects.filter((p) => !p.href).map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props;
+const T = ['c', 'y', 't'];
 const people = site.founders.filter((f) => p.founders.includes(f.name));
-const others = projects.filter((x) => x.slug !== p.slug && (x.kind === 'client' || x.founders.some((n) => p.founders.includes(n)))).slice(0, 3);
+const others = projects.filter((x) => x.slug !== p.slug && (x.category === p.category || x.founders.some((n) => p.founders.includes(n)))).slice(0, 3);
 const hrefOf = (x: (typeof projects)[number]) => x.href ?? `/work/${x.slug}/`;
 const tone = p.tone === 'y' ? 'marigold' : 'sand';
+const t1 = `${p.title}: ${p.category} | ${site.name}`;
+const title = t1.length <= 65 ? t1 : `${p.title} case study | ${site.name}`;
+const description = `${p.line} Built by ${people.map((f) => f.name).join(' and ')}.`.slice(0, 160);
+let n = 0;
+const tag = () => ++n;
+const hasPhones = !!p.phones?.length;
 ---
 <Base
-  title={`${p.title}: how it was built | ${site.name}`}
-  description={`${p.line} The problem, what was built and where it stands.`}
+  title={title}
+  description={description}
   crumbs={[{ name: 'Our work', href: '/work/' }, { name: p.title }]}
+  schema={[{ '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title, description: p.line, genre: p.category, keywords: p.keywords.join(', '), creator: people.map((f) => ({ '@type': 'Person', name: f.name, url: f.portfolio })), url: `${site.url}/work/${p.slug}/` }]}
 >
   <PageHero kicker={p.badge} title={p.title} lede={p.line} crumbs={[{ name: 'Our work', href: '/work/' }, { name: p.title }]} tone={tone}>
     <ul class="stack stack--hero">{p.stack.map((s) => <li>{s}</li>)}</ul>
+    {p.demo && <a class="link" href={p.demo} rel="noopener">See it live ↗</a>}
     <Fragment slot="art"><ProjectArt name={p.art} /></Fragment>
   </PageHero>
+
+  {p.numbers && (
+    <section class="wrap section nums-section" aria-label="At a glance">
+      <ul class="nums">
+        {p.numbers.map((x, i) => <li class={`nums-${T[i % 3]}`}><b>{x.n}</b><span>{x.l}</span></li>)}
+      </ul>
+    </section>
+  )}
 
   <section class="wrap section story-intro" aria-labelledby="story-h">
     <h2 class="sr-only" id="story-h">The story in three lines</h2>
     <ol class="story-line">
       <li><span class="story-ico story-ico--c"><Icon name="eye" /></span><b>The problem</b><span>{p.problem}</span></li>
-      <li><span class="story-ico story-ico--y"><Icon name="target" /></span><b>What we built</b><span>{p.built.length} pieces that fit together, listed below.</span></li>
-      <li><span class="story-ico story-ico--t"><Icon name="chart" /></span><b>Where it stands</b><span>{p.status}</span></li>
+      <li><span class="story-ico story-ico--y"><Icon name="target" /></span><b>The approach</b><span>{p.approach}</span></li>
+      <li><span class="story-ico story-ico--t"><Icon name="chart" /></span><b>Where it stands</b><span>{p.state}</span></li>
     </ol>
   </section>
 
-  <section class={`chapter chapter--${p.tone}`} aria-labelledby="built-h">
-    <div class="wrap chapter-grid chapter-grid--solo">
-      <div class="chapter-text">
-        <p class="chapter-tag"><span>2</span> The build</p>
-        <h2 class="chapter-title" id="built-h">What we built, piece by piece</h2>
-        <ol class="beats beats--num">
-          {p.built.map((b, i) => <li class={`beat beat--${['c', 'y', 't'][i % 3]}`}><span class="beat-k">Piece {i + 1}</span><p>{b}</p></li>)}
-        </ol>
+  {p.cast && (
+    <section class="section sand-section" aria-labelledby="cast-h">
+      <div class="wrap">
+        <div class="sec-head"><p class="chapter-tag"><span>{tag()}</span> Who it serves</p><h2 class="chapter-title" id="cast-h">{p.castTitle}</h2></div>
+        <ul class="cast">
+          {p.cast.map((c, i) => <li class={`cast-${T[i % 3]}`}><span class="cast-ico"><Icon name={c.icon} /></span><h3>{c.t}</h3><p>{c.d}</p></li>)}
+        </ul>
       </div>
+    </section>
+  )}
+
+  {p.flow && (
+    <section class={`chapter chapter--${p.tone}`} aria-labelledby="flow-h">
+      <div class:list={['wrap chapter-grid', !hasPhones && 'chapter-grid--solo']}>
+        {hasPhones && <div class="chapter-media chapter-media--phones"><PhoneStrip kinds={p.phones!} /></div>}
+        <div class="chapter-text">
+          <p class="chapter-tag"><span>{tag()}</span> How it works</p>
+          <h2 class="chapter-title" id="flow-h">{p.flowTitle}</h2>
+          <ol class:list={['flow', !hasPhones && 'flow--row']}>
+            {p.flow.map((f, i) => (
+              <li class={`flow-${T[i % 3]}`}><span class="flow-n"><Icon name={f.icon} /></span><div><small>Step {i + 1}</small><b>{f.t}</b><p>{f.d}</p></div></li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {p.decisions && (
+    <section class="wrap section" aria-labelledby="dec-h">
+      <div class="sec-head"><p class="chapter-tag"><span>{tag()}</span> Engineering</p><h2 class="chapter-title" id="dec-h">Decisions that matter</h2></div>
+      <ul class="beats beats--two">
+        {p.decisions.map((d, i) => <li class={`beat beat--${T[i % 3]}`}><span class="beat-k">{d.t}</span><p>{d.d}</p></li>)}
+      </ul>
+    </section>
+  )}
+
+  <section class="section white-section" aria-labelledby="box-h">
+    <div class="wrap">
+      <div class="sec-head"><p class="chapter-tag"><span>{tag()}</span> In the box</p><h2 class="chapter-title" id="box-h">What was built</h2></div>
+      <ul class="tick">
+        {p.built.map((b, i) => <li class={`tick-${T[i % 3]}`}><span aria-hidden="true">✓</span>{b}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="fit-h">
+    <div class="fit">
+      <div>
+        <h2 class="sec-title" id="fit-h">Need something like this?</h2>
+        <p class="sec-lede">We build {p.category.toLowerCase()} for businesses across India. If you are looking for any of these, we have already done something close.</p>
+        <p class="fit-actions"><a class="btn" href="/free-audit/">Start with a free audit <span aria-hidden="true">↗</span></a> <a class="btn btn--wa" href={site.whatsappHref}>Message us on WhatsApp</a></p>
+      </div>
+      <ul class="fit-tags" aria-label="Related services">{p.keywords.map((k) => <li>{k}</li>)}</ul>
     </div>
   </section>
 
@@ -50,7 +113,7 @@ const tone = p.tone === 'y' ? 'marigold' : 'sand';
     <div class="sec-head"><h2 class="sec-title" id="by-h">Built by</h2></div>
     <ul class="pick pick--row">
       {people.map((f, i) => (
-        <li class={`pick-card pick-card--${['c', 'y', 't'][i % 3]}`}>
+        <li class={`pick-card pick-card--${T[i % 3]}`}>
           <span class="pick-mono" aria-hidden="true">{f.name.split(' ').map((w) => w[0]).join('')}</span>
           <h3>{f.name}</h3>
           <p class="pick-role">{f.role}</p>
@@ -76,5 +139,5 @@ const tone = p.tone === 'y' ? 'marigold' : 'sand';
     </div>
   </section>
 
-  <CtaBand title="Want something like this for your business?" />
+  <CtaBand title="Want your project to be the next story here?" />
 </Base>

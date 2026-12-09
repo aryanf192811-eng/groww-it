@@ -11,15 +11,6 @@ const { name } = Astro.props;
     <path d="M178 62c9 9 9 24 0 33M190 52c14 14 14 38 0 52" fill="none" stroke="#1FB5A3" stroke-width="7" stroke-linecap="round" class="blink" />
     <circle cx="52" cy="40" r="8" fill="#FF6B5E" class="float" />
   </>)}
-  {name === 'interior' && (<>
-    <rect x="30" y="20" width="180" height="120" rx="14" fill="#FFFDF9" />
-    <rect x="30" y="112" width="180" height="28" fill="#FFD9D4" />
-    <rect x="54" y="38" width="46" height="36" rx="4" fill="#D9F2EE" stroke="#4A0D2B" stroke-width="5" />
-    <path d="M70 120v-26a8 8 0 0 1 8-8h84a8 8 0 0 1 8 8v26z" fill="#FF6B5E" stroke="#4A0D2B" stroke-width="5" stroke-linejoin="round" />
-    <rect x="62" y="100" width="116" height="24" rx="8" fill="#FFB81C" stroke="#4A0D2B" stroke-width="5" />
-    <path d="M170 86V54M170 54l-14 12h28z" fill="#1FB5A3" stroke="#4A0D2B" stroke-width="5" stroke-linejoin="round" />
-    <circle cx="196" cy="30" r="7" fill="#FFB81C" class="float" />
-  </>)}
   {name === 'clinic' && (<>
     <rect x="48" y="24" width="144" height="122" rx="18" fill="#FFFDF9" stroke="#4A0D2B" stroke-width="6" />
     <path d="M104 50h32v22h22v32h-22v22h-32v-22H82V72h22z" fill="#1FB5A3" />
@@ -49,10 +40,78 @@ const { name } = Astro.props;
     <path d="M40 74l40-20 40 20-40 20z" fill="#FFB81C" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" /><path d="M40 74v44l40 20V94" fill="#FF6B5E" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" /><path d="M80 94v44l40-20V74" fill="#1FB5A3" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" />
     <rect x="140" y="40" width="68" height="14" rx="7" fill="#4A0D2B" /><rect x="140" y="64" width="52" height="14" rx="7" fill="#1FB5A3" class="blink" /><rect x="140" y="88" width="60" height="14" rx="7" fill="#FF6B5E" /><rect x="140" y="112" width="40" height="14" rx="7" fill="#FFB81C" />
   </>)}
-  {name === 'golf' && (<>
-    <circle cx="120" cy="86" r="68" fill="#D9F2EE" />
-    <path d="M30 128c30-26 70-26 100-6s60 14 80-6v40H30z" fill="#1FB5A3" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" />
-    <path d="M148 120V34" stroke="#4A0D2B" stroke-width="6" stroke-linecap="round" /><path d="M148 34l36 14-36 14z" fill="#FF6B5E" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" />
-    <circle cx="82" cy="112" r="11" fill="#FFFDF9" stroke="#4A0D2B" stroke-width="6" class="float" /><circle cx="198" cy="38" r="9" fill="#FFB81C" class="float" />
+  {name === 'tourism' && (<>
+    <path d="M10 150l56-76 34 40 40-62 90 98z" fill="#D9F2EE" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" />
+    <rect x="84" y="16" width="72" height="138" rx="14" fill="#FFFDF9" stroke="#4A0D2B" stroke-width="6" />
+    <path d="M120 34c-12 0-20 9-20 19 0 14 20 32 20 32s20-18 20-32c0-10-8-19-20-19z" fill="#FF6B5E" /><circle cx="120" cy="53" r="7" fill="#FFFDF9" />
+    <rect x="96" y="96" width="48" height="8" rx="4" fill="#4A0D2B" /><circle cx="120" cy="128" r="14" fill="#FF6B5E" class="pulse" /><path d="M114 128h12M120 122v12" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round" />
+    <path d="M176 44c9 9 9 24 0 33M188 34c14 14 14 38 0 52" fill="none" stroke="#1FB5A3" stroke-width="6" stroke-linecap="round" class="blink" />
+  </>)}
+  {name === 'farm' && (<>
+    <circle cx="120" cy="86" r="66" fill="#D9F2EE" />
+    <path d="M120 136V70" stroke="#4A0D2B" stroke-width="7" stroke-linecap="round" />
+    <path d="M120 100c-26 0-36-16-36-34 24 0 36 12 36 34zM120 84c26 0 36-16 36-34-24 0-36 12-36 34z" fill="#1FB5A3" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" />
+    <rect x="150" y="104" width="46" height="46" rx="8" fill="#FFFDF9" stroke="#4A0D2B" stroke-width="6" />
+    <path d="M160 114h12v12h-12zM178 114h8v8h-8zM160 134h8v8h-8zM174 130h12v12h-12z" fill="#4A0D2B" />
+    <circle cx="52" cy="48" r="9" fill="#FFB81C" class="float" /><circle cx="190" cy="40" r="7" fill="#FF6B5E" class="float" />
+  </>)}
+  {name === 'campus' && (<>
+    <path d="M30 70l90-40 90 40-90 40z" fill="#FFB81C" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" />
+    <path d="M64 88v32c0 12 26 22 56 22s56-10 56-22V88" fill="#FF6B5E" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" />
+    <path d="M210 70v44" stroke="#4A0D2B" stroke-width="6" stroke-linecap="round" /><circle cx="210" cy="120" r="8" fill="#1FB5A3" class="float" />
+    <rect x="22" y="112" width="44" height="30" rx="10" fill="#FFFDF9" stroke="#4A0D2B" stroke-width="5" /><circle cx="34" cy="127" r="3.500" fill="#4A0D2B" class="dot" /><circle cx="44" cy="127" r="3.500" fill="#4A0D2B" class="dot d2" /><circle cx="54" cy="127" r="3.500" fill="#4A0D2B" class="dot d3" />
+  </>)}
+  {name === 'code' && (<>
+    <rect x="26" y="22" width="188" height="126" rx="16" fill="#FFFDF9" stroke="#4A0D2B" stroke-width="6" />
+    <path d="M26 54h188" stroke="#4A0D2B" stroke-width="6" /><circle cx="46" cy="38" r="5" fill="#FF6B5E" /><circle cx="62" cy="38" r="5" fill="#FFB81C" /><circle cx="78" cy="38" r="5" fill="#1FB5A3" />
+    <path d="M78 84l-22 18 22 18M162 84l22 18-22 18" fill="none" stroke="#FF6B5E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M114 124l12-44" stroke="#1FB5A3" stroke-width="9" stroke-linecap="round" class="blink" />
+  </>)}
+  {name === 'travel' && (<>
+    <circle cx="120" cy="88" r="68" fill="#D9F2EE" />
+    <path d="M26 128c40-60 100-70 150-40" fill="none" stroke="#4A0D2B" stroke-width="5" stroke-dasharray="9 9" stroke-linecap="round" />
+    <path d="M170 56l44 18-44 18-8-14-30 6 18-24z" fill="#FF6B5E" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" class="float" />
+    <rect x="52" y="104" width="62" height="44" rx="10" fill="#FFB81C" stroke="#4A0D2B" stroke-width="6" /><path d="M72 104V94a10 10 0 0 1 10-10h12a10 10 0 0 1 10 10v10" fill="none" stroke="#4A0D2B" stroke-width="6" />
+  </>)}
+  {name === 'analytics' && (<>
+    <rect x="26" y="20" width="188" height="130" rx="16" fill="#FFFDF9" stroke="#4A0D2B" stroke-width="6" />
+    <rect x="48" y="86" width="22" height="42" rx="4" fill="#1FB5A3" /><rect x="82" y="58" width="22" height="70" rx="4" fill="#FFB81C" /><rect x="116" y="98" width="22" height="30" rx="4" fill="#4285F4" /><rect x="150" y="44" width="22" height="84" rx="4" fill="#FF6B5E" class="blink" />
+    <path d="M44 138h140" stroke="#4A0D2B" stroke-width="5" stroke-linecap="round" /><circle cx="196" cy="34" r="8" fill="#FF6B5E" class="pulse" />
+  </>)}
+  {name === 'house' && (<>
+    <circle cx="120" cy="90" r="68" fill="#D9F2EE" />
+    <path d="M44 96l76-56 76 56v52H44z" fill="#FFFDF9" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" />
+    <rect x="100" y="104" width="40" height="44" rx="6" fill="#FFB81C" stroke="#4A0D2B" stroke-width="6" />
+    <path d="M120 14c-12 16-18 26-18 34a18 18 0 0 0 36 0c0-8-6-18-18-34z" fill="#4285F4" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" class="float" />
+    <path d="M52 100h136" stroke="#1FB5A3" stroke-width="7" stroke-linecap="round" />
+  </>)}
+  {name === 'scooter' && (<>
+    <circle cx="120" cy="92" r="68" fill="#FFF7E0" />
+    <circle cx="62" cy="130" r="22" fill="#FFFDF9" stroke="#4A0D2B" stroke-width="7" /><circle cx="184" cy="130" r="22" fill="#FFFDF9" stroke="#4A0D2B" stroke-width="7" />
+    <path d="M62 130h44l30-46h24l24 46M148 84l-8-30h22" fill="none" stroke="#4A0D2B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M84 130c0-22 14-34 34-34h26l-8 34z" fill="#1FB5A3" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" />
+    <path d="M30 70l-12 16h14l-8 16" fill="none" stroke="#FFB81C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" class="blink" />
+  </>)}
+  {name === 'envelope' && (<>
+    <circle cx="120" cy="86" r="68" fill="#FFD9D4" />
+    <rect x="40" y="62" width="160" height="88" rx="12" fill="#FFFDF9" stroke="#4A0D2B" stroke-width="6" />
+    <path d="M40 70l80 50 80-50" fill="#FFB81C" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" />
+    <path d="M120 42c-8-12-26-4-20 10 4 8 20 18 20 18s16-10 20-18c6-14-12-22-20-10z" fill="#FF6B5E" stroke="#4A0D2B" stroke-width="6" stroke-linejoin="round" class="float" />
+    <circle cx="196" cy="44" r="7" fill="#1FB5A3" class="float" />
+  </>)}
+  {name === 'ring' && (<>
+    <circle cx="120" cy="90" r="68" fill="#FFF7E0" />
+    <rect x="62" y="104" width="116" height="44" rx="10" fill="#FF6B5E" stroke="#4A0D2B" stroke-width="6" />
+    <circle cx="120" cy="86" r="26" fill="none" stroke="#FFB81C" stroke-width="12" /><circle cx="120" cy="86" r="26" fill="none" stroke="#4A0D2B" stroke-width="3" />
+    <path d="M120 40l10 12h-20z" fill="#4285F4" stroke="#4A0D2B" stroke-width="5" stroke-linejoin="round" class="blink" />
+    <circle cx="40" cy="50" r="7" fill="#1FB5A3" class="float" /><circle cx="204" cy="60" r="8" fill="#FFB81C" class="float" />
+  </>)}
+  {name === 'cake' && (<>
+    <circle cx="120" cy="90" r="68" fill="#D9F2EE" />
+    <rect x="58" y="92" width="124" height="54" rx="10" fill="#FF6B5E" stroke="#4A0D2B" stroke-width="6" />
+    <path d="M58 112c14 12 22-2 34 8s22-4 36 8 22-4 34 6 20-6 20-6" fill="none" stroke="#FFFDF9" stroke-width="7" stroke-linecap="round" />
+    <path d="M90 92V70M120 92V64M150 92V70" stroke="#4A0D2B" stroke-width="6" stroke-linecap="round" />
+    <path d="M90 66c-6-8 0-14 0-14s6 6 0 14zM120 60c-6-8 0-14 0-14s6 6 0 14zM150 66c-6-8 0-14 0-14s6 6 0 14z" fill="#FFB81C" class="blink" />
+    <circle cx="40" cy="46" r="7" fill="#FFB81C" class="float" /><circle cx="204" cy="50" r="8" fill="#4285F4" class="float" />
   </>)}
 </svg>
