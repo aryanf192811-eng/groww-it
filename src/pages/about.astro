@@ -20,10 +20,10 @@ const wont = [
 ---
 <Base
   title={`About ${site.name} and its founders | ${site.name}`}
-  description={`Meet the two founders behind ${site.name}, what we do and how we work.`}
+  description={`Meet the three founders behind ${site.name}, what we do and how we work.`}
   crumbs={[{ name: 'About', href: '/about/' }]}
 >
-  <PageHero kicker="About" title="Two founders who build the sites themselves" lede={`${site.name} builds websites and sets up local search for clinics and local businesses ${site.area}. We are two developers, and we reply to every request ourselves.`} crumbs={[{ name: 'About' }]} scene="about" />
+  <PageHero kicker="About" title="Three founders who build the sites themselves" lede={`${site.name} builds websites and sets up local search for clinics and local businesses ${site.area}. We are three developers, and we reply to every request ourselves.`} crumbs={[{ name: 'About' }]} scene="about" />
 
   <section class="wrap section" aria-labelledby="founders-h">
     <h2 class="sec-title" id="founders-h">The founders</h2>
@@ -53,7 +53,7 @@ const wont = [
   <section class="wrap section" aria-labelledby="wont-h">
     <div class="split">
       <div class="split-col split-col--no"><h2 class="sec-title sec-title--sm" id="wont-h">What we will not claim</h2><ul class="ticks">{wont.map((w) => <li>{w}</li>)}</ul></div>
-      <div class="callout callout--top"><p>See how we approach a real project on our <a class="link" href="/work/soundrich-hearing/">work page</a>. It is still in progress, and we show it as it is.</p></div>
+      <div class="callout callout--top"><p>See how we approach a real project on our <a class="link" href="/work/">work page</a>, where every project opens as a short story. We show it as it is.</p></div>
     </div>
   </section>
   <CtaBand />

@@ -25,7 +25,7 @@ export const GET = () => {
 - [Google Ads](${u('/services/google-ads/')}): ${services['google-ads'].description}
 - [Clinics](${u('/industries/clinics/')}): What a clinic website needs, and a summary of the NMC advertising notice dated 6 October 2026.
 - [Pricing](${u('/pricing/')}): Starting prices, other costs and payment terms.
-- [Our work](${u('/work/soundrich-hearing/')}): A real project in progress, with decisions and screens, and no results claimed yet.
+- [Our work](${u('/work/')}): Projects built by the three founders, each with a short story of the problem, what was built and where it stands. No results are claimed that we have not measured.
 - [Free website audit](${u('/free-audit/')}): Request the audit.
 - [About](${u('/about/')}): The founders and how we work.
 - [Contact](${u('/contact/')}): How to reach us.

@@ -7,7 +7,7 @@ const indexable = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)
 const all = [...indexable, '/thank-you/'];
 
 test('sitemap lists every indexable page and nothing else', () => {
-  expect(indexable.length).toBe(12);
+  expect(indexable.length).toBe(20);
   expect(indexable).not.toContain('/thank-you/');
 });
 
@@ -57,7 +57,7 @@ test('every internal link resolves (no 404s, no redirect chains)', async ({ page
 
 test('old paths redirect once to real pages', async () => {
   const sw = readFileSync('public/_redirects', 'utf8');
-  for (const [from, to] of [['/services', '/#services'], ['/work', '/work/soundrich-hearing/'], ['/industries', '/industries/clinics/']]) expect(sw).toContain(`${from} ${to} 301`);
+  for (const [from, to] of [['/services', '/#services'], ['/industries', '/industries/clinics/']]) expect(sw).toContain(`${from} ${to} 301`);
 });
 
 test('unknown address shows our 404 page', async ({ page }) => {

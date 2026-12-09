@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectArt from '../../components/ProjectArt.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site, projects } from '../../config/site';
+
+const slugOf = (n: string) => n.toLowerCase().replace(/[^a-z]+/g, '-');
+const initials = (n: string) => n.split(' ').map((w) => w[0]).join('');
+const hrefOf = (p: (typeof projects)[number]) => p.href ?? `/work/${p.slug}/`;
+const tones = ['c', 'y', 't'];
+const people = site.founders.map((f, i) => ({ ...f, id: slugOf(f.name), tone: tones[i % 3], list: projects.filter((p) => p.founders.includes(f.name)) }));
+const client = projects.filter((p) => p.kind === 'client');
+---
+<Base
+  title={`Our work: what the three founders have built | ${site.name}`}
+  description={`Websites and web apps built by the three ${site.name} founders. Pick a project to read how it was made, step by step.`}
+  crumbs={[{ name: 'Our work' }]}
+>
+  <PageHero kicker="Our work" title="Built by the three of us, start to finish" lede="Pick a founder or a project. Each one opens as a short story: the problem, what we built and where it stands. We only claim what we can show." crumbs={[{ name: 'Our work' }]} tone="marigold" scene="work">
+    <a class="btn" href="#client">See client work</a>
+    <a class="link" href="#founders">or meet the builders</a>
+  </PageHero>
+
+  <section class="wrap section" id="founders" aria-labelledby="who-h">
+    <div class="sec-head"><h2 class="sec-title" id="who-h">Start with who built it</h2><p class="sec-lede">Three founders, three kinds of strength. Choose one to jump to their projects.</p></div>
+    <ul class="pick">
+      {people.map((f) => (
+        <li class={`pick-card pick-card--${f.tone}`}>
+          <span class="pick-mono" aria-hidden="true">{initials(f.name)}</span>
+          <h3>{f.name}</h3>
+          <p class="pick-role">{f.role}</p>
+          <p class="pick-n">{f.list.length} {f.list.length === 1 ? 'project' : 'projects'} shown</p>
+          <a class="pick-link" href={`#f-${f.id}`}>See {f.name.split(' ')[0]}’s work <span aria-hidden="true">↓</span></a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section sand-section" id="client" aria-labelledby="cl-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="cl-h">Client work</h2><p class="sec-lede">The real thing: a business with real visitors. Shown with the client’s permission and with no results claimed before we have measured them.</p></div>
+      <ul class="proj-grid proj-grid--feature">
+        {client.map((p) => (
+          <li class={`proj proj--${p.tone} proj--wide`}>
+            <div class="proj-art"><ProjectArt name={p.art} /></div>
+            <div class="proj-body">
+              <span class="badge badge--solid">{p.badge}</span>
+              <h3><a class="proj-link" href={hrefOf(p)}>{p.title}</a></h3>
+              <p>{p.line}</p>
+              <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
+              <span class="proj-cta">Read the story <span aria-hidden="true">→</span></span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {people.map((f) => (
+    <section class="wrap section" id={`f-${f.id}`} aria-labelledby={`h-${f.id}`}>
+      <div class="by">
+        <span class={`pick-mono pick-mono--${f.tone}`} aria-hidden="true">{initials(f.name)}</span>
+        <div><h2 class="sec-title" id={`h-${f.id}`}>{f.name}</h2><p class="by-role">{f.role}</p></div>
+        <a class="link by-link" href={f.portfolio} rel="noopener">Full portfolio ↗</a>
+      </div>
+      <ul class="proj-grid">
+        {f.list.map((p) => (
+          <li class={`proj proj--${p.tone}`}>
+            <div class="proj-art"><ProjectArt name={p.art} /></div>
+            <div class="proj-body">
+              <span class="badge">{p.badge}</span>
+              <h3><a class="proj-link" href={hrefOf(p)}>{p.title}</a></h3>
+              <p>{p.line}</p>
+              {p.founders.length > 1 && <p class="proj-with">With {p.founders.filter((n) => n !== f.name).join(', ')}</p>}
+              <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
+              <span class="proj-cta">Read the story <span aria-hidden="true">→</span></span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="section white-section" aria-labelledby="honest-h">
+    <div class="wrap">
+      <div class="callout">
+        <h2 class="sec-title" id="honest-h">How to read this page</h2>
+        <p>“Client project” means a business paid us. “Founder build” and “Hackathon finalist” are projects we made ourselves, to learn and to show how we work. We do not present them as client results, and we do not quote traffic or sales figures we have not measured.</p>
+        <p>More work is added as it is finished. Last reviewed {site.reviewed}.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Want your business to be the next story here?" />
+</Base>

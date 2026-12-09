@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectArt from '../../components/ProjectArt.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site, projects } from '../../config/site';
+
+export function getStaticPaths() {
+  return projects.filter((p) => !p.href).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const people = site.founders.filter((f) => p.founders.includes(f.name));
+const others = projects.filter((x) => x.slug !== p.slug && (x.kind === 'client' || x.founders.some((n) => p.founders.includes(n)))).slice(0, 3);
+const hrefOf = (x: (typeof projects)[number]) => x.href ?? `/work/${x.slug}/`;
+const tone = p.tone === 'y' ? 'marigold' : 'sand';
+---
+<Base
+  title={`${p.title}: how it was built | ${site.name}`}
+  description={`${p.line} The problem, what was built and where it stands.`}
+  crumbs={[{ name: 'Our work', href: '/work/' }, { name: p.title }]}
+>
+  <PageHero kicker={p.badge} title={p.title} lede={p.line} crumbs={[{ name: 'Our work', href: '/work/' }, { name: p.title }]} tone={tone}>
+    <ul class="stack stack--hero">{p.stack.map((s) => <li>{s}</li>)}</ul>
+    <Fragment slot="art"><ProjectArt name={p.art} /></Fragment>
+  </PageHero>
+
+  <section class="wrap section story-intro" aria-labelledby="story-h">
+    <h2 class="sr-only" id="story-h">The story in three lines</h2>
+    <ol class="story-line">
+      <li><span class="story-ico story-ico--c"><Icon name="eye" /></span><b>The problem</b><span>{p.problem}</span></li>
+      <li><span class="story-ico story-ico--y"><Icon name="target" /></span><b>What we built</b><span>{p.built.length} pieces that fit together, listed below.</span></li>
+      <li><span class="story-ico story-ico--t"><Icon name="chart" /></span><b>Where it stands</b><span>{p.status}</span></li>
+    </ol>
+  </section>
+
+  <section class={`chapter chapter--${p.tone}`} aria-labelledby="built-h">
+    <div class="wrap chapter-grid chapter-grid--solo">
+      <div class="chapter-text">
+        <p class="chapter-tag"><span>2</span> The build</p>
+        <h2 class="chapter-title" id="built-h">What we built, piece by piece</h2>
+        <ol class="beats beats--num">
+          {p.built.map((b, i) => <li class={`beat beat--${['c', 'y', 't'][i % 3]}`}><span class="beat-k">Piece {i + 1}</span><p>{b}</p></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="by-h">
+    <div class="sec-head"><h2 class="sec-title" id="by-h">Built by</h2></div>
+    <ul class="pick pick--row">
+      {people.map((f, i) => (
+        <li class={`pick-card pick-card--${['c', 'y', 't'][i % 3]}`}>
+          <span class="pick-mono" aria-hidden="true">{f.name.split(' ').map((w) => w[0]).join('')}</span>
+          <h3>{f.name}</h3>
+          <p class="pick-role">{f.role}</p>
+          <a class="pick-link" href={f.portfolio} rel="noopener">Their portfolio <span aria-hidden="true">↗</span></a>
+        </li>
+      ))}
+    </ul>
+    <p class="gallery-note">Last reviewed {site.reviewed}.</p>
+  </section>
+
+  <section class="section sand-section" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="more-h">More of our work</h2></div>
+      <ul class="proj-grid">
+        {others.map((x) => (
+          <li class={`proj proj--${x.tone}`}>
+            <div class="proj-art"><ProjectArt name={x.art} /></div>
+            <div class="proj-body"><span class="badge">{x.badge}</span><h3><a class="proj-link" href={hrefOf(x)}>{x.title}</a></h3><p>{x.line}</p><span class="proj-cta">Read the story <span aria-hidden="true">→</span></span></div>
+          </li>
+        ))}
+      </ul>
+      <p class="more-all"><a class="link" href="/work/">Back to all work</a></p>
+    </div>
+  </section>
+
+  <CtaBand title="Want something like this for your business?" />
+</Base>
