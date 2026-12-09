@@ -15,7 +15,7 @@ export const site = {
   name: 'Groww-It',
   url: 'https://groww-it.com',
   // The legal line is the only fact we can state today. Replace if a registered entity exists.
-  legalLine: 'Groww-It, operated by Ganpati Kumar and Naresh Suthar',
+  legalLine: 'Groww-It, operated by Ganpati Kumar, Naresh Suthar and Sudhanshu Ranjan',
   taglineKeywords: ['Websites', 'Local Search', 'Business Growth'], // the three services, shown boxed beside the logo
   area: 'across India',
   areaLong: 'We work with businesses across India, remotely.',
@@ -45,7 +45,7 @@ export const site = {
   ownership: 'Yes. Once you have paid for the work, the website, domain, content and accounts are yours.',
   reviewed: '8 December 2026', // shown as "Last reviewed" on pricing, clinics and the case study
   legalReview: needed('lawyer review of this page before launch'),
-  permission: needed('Soundrich Hearing written permission, stored'),
+  permission: 'Shown with the clinic’s permission.',
 
   ga4: needed('Google Analytics 4 measurement ID (G-XXXXXXXXXX)'),
 
@@ -107,7 +107,7 @@ export const site = {
       tone: 't',
       story: [
         'Sudhanshu builds full-stack products with a clean backend and a clear, fast interface. He is comfortable with healthcare workflows, data dashboards and business websites that need to turn visitors into enquiries.',
-        'His builds include a healthcare platform, an analytics dashboard and local-business websites. Several of his client projects were delivered under the name CodeFlow Web Solutions.',
+        'His builds include a healthcare platform, an analytics dashboard and local-business websites.',
       ],
       focus: ['Healthcare software', 'Data dashboards', 'Local business websites', 'Marketplace prototypes', 'Backend architecture'],
       skills: ['Java', 'Python', 'JavaScript', 'React', 'Django', 'FastAPI', 'Node.js', 'PostgreSQL', 'MySQL', 'Tailwind CSS', 'Git'],

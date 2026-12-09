@@ -51,7 +51,7 @@ const faqs = [
 
   <section class="wrap section" aria-labelledby="needs-h">
     <div class="sec-head"><h2 class="sec-title" id="needs-h">What a clinic website needs</h2><p class="sec-lede">Six things, in the order a worried patient looks for them.</p></div>
-    <ul class="cards cards--3">
+    <ul class="cards cards--3 rail" tabindex="0">
       {needs.map((x) => <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
     </ul>
   </section>
@@ -76,7 +76,7 @@ const faqs = [
       <p class="sec-lede">A short summary of what the National Medical Commission's public notice says. This is general information, not legal advice.</p>
     </div>
     <p class="checked">NMC Public Notice dated 6 October 2026 · checked {site.reviewed}</p>
-    <ul class="rules">
+    <ul class="rules rail" tabindex="0">
       {rules.map((r) => <li class="rule"><h3>{r.t}</h3><p>{r.d}</p></li>)}
     </ul>
     <div class="callout callout--gap">
@@ -91,7 +91,7 @@ const faqs = [
   <section class="wrap section" aria-labelledby="rel-h">
     <h2 class="sec-title" id="rel-h">See it in practice</h2>
     <div class="related">
-      <a href="/work/"><span>Our work<small>Projects, told as stories</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="/work/"><span>Our work<small>Soundrich Hearing and more, told as stories</small></span><span class="arrow" aria-hidden="true">↗</span></a>
       <a href={relatedLinks['website-design'].href}><span>{relatedLinks['website-design'].t}<small>{relatedLinks['website-design'].d}</small></span><span class="arrow" aria-hidden="true">↗</span></a>
       <a href={relatedLinks.pricing.href}><span>{relatedLinks.pricing.t}<small>{relatedLinks.pricing.d}</small></span><span class="arrow" aria-hidden="true">↗</span></a>
     </div>

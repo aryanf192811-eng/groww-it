@@ -38,7 +38,7 @@ const faqs = [
 
   <section class="wrap section" aria-labelledby="plans-h">
     <h2 class="sr-only" id="plans-h">Starting prices</h2>
-    <div class="price-table">
+    <div class="price-table rail" tabindex="0">
       {plans.map((p) => (
         <article class="price-card">
           <div class="price-art"><Illustration name={p.art} /></div>
@@ -54,7 +54,7 @@ const faqs = [
   <section class="section sand-section" aria-labelledby="costs-h">
     <div class="wrap">
       <div class="sec-head"><h2 class="sec-title" id="costs-h">Other costs, plainly</h2><p class="sec-lede">Nothing is added later without telling you first.</p></div>
-      <ul class="cost-list">{costs.map((c) => <li><b>{c.t}</b><span>{c.d}</span></li>)}</ul>
+      <ul class="cost-list rail" tabindex="0">{costs.map((c) => <li><b>{c.t}</b><span>{c.d}</span></li>)}</ul>
     </div>
   </section>
 

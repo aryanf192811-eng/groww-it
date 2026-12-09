@@ -79,7 +79,7 @@ const measure = [
 
   <section class="wrap section story-intro" aria-labelledby="story-h">
     <h2 class="sr-only" id="story-h">The story in three lines</h2>
-    <ol class="story-line">
+    <ol class="story-line rail" tabindex="0">
       <li><span class="story-ico story-ico--c"><Icon name="pin" /></span><b>The clinic</b><span>A hearing clinic with several centres, and visitors who are often worried about a parent or a child.</span></li>
       <li><span class="story-ico story-ico--y"><Icon name="eye" /></span><b>The problem</b><span>The old site made them hunt for the right page, the price and a way to get in touch.</span></li>
       <li><span class="story-ico story-ico--t"><Icon name="target" /></span><b>The idea</b><span>Ask one question first, then make every next step one tap away on a phone.</span></li>
@@ -140,7 +140,7 @@ const measure = [
 
   <section class="wrap section" aria-labelledby="meas-h">
     <div class="sec-head"><h2 class="sec-title" id="meas-h">What we will measure</h2><p class="sec-lede">Once the site is live we will report these, and nothing else, as results.</p></div>
-    <ul class="cards cards--3 measure">
+    <ul class="cards cards--3 measure rail" tabindex="0">
       {measure.map((x) => <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
     </ul>
   </section>

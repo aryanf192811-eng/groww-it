@@ -292,7 +292,7 @@ export const projects: Project[] = [
     keywords: ['local business website', 'contractor website design', 'lead generation website', 'service business website', 'website for waterproofing company', 'Noida web design', 'WhatsApp enquiry website', 'local SEO'],
     problem: 'Property owners in Noida and Delhi NCR need to find the cause of a leak and ask for an inspection without slow pages or long forms.',
     approach: 'Explain how seepage happens, sort services by part of the building, and make phone and WhatsApp enquiries one tap with pre-filled messages.',
-    state: 'Live on the web. Delivered with CodeFlow Web Solutions, Sudhanshu’s development studio.', demo: 'https://suraj-kumar-waterproofing.vercel.app',
+    state: 'Live on the web, built for a local contractor.', demo: 'https://suraj-kumar-waterproofing.vercel.app',
     flowTitle: 'How a visitor becomes an enquiry', flow: [
       { icon: 'eye', t: 'Understand the leak', d: 'A visual explanation of how slab seepage happens.' },
       { icon: 'search', t: 'Find the service', d: 'Roof, bathroom, basement, tank and commercial work are separated clearly.' },
@@ -310,7 +310,7 @@ export const projects: Project[] = [
     keywords: ['marketplace website design', 'vehicle marketplace', 'e-commerce prototype', 'EMI calculator', 'product comparison website', 'automobile website design', 'React prototype'],
     problem: 'Buying a scooter online means hopping between maker sites for specs, other portals for finance and unverified listings for price.',
     approach: 'Bring discovery, comparison, price breakup and finance into one interface that ends in a booking.',
-    state: 'A client-review prototype by CodeFlow Web Solutions, built to show direction before full development.', demo: 'https://scooty-bazaar-codeflow.vercel.app',
+    state: 'A client-review prototype, built to show the direction before full development.', demo: 'https://scooty-bazaar-codeflow.vercel.app',
     numbers: [{ n: '7', l: 'main views' }, { n: '12', l: 'attributes in the comparison table' }, { n: '5', l: 'brands in the catalogue' }],
     flowTitle: 'The buyer’s path', flow: [
       { icon: 'search', t: 'Explore', d: 'Filter by fuel type, brand and price.' },
@@ -332,7 +332,7 @@ export const projects: Project[] = [
     keywords: ['digital wedding invitation', 'wedding website', 'e-invite', 'RSVP website', 'invitation website template', 'Indian wedding invitation online', 'event website'],
     problem: 'Paper invitations are costly, easy to lose and cannot be updated when a venue or time changes.',
     approach: 'A single link guests open on their phone, with a tap-to-open animation, the families’ details, the love story, a date reveal and a schedule for each ceremony.',
-    state: 'A ready-made template. Customised and delivered within 24 hours, or sooner.',
+    state: 'A ready-made template. Customised and delivered within 24 hours, or sooner.', demo: 'https://gunjan-sagar.vercel.app',
     flowTitle: 'What guests experience', flow: [
       { icon: 'mail', t: 'Tap to open', d: 'The invitation opens like an envelope.' },
       { icon: 'heart', t: 'Families and couple', d: 'Names and blessings, laid out for every side.' },
@@ -350,7 +350,7 @@ export const projects: Project[] = [
     keywords: ['proposal website', 'surprise website', 'personalised gift website', 'romantic web page', 'anniversary page', 'interactive love page'],
     problem: 'A message sent as a text is gone in a scroll. Some moments deserve more.',
     approach: 'A short, animated page that holds the reveal back until the right moment, then delivers it.',
-    state: 'A ready-made template. Customised and delivered within 24 hours, or sooner.',
+    state: 'A ready-made template. Customised and delivered within 24 hours, or sooner.', demo: 'https://proposalwithnaresh.vercel.app',
     flowTitle: 'How it plays out', flow: [
       { icon: 'clock', t: 'Anticipation', d: 'The page opens with a teaser.' },
       { icon: 'eye', t: 'The reveal', d: 'The message appears with animation.' },
@@ -367,7 +367,7 @@ export const projects: Project[] = [
     keywords: ['birthday website', 'personalised birthday page', 'digital greeting', 'gift website', 'photo gallery page', 'interactive birthday card'],
     problem: 'A generic birthday message feels forgettable.',
     approach: 'A page made for one person: the date, a warm message, a scrolling wall of nicknames and a gallery of memories.',
-    state: 'A ready-made template. Customised and delivered within 24 hours, or sooner.',
+    state: 'A ready-made template. Customised and delivered within 24 hours, or sooner.', demo: 'https://sweetybirthday.vercel.app',
     flowTitle: 'The scroll', flow: [
       { icon: 'clock', t: 'The date', d: 'A bold birthday opening.' },
       { icon: 'heart', t: 'A message', d: 'Words that feel personal.' },

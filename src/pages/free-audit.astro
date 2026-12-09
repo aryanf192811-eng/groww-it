@@ -32,7 +32,7 @@ const faqs = [
 
   <section class="wrap section" aria-labelledby="checks-h">
     <div class="sec-head"><h2 class="sec-title" id="checks-h">What we check</h2><p class="sec-lede">Six things, looked at the way a visitor would.</p></div>
-    <ul class="cards cards--3">
+    <ul class="cards cards--3 rail" tabindex="0">
       {checks.map((x) => <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
     </ul>
     <div class="callout callout--gap"><p><b>This is a short review, not a full strategy.</b> It shows you the three things worth fixing first. It does not promise rankings, calls or any result.</p></div>

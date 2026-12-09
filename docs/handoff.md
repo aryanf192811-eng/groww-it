@@ -96,3 +96,11 @@ All phases are built: 14 pages, Worker, SEO files, tests. Nothing is deployed.
 - Google Search Console and Bing Webmaster verification, then submit the sitemap (needs your accounts).
 - A street address, only if you want a local-business subtype in structured data.
 - Lawyer review of the privacy policy, terms and the clinics-page review wording.
+
+## 9 December (later): work hub, bios, swipe rows
+- `/work/` is a hub: founder boxes, client work, per-founder project boxes, keyword links. 17 projects live in `src/config/projects.ts`; a new entry gets a box and a story page (`/work/<slug>/`). Soundrich keeps its bespoke page.
+- Founder bio pages at `/about/<slug>/` (photo, LinkedIn, GitHub, portfolio). Three founders now; Sudhanshu Ranjan is a partner. Founder facts are in `site.ts`.
+- Soundrich may be named anywhere except the homepage (CLAUDE.md and the test updated). All clients have given permission.
+- Mobile: long stacks are swipe rows via the `.rail` class (CSS in `premium.css`, needs `tabindex="0"` for keyboard).
+- Photos in `src/assets/founders/`. Naresh's template demos are linked (couples gave permission).
+- Still open: phone/WhatsApp/email/hours, social links, GA4, Lighthouse pass before deploy.

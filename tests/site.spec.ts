@@ -81,8 +81,8 @@ test('header stays on screen while scrolling', async ({ page }) => {
   expect((await page.locator('.site-header').boundingBox())!.y).toBe(0);
 });
 
-test('Soundrich appears only on its own case study', async ({ request }) => {
-  for (const path of all.filter((p) => !p.startsWith('/work/'))) {
+test('Soundrich is never named on the home page', async ({ request }) => {
+  for (const path of ['/']) {
     const html = await (await request.get(path)).text();
     expect(html.toLowerCase(), path).not.toContain('soundrich hearing');
   }

@@ -28,7 +28,7 @@ const wont = [
 
   <section class="wrap section" aria-labelledby="founders-h">
     <h2 class="sec-title" id="founders-h">The founders</h2>
-    <div class="founders-two">
+    <div class="founders-two rail" tabindex="0">
       {site.founders.map((f) => (
         <article class="founder-card">
           <div class="founder-photo"><FounderPhoto photo={f.photo} name={f.name} size={140} /></div>
@@ -45,7 +45,7 @@ const wont = [
   <section class="section sand-section" aria-labelledby="how-h">
     <div class="wrap">
       <div class="sec-head"><h2 class="sec-title" id="how-h">How we work</h2></div>
-      <ul class="cards cards--3">
+      <ul class="cards cards--3 rail" tabindex="0">
         {principles.map((x) => <li class="card card--paper"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
       </ul>
     </div>

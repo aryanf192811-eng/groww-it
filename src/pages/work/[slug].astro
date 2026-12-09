@@ -46,7 +46,7 @@ const hasPhones = !!p.phones?.length;
 
   <section class="wrap section story-intro" aria-labelledby="story-h">
     <h2 class="sr-only" id="story-h">The story in three lines</h2>
-    <ol class="story-line">
+    <ol class="story-line rail" tabindex="0">
       <li><span class="story-ico story-ico--c"><Icon name="eye" /></span><b>The problem</b><span>{p.problem}</span></li>
       <li><span class="story-ico story-ico--y"><Icon name="target" /></span><b>The approach</b><span>{p.approach}</span></li>
       <li><span class="story-ico story-ico--t"><Icon name="chart" /></span><b>Where it stands</b><span>{p.state}</span></li>
@@ -71,7 +71,7 @@ const hasPhones = !!p.phones?.length;
         <div class="chapter-text">
           <p class="chapter-tag"><span>{tag()}</span> How it works</p>
           <h2 class="chapter-title" id="flow-h">{p.flowTitle}</h2>
-          <ol class:list={['flow', !hasPhones && 'flow--row']}>
+          <ol class:list={['flow rail', !hasPhones && 'flow--row']} tabindex="0">
             {p.flow.map((f, i) => (
               <li class={`flow-${T[i % 3]}`}><span class="flow-n"><Icon name={f.icon} /></span><div><small>Step {i + 1}</small><b>{f.t}</b><p>{f.d}</p></div></li>
             ))}
@@ -93,7 +93,7 @@ const hasPhones = !!p.phones?.length;
   <section class="section white-section" aria-labelledby="box-h">
     <div class="wrap">
       <div class="sec-head"><p class="chapter-tag"><span>{tag()}</span> In the box</p><h2 class="chapter-title" id="box-h">What was built</h2></div>
-      <ul class="tick">
+      <ul class="tick rail" tabindex="0">
         {p.built.map((b, i) => <li class={`tick-${T[i % 3]}`}><span aria-hidden="true">✓</span>{b}</li>)}
       </ul>
     </div>

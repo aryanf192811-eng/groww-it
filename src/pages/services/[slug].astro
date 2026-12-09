@@ -33,7 +33,7 @@ const serviceSchema = {
 
   <section class="wrap section" aria-labelledby="signs-h">
     <div class="sec-head"><h2 class="sec-title" id="signs-h">Signs you need this</h2><p class="sec-lede">If two or three of these sound familiar, it is worth a look.</p></div>
-    <ul class="cards cards--3">
+    <ul class="cards cards--3 rail" tabindex="0">
       {s.signs.map((x) => (
         <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>
       ))}
@@ -70,7 +70,7 @@ const serviceSchema = {
 
   <section class="wrap section" aria-labelledby="how-h">
     <div class="sec-head"><h2 class="sec-title" id="how-h">How it runs</h2><p class="sec-lede">Four steps. At each one you know what we need and what you get.</p></div>
-    <ol class="process process--4">
+    <ol class="process process--4 rail" tabindex="0">
       {s.steps.map((st, i) => (
         <li class="step">
           <span class="step-icon"><Illustration name={(['audit', 'plan', 'build', 'launch'] as const)[i]} /></span>

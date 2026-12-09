@@ -98,7 +98,7 @@ const faqs = [
         <h2 id="services-h">Start with what is costing you customers</h2>
         <p>Pick the problem you have today.</p>
       </div>
-      <div class="service-list">
+      <div class="service-list rail" tabindex="0">
         {services.map((s) => (
           <a class="service" href={s.href}>
             <span class="service-num">{s.n}</span>
@@ -140,7 +140,7 @@ const faqs = [
         <h2 id="why-h">Built to be simple to trust</h2>
         <p>Three promises we keep on every project.</p>
       </div>
-      <ul class="cards cards--3 cards--big">
+      <ul class="cards cards--3 cards--big rail" tabindex="0">
         {why.map((w) => (
           <li class="card card--paper"><span class="card-icon"><Icon name={w.icon} /></span><h3>{w.t}</h3><p>{w.d}</p></li>
         ))}
@@ -153,7 +153,7 @@ const faqs = [
       <h2 id="process-h">You will always know what happens next</h2>
       <p>Five steps. At each one you know what we need and what you get.</p>
     </div>
-    <ol class="process">
+    <ol class="process rail" tabindex="0">
       {steps.map((s, i) => (
         <li class="step">
           <span class="step-icon"><Illustration name={s.art} /></span>
@@ -169,7 +169,7 @@ const faqs = [
   <section class="founders" aria-labelledby="founders-h">
     <div class="wrap">
       <h2 id="founders-h">Three founders you can name and message</h2>
-      <div class="founder-grid">
+      <div class="founder-grid rail" tabindex="0">
         {site.founders.map((f) => (
           <div class="founder">
             <div class="founder-photo"><FounderPhoto photo={f.photo} name={f.name} size={140} /></div>

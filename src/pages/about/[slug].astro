@@ -11,7 +11,7 @@ export function getStaticPaths() {
   return site.founders.map((f) => ({ params: { slug: f.slug }, props: { f } }));
 }
 const { f } = Astro.props;
-const mine = projects.filter((p) => p.founders.includes(f.name) && p.slug !== 'soundrich-hearing'); // that client appears only under /work/
+const mine = projects.filter((p) => p.founders.includes(f.name));
 const others = site.founders.filter((x) => x.slug !== f.slug);
 const T = ['c', 'y', 't'];
 const facts = [
@@ -69,7 +69,7 @@ const t1 = `${f.name}: founder, ${f.role.toLowerCase()} | ${site.name}`;
   {(f.recognition.length > 0 || f.credentials.length > 0) && (
     <section class="wrap section" aria-labelledby="rec-h">
       <div class="sec-head"><h2 class="sec-title" id="rec-h">Recognition and credentials</h2></div>
-      <ul class="tick">
+      <ul class="tick rail" tabindex="0">
         {[...f.recognition, ...f.credentials].map((x, i) => <li class={`tick-${T[i % 3]}`}><span aria-hidden="true">✓</span>{x}</li>)}
       </ul>
     </section>
