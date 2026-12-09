@@ -13,7 +13,7 @@
   --line: #eadfe4; /* decorative dividers only */
   --field-line: #8b6878; /* form borders, 3:1 or better against paper and sand */
 
-  --font: 'Anek Latin Variable', 'Anek Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font: 'Anek Latin Variable', 'Anek Fallback', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --radius: 24px;
   --radius-lg: 30px;
   --container: 1240px;

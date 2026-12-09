@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site } from '../../config/site';
+import { faqsHi } from '../../content/faqs';
+import { servicesHi } from '../../content/services-hi';
+
+const seen = new Set<string>();
+const items = [...faqsHi, ...Object.values(servicesHi).flatMap((s) => s.faqs)].filter((f) => !seen.has(f.q) && seen.add(f.q));
+---
+<Base
+  alt="/faq/"
+  modified="2026-12-09"
+  title={`वेबसाइट, लोकल SEO और Google Ads के सवाल | ${site.name}`}
+  description="वेबसाइट की कीमत, समय, मालिकाना हक़, लोकल SEO, Google Business Profile और Google Ads पर सीधे जवाब, तीन नामित संस्थापकों से।"
+  crumbs={[{ name: 'सवाल', href: '/hi/faq/' }]}
+>
+  <PageHero kicker="सवाल" title="आपके सवाल, सीधे जवाब" lede="कीमत, समय, मालिकाना हक़, लोकल SEO और Google Ads। आपका सवाल यहाँ न हो तो हमें संदेश भेजिए।" crumbs={[{ name: 'सवाल' }]} tone="sand" scene="contact" />
+  <Faq items={items} all title="सभी सवाल" />
+  <CtaBand />
+</Base>

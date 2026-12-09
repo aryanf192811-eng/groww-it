@@ -1,41 +1,47 @@
 ---
-import { auditCta, site } from '../config/site';
+import { site } from '../config/site';
+import { langOf, ui } from '../config/ui';
 const { compact = false } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const t = ui(lang);
+const f = t.form;
+const reply = lang === 'hi' ? site.replyTimeHi : site.replyTime;
+const msgs = JSON.stringify({ sending: f.sending, sent: f.sent, failed: f.failed, network: f.network, wa: f.waLink, check: f.check });
 ---
-<section class="form-section" id="audit" aria-labelledby={compact ? undefined : 'audit-h'} aria-label={compact ? 'Free website audit request' : undefined}>
+<section class="form-section" id="audit" aria-labelledby={compact ? undefined : 'audit-h'} aria-label={compact ? f.label : undefined}>
   <div class:list={['wrap form-grid', compact && 'form-grid--solo']}>
     {!compact && <div class="form-intro">
-      <div class="kicker">Free website audit</div>
-      <h2 id="audit-h">Send us your website. We'll tell you what to fix first.</h2>
-      <p>You get the top three fixes in priority order, from a person. We reply within {site.replyTime}.</p>
+      <div class="kicker">{f.kicker}</div>
+      <h2 id="audit-h">{f.h}</h2>
+      <p>{f.intro(reply)}</p>
     </div>}
-    <form class="audit-form" id="audit-form" method="post" action="/api/audit" data-audit-form>
+    <form class="audit-form" id="audit-form" method="post" action="/api/audit" data-audit-form data-msgs={msgs}>
       <div class="field">
-        <label for="f-name">Your name</label>
+        <label for="f-name">{f.name}</label>
         <input id="f-name" name="name" required maxlength="100" autocomplete="name" />
       </div>
       <div class="field">
-        <label for="f-whatsapp">WhatsApp number</label>
+        <label for="f-whatsapp">{f.wa}</label>
         <input id="f-whatsapp" name="whatsapp" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="98765 43210" />
       </div>
       <div class="field field--full">
-        <label for="f-website">Website or Google profile link</label>
+        <label for="f-website">{f.site}</label>
         <input id="f-website" name="website" type="text" inputmode="url" required maxlength="300" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="myclinic.com" aria-describedby="f-website-hint" />
-        <p class="field-hint" id="f-website-hint">No website yet? Type "no website" and add your Google profile link below.</p>
+        <p class="field-hint" id="f-website-hint">{f.siteHint}</p>
       </div>
       <div class="field field--full">
-        <label for="f-problem">What is the biggest problem right now?</label>
-        <textarea id="f-problem" name="problem" required maxlength="1000" placeholder="For example: not enough calls, people can't find us on Google, the site is slow on phones"></textarea>
+        <label for="f-problem">{f.problem}</label>
+        <textarea id="f-problem" name="problem" required maxlength="1000" placeholder={f.problemPh}></textarea>
       </div>
       <div class="hp" aria-hidden="true">
-        <label for="f-company">Leave this blank</label>
+        <label for="f-company">{f.honeypot}</label>
         <input id="f-company" name="company" tabindex="-1" autocomplete="off" />
       </div>
       <div class="field field--full field--check">
-        <label class="consent-line" for="f-consent"><input id="f-consent" name="consent" type="checkbox" value="yes" required /><span>I agree that {site.name} may use these details to reply to my request, as set out in the <a class="link" href="/privacy-policy/">privacy policy</a>. I can withdraw this at any time.</span></label>
+        <label class="consent-line" for="f-consent"><input id="f-consent" name="consent" type="checkbox" value="yes" required /><span>{f.consent.replace('{name}', site.name)} <a class="link" href={t.hrefs.privacy}>{f.privacyLink}</a>{f.consentEnd}</span></label>
       </div>
-      <button class="btn" type="submit">{auditCta} <span aria-hidden="true">↗</span></button>
-      <p class="form-privacy">We use your details only to reply to this request and delete them after 12 months. Please do not put patient details in the form.</p>
+      <button class="btn" type="submit">{t.audit} <span aria-hidden="true">↗</span></button>
+      <p class="form-privacy">{f.privacy}</p>
       <p class="form-status" role="status" aria-live="polite" data-form-status></p>
     </form>
   </div>

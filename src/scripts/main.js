@@ -97,20 +97,22 @@ if (full) {
     first?.focus();
   };
   full.addEventListener('input', (e) => { e.target.removeAttribute?.('aria-invalid'); $(`#err-${e.target.name}`, full)?.remove(); });
+  const m = JSON.parse(full.dataset.msgs || '{}'); // Hindi pages pass their own messages; English falls back to the defaults below
+  const hi = document.documentElement.lang === 'hi-IN';
   full.addEventListener('submit', async (e) => {
     if (!window.fetch) return; // falls back to the normal form post
     e.preventDefault();
     clear(); full.querySelectorAll('.field-error').forEach((p) => p.remove());
-    status.textContent = 'Sending…'; submit.setAttribute('aria-busy', 'true');
+    status.textContent = m.sending || 'Sending…'; submit.setAttribute('aria-busy', 'true');
     try {
       const res = await fetch(full.action, { method: 'POST', headers: { accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(full)) });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) { track('audit_submit'); status.textContent = 'Sent. Taking you to the next step…'; location.assign('/thank-you/'); return; }
-      status.textContent = data.message || 'Something went wrong. Your text is still here.';
-      if (data.errors) showErrors(data.errors);
-      else { const wa = document.querySelector('a[href*="wa.me"]'); if (wa) { status.append(' ', Object.assign(document.createElement('a'), { href: wa.href, className: 'link', textContent: 'Message us on WhatsApp' })); } }
+      if (res.ok && data.ok) { track('audit_submit'); status.textContent = m.sent || 'Sent. Taking you to the next step…'; location.assign('/thank-you/'); return; }
+      status.textContent = (!hi && data.message) || m.failed || 'Something went wrong. Your text is still here.';
+      if (data.errors) showErrors(hi ? Object.fromEntries(Object.keys(data.errors).map((k) => [k, m.check])) : data.errors);
+      else { const wa = document.querySelector('a[href*="wa.me"]'); if (wa) { status.append(' ', Object.assign(document.createElement('a'), { href: wa.href, className: 'link', textContent: m.wa || 'Message us on WhatsApp' })); } }
     } catch {
-      status.textContent = 'We could not reach the server. Your text is still here. Please try again.';
+      status.textContent = m.network || 'We could not reach the server. Your text is still here. Please try again.';
     }
     submit.removeAttribute('aria-busy');
   });

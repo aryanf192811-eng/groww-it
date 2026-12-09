@@ -74,3 +74,7 @@ Already built in: sitemap (`/sitemap-index.xml`), `robots.txt` (search and AI cr
 
 ## 7. Deploy (only when you say so)
 Preview first, then production, each after a separate yes: `npm run build && npx wrangler deploy`. Rollback: redeploy the previous version from the Cloudflare dashboard.
+
+## 8. Added 9 December
+- Have a native Hindi reader check every `/hi/` page and the Hindi FAQ.
+- Landing pages are noindex on purpose. Before running ads: GA4 ID, Google Ads account and conversion action (form submit and WhatsApp click), Google Ads policy check of the claims, then the final URLs.

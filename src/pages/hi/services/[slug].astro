@@ -1,0 +1,98 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Illustration from '../../../components/Illustration.astro';
+import Icon from '../../../components/Icon.astro';
+import Searches from '../../../components/Searches.astro';
+import Faq from '../../../components/Faq.astro';
+import AuditForm from '../../../components/AuditForm.astro';
+import { site } from '../../../config/site';
+import { servicesHi as services, relatedLinksHi as relatedLinks } from '../../../content/services-hi';
+
+export function getStaticPaths() {
+  return Object.keys(services).map((slug) => ({ params: { slug } }));
+}
+const slug = Astro.params.slug as keyof typeof services;
+const s = services[slug];
+const crumbs = [{ name: 'सेवाएँ', href: '/hi/#services' }, { name: s.name }];
+const serviceSchema = {
+  '@type': 'Service', name: s.name, serviceType: s.name, inLanguage: 'hi-IN',
+  provider: { '@id': `${site.url}/#org` }, areaServed: 'IN',
+  url: new URL(Astro.url.pathname, site.url).href, description: s.description,
+};
+---
+<Base alt={`/services/${slug}/`} title={`${s.title} | ${site.name}`} description={s.description} crumbs={[{ name: s.name, href: Astro.url.pathname }]} schema={[serviceSchema]}>
+  <PageHero kicker="सेवा" title={s.h1} lede={s.lede} crumbs={crumbs} tone="sand">
+    <a class="btn" href="/hi/free-audit/">मुफ़्त वेबसाइट ऑडिट पाएँ <span aria-hidden="true">↗</span></a>
+    <span class="link-note"><b>{s.price.from}</b> से, {s.unit}</span>
+    <Fragment slot="art"><Illustration name={s.art} /></Fragment>
+  </PageHero>
+
+  <section class="wrap section" aria-labelledby="signs-h">
+    <div class="sec-head"><h2 class="sec-title" id="signs-h">संकेत कि आपको यह चाहिए</h2><p class="sec-lede">अगर इनमें से दो-तीन जाने-पहचाने लगें, तो एक नज़र डालना ठीक रहेगा।</p></div>
+    <ul class="cards cards--3 rail" tabindex="0">
+      {s.signs.map((x) => (
+        <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section sand-section" aria-labelledby="inc-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="inc-h">क्या शामिल है, और क्या नहीं</h2></div>
+      <div class="split">
+        <div class="split-col split-col--yes"><h3>शामिल</h3><ul class="ticks">{s.included.map((i) => <li>{i}</li>)}</ul></div>
+        <div class="split-col split-col--no"><h3>शामिल नहीं</h3><ul class="ticks">{s.notIncluded.map((i) => <li>{i}</li>)}</ul></div>
+      </div>
+      {'callout' in s && (
+        <div class="callout callout--gap">{s.callout.map((c) => <p>{c}</p>)}</div>
+      )}
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="price-h">
+    <div class="pricebox">
+      <div>
+        <h2 class="sr-only" id="price-h">कीमत</h2>
+        <p class="price-big"><span class="sr-only">शुरुआती कीमत: </span>{s.price.from} से<small>{s.unit}</small></p>
+        <p class="price-note">{site.hi.priceNote} अंतिम कीमत मुफ़्त ऑडिट के बाद, आपके कुछ भी चुकाने से पहले तय होती है।</p>
+      </div>
+      <div>
+        <h3>क्या कीमत बढ़ा सकता है</h3>
+        <ul class="ticks">{s.priceChanges.map((i) => <li>{i}</li>)}</ul>
+        <p class="price-note"><a class="link" href="/hi/pricing/">सारी कीमतें देखिए</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="how-h">
+    <div class="sec-head"><h2 class="sec-title" id="how-h">काम कैसे चलता है</h2><p class="sec-lede">चार कदम। हर कदम पर आप जानते हैं कि हमें क्या चाहिए और आपको क्या मिलेगा।</p></div>
+    <ol class="process process--4 rail" tabindex="0">
+      {s.steps.map((st, i) => (
+        <li class="step">
+          <span class="step-icon"><Illustration name={(['audit', 'plan', 'build', 'launch'] as const)[i]} /></span>
+          <small>0{i + 1}</small>
+          <h3>{st.t}</h3>
+          <p><b>आप:</b> {st.you}</p>
+          <p><b>आपको मिलता है:</b> {st.get}</p>
+        </li>
+      ))}
+    </ol>
+    <h3 class="need-h">हमें आपसे क्या चाहिए</h3>
+    <ul class="chips">{s.needs.map((n) => <li class="chip">{n}</li>)}</ul>
+  </section>
+
+  <Faq items={s.faqs} />
+  <Searches title="लोग क्या खोजते हैं" lead="जब लोगों को यह चाहिए तो वे सीधे यही शब्द टाइप करते हैं। अगर इनमें से कोई आपको अपना लगे, तो आप सही जगह हैं।" items={s.searches} />
+
+  <section class="wrap section" aria-labelledby="rel-h">
+    <h2 class="sec-title" id="rel-h">संबंधित पेज</h2>
+    <div class="related">
+      {s.related.map((k) => (
+        <a href={relatedLinks[k].href}><span>{relatedLinks[k].t}<small>{relatedLinks[k].d}</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      ))}
+    </div>
+  </section>
+
+  <AuditForm />
+</Base>

@@ -52,9 +52,12 @@ export const services = {
       { q: 'Can I edit it myself later?', a: 'Simple changes such as text, hours and photos, yes. We write plain instructions and show you how at handover. Bigger changes can be done by us or by anyone you choose, because you own the files.' },
       { q: 'I already have a website. Do you start again?', a: 'Not always. We look first and tell you what to keep. If a rebuild is the cheaper path, we say so.' },
       { q: 'Will the new site rank first on Google?', a: 'Nobody can promise that, and we do not. We make the site fast, clear and easy for Google to read. Where you appear also depends on competition and many things we do not control.' },
+      { q: 'How much does a website cost in India?', a: `Prices vary widely. Our website design starts from ${prices.website.from} before GST, for up to five pages, and you get a fixed price in writing before you pay.` },
+      { q: 'What makes a website mobile friendly?', a: 'Readable text without zooming, buttons large enough to tap, pages that open quickly on a normal connection, and a call or WhatsApp button that is easy to find.' },
       { q: 'Do you build pages in Hindi?', a: 'Yes. Hindi pages cost more because they add writing and checking, and we ask a native reader to review them before launch.' },
     ],
     related: ['local-seo', 'pricing', 'clinics'],
+    searches: ['website design for small business', 'clinic website design', 'doctor website', 'dental clinic website', 'physiotherapy clinic website', 'salon website', 'coaching centre website', 'mobile friendly website', 'fast loading website', 'website with WhatsApp button', 'website with call button', 'website cost in India', 'website design price India', 'website redesign', 'website speed optimisation', 'website for local business', 'Hindi website', 'bilingual website Hindi English'],
   },
 
   'local-seo': {
@@ -103,12 +106,15 @@ export const services = {
     evidence: true,
     faqs: [
       { q: 'How long until I see a difference?', a: 'Some profile fixes show up within weeks. Real movement often takes a few months, and we cannot give a date. The report shows what is changing so you are not guessing.' },
+      { q: 'What is local SEO?', a: 'Local SEO is the work of making your business easy to find when people search nearby, mainly through your Google Business Profile, your service pages and your listings.' },
+      { q: 'What is a Google Business Profile?', a: 'It is the free listing that appears on Google Search and Maps with your name, address, hours, photos, reviews and a call button. Keeping it complete and correct helps people choose you.' },
       { q: 'Is there a minimum period?', a: 'Three months, then month to month. Setup is most of the early work, and a shorter period would not show you much.' },
       { q: 'Do you get me reviews?', a: 'No. We do not write, buy or ask for reviews for you. We make it easy for real patients or customers to leave one if they choose.' },
       { q: 'Do I need a website first?', a: 'It helps, because Google reads your site to understand what you do. If you have none, we suggest starting with the website.' },
       { q: 'Can you guarantee I will appear in the top three on Maps?', a: 'No, and be careful of anyone who does. We improve what we can control and report honestly.' },
     ],
     related: ['website-design', 'google-ads', 'pricing'],
+    searches: ['local SEO India', 'local SEO for clinics', 'local SEO for doctors', 'Google Business Profile setup', 'Google My Business', 'Google Maps listing', 'show on Google Maps', 'near me searches', 'clinic near me', 'doctor near me', 'dentist near me', 'business listing', 'NAP consistency', 'Google reviews', 'local citations', 'service area pages', 'Hindi local SEO'],
   },
 
   'google-ads': {
@@ -156,12 +162,14 @@ export const services = {
     evidence: false,
     faqs: [
       { q: 'How much should I spend on ads?', a: 'It depends on your area and your service. We suggest a starting budget after the audit and adjust once real data comes in. Ad spend is paid to Google, not to us.' },
+      { q: 'How does Google Ads work for a local business?', a: 'You choose what people search for and where, write short ads, and Google shows them to people searching right then. You pay Google when someone clicks. We set it up, run it and report what happened.' },
       { q: 'Will I get a set number of calls?', a: 'We cannot promise one. Results depend on your area, competition, your page and your offer. We report what happened.' },
       { q: 'Who owns the ad account?', a: 'You do. If you leave, the account, the history and the setup stay with you.' },
       { q: 'Why a flat fee and not a percentage?', a: 'A percentage rewards spending more. A flat fee lets us give advice that costs you less when that is the right answer.' },
       { q: 'Do you run ads for clinics?', a: 'We can, within the platform\'s healthcare rules and your professional body\'s rules. See our clinics page for how we approach it.' },
     ],
     related: ['local-seo', 'website-design', 'pricing'],
+    searches: ['Google Ads for local business', 'Google Ads for clinics', 'Google Ads for doctors', 'Google Ads management India', 'search ads', 'call ads', 'PPC for small business', 'Google Ads agency', 'Google Ads cost India', 'Google Ads call tracking', 'WhatsApp click tracking', 'Google Ads landing page', 'ad account ownership', 'flat fee Google Ads'],
   },
 } as const;
 

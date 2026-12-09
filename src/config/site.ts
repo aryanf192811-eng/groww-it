@@ -29,6 +29,7 @@ export const site = {
   emailHref: isNeeded(email) ? email : `mailto:${email}`,
   hours: needed('working hours'),
   replyTime: '2 working days',
+  replyTimeHi: '2 कार्य-दिवस',
 
   // Starting prices, before GST. Proposed from competitor research, see docs/plan.md section 1.1.
   prices: {
@@ -37,6 +38,14 @@ export const site = {
     googleAds: { from: '₹14,999', unit: 'a month, ad spend extra' },
   },
   priceNote: 'Prices are before GST. GST is added where it applies.',
+  // Hindi wording of the same facts, for the /hi/ pages. Numbers stay in prices above.
+  hi: {
+    priceUnits: { website: 'एकमुश्त', localSeo: 'प्रति माह', googleAds: 'प्रति माह, विज्ञापन खर्च अलग' },
+    priceNote: 'कीमतें GST से पहले की हैं। जहाँ लागू हो, GST जोड़ा जाता है।',
+    ownership: 'हाँ। काम का भुगतान होने के बाद वेबसाइट, डोमेन, सामग्री और अकाउंट आपके हो जाते हैं।',
+    reviewed: '8 दिसंबर 2026',
+    timeline: 'तीन से चार हफ़्ते',
+  },
 
   // Assumptions to confirm (see docs/plan.md section 8). Change here and every page follows.
   timeline: 'three to four weeks',

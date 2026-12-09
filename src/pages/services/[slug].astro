@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Illustration from '../../components/Illustration.astro';
 import Icon from '../../components/Icon.astro';
+import Searches from '../../components/Searches.astro';
 import Faq from '../../components/Faq.astro';
 import AuditForm from '../../components/AuditForm.astro';
 import { site, auditCta } from '../../config/site';
@@ -24,7 +25,7 @@ const serviceSchema = {
   description: s.description,
 };
 ---
-<Base title={`${s.title} | ${site.name}`} description={s.description} crumbs={[{ name: s.name, href: Astro.url.pathname }]} schema={[serviceSchema]}>
+<Base alt={`/hi/services/${slug}/`} title={`${s.title} | ${site.name}`} description={s.description} crumbs={[{ name: s.name, href: Astro.url.pathname }]} schema={[serviceSchema]}>
   <PageHero kicker="Service" title={s.h1} lede={s.lede} crumbs={crumbs} tone="sand">
     <a class="btn" href="/free-audit/">{auditCta} <span aria-hidden="true">↗</span></a>
     <span class="link-note">From <b>{s.price.from}</b> {s.price.unit}</span>
@@ -86,6 +87,7 @@ const serviceSchema = {
   </section>
 
   <Faq items={s.faqs} />
+  <Searches title="What people search for" lead="The plain phrases people type when they need this. If one sounds like you, you are in the right place." items={s.searches} />
 
   <section class="wrap section" aria-labelledby="rel-h">
     <h2 class="sec-title" id="rel-h">Related pages</h2>

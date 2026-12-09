@@ -1,0 +1,56 @@
+---
+// Ad landing page: one goal (the audit form), no site navigation, not indexed.
+import Base from '../layouts/Base.astro';
+import AuditForm from './AuditForm.astro';
+import StickyBar from './StickyBar.astro';
+import Faq from './Faq.astro';
+import Icon from './Icon.astro';
+import WaIcon from './WaIcon.astro';
+import Illustration from './Illustration.astro';
+import { site } from '../config/site';
+import { ui, langOf } from '../config/ui';
+const { p } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const t = ui(lang);
+const hi = lang === 'hi';
+---
+<Base title={p.title} description={p.description} noindex focus>
+  <section class="wrap hero lp-hero" aria-labelledby="lp-h">
+    <div>
+      <div class="pill"><Icon name="search" />{p.kicker}</div>
+      <h1 id="lp-h">{p.h1}</h1>
+      <p class="lead">{p.lede}</p>
+      <p class="lp-price"><b>{p.price.from}</b> {hi ? 'से' : 'from'} <small>{hi ? p.priceLabel : `${p.priceLabel}. ${site.priceNote}`}</small></p>
+      <div class="lp-actions">
+        <a class="btn" href="#audit">{p.cta} <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--wa btn--wa-hero" href={site.whatsappHref}><WaIcon />{hi ? 'WhatsApp पर संदेश भेजें' : 'Message us on WhatsApp'}</a>
+      </div>
+    </div>
+    <div class="heroart lp-art"><Illustration name={p.art} /></div>
+  </section>
+
+  <div class="strip">
+    <ul class="wrap lp-proof">{p.proof.map((x: string) => <li><Icon name="shield" />{x}</li>)}</ul>
+  </div>
+
+  <section class="wrap section" aria-labelledby="gets-h">
+    <h2 class="sec-title" id="gets-h">{p.getsTitle}</h2>
+    <ul class="cards cards--3 rail" tabindex="0">
+      {p.gets.map((g: { icon: string; t: string; d: string }) => <li class="card"><span class="card-icon"><Icon name={g.icon} /></span><h3>{g.t}</h3><p>{g.d}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="section sand-section" aria-labelledby="steps-h">
+    <div class="wrap">
+      <h2 class="sec-title" id="steps-h">{p.stepsTitle}</h2>
+      <ol class="process process--3 rail" tabindex="0">
+        {p.steps.map((s: { t: string; d: string }, i: number) => <li class="step"><small>0{i + 1}</small><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      </ol>
+      <div class="callout callout--gap"><p>{p.note}</p></div>
+    </div>
+  </section>
+
+  <AuditForm />
+  <Faq items={p.faqs} />
+  <StickyBar slot="after" here />
+</Base>

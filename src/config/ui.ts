@@ -1,0 +1,52 @@
+// Interface strings for the shared components, English and Hindi. Page copy lives with the pages.
+export type Lang = 'en' | 'hi';
+export const langOf = (pathname: string): Lang => (pathname.startsWith('/hi/') || pathname === '/hi' ? 'hi' : 'en');
+export const home = (l: Lang) => (l === 'hi' ? '/hi/' : '/');
+
+const en = {
+  htmlLang: 'en-IN', ogLocale: 'en_IN', skip: 'Skip to main content',
+  nav: { home: 'Home', services: 'Services', work: 'Our work', pricing: 'Pricing', faq: 'FAQ', about: 'About', contact: 'Contact', menu: 'Menu', whatsapp: 'WhatsApp', other: 'हिन्दी', otherLabel: 'यह पेज हिन्दी में पढ़ें' },
+  audit: 'Get a free website audit',
+  hrefs: { services: '/#services', work: '/work/', pricing: '/pricing/', faq: '/faq/', about: '/about/', contact: '/contact/', audit: '/free-audit/', privacy: '/privacy-policy/', terms: '/terms/', clinics: '/industries/clinics/' },
+  crumbHome: 'Home',
+  footer: { blurb: 'Websites and local search for clinics and local businesses.', services: 'Services', company: 'Company', talk: 'Talk to us', chat: 'Chat on WhatsApp', waLabel: 'WhatsApp', reply: (t: string) => `We reply within ${t}.`, privacy: 'Privacy policy', terms: 'Terms', analytics: 'Analytics choice', websiteDesign: 'Website design', localSeo: 'Local SEO', googleAds: 'Google Ads', clinics: 'For clinics' },
+  cta: { title: 'Find out what to fix first', text: (t: string) => `Send us your website and we will reply with the top three fixes within ${t}.`, or: 'or message us on WhatsApp' },
+  sticky: { label: 'Quick actions', wa: 'WhatsApp' },
+  faq: { title: 'Questions, answered', lead: 'Straight answers on price, time, ownership and what we can and cannot promise.', more: 'More questions', still: 'Still have a question?', person: 'A person replies, not a bot.', msg: 'Message us on WhatsApp' },
+  consent: { label: 'Analytics choice', text: 'May we use Google Analytics to count visits and button taps? It stays off unless you say yes, and it never sees what you type in a form.', yes: 'Yes, count my visit', no: 'No thanks' },
+  form: {
+    label: 'Free website audit request', kicker: 'Free website audit', h: "Send us your website. We'll tell you what to fix first.",
+    intro: (t: string) => `You get the top three fixes in priority order, from a person. We reply within ${t}.`,
+    name: 'Your name', wa: 'WhatsApp number', site: 'Website or Google profile link', siteHint: 'No website yet? Type "no website" and add your Google profile link below.',
+    problem: 'What is the biggest problem right now?', problemPh: "For example: not enough calls, people can't find us on Google, the site is slow on phones",
+    honeypot: 'Leave this blank', consent: 'I agree that {name} may use these details to reply to my request, as set out in the', privacyLink: 'privacy policy', consentEnd: '. I can withdraw this at any time.',
+    privacy: 'We use your details only to reply to this request and delete them after 12 months. Please do not put patient details in the form.',
+    sending: 'Sending…', sent: 'Sent. Taking you to the next step…', failed: 'Something went wrong. Your text is still here.', network: 'We could not reach the server. Your text is still here. Please try again.', waLink: 'Message us on WhatsApp', check: 'Please check this field.',
+  },
+  audit_cta: 'Get a free website audit',
+};
+
+const hi: typeof en = {
+  htmlLang: 'hi-IN', ogLocale: 'hi_IN', skip: 'मुख्य सामग्री पर जाएँ',
+  nav: { home: 'होम', services: 'सेवाएँ', work: 'हमारा काम', pricing: 'कीमतें', faq: 'सवाल', about: 'हमारे बारे में', contact: 'संपर्क', menu: 'मेन्यू', whatsapp: 'WhatsApp', other: 'English', otherLabel: 'Read this page in English' },
+  audit: 'मुफ़्त वेबसाइट ऑडिट पाएँ',
+  hrefs: { services: '/hi/#services', work: '/work/', pricing: '/hi/pricing/', faq: '/hi/faq/', about: '/about/', contact: '/contact/', audit: '/hi/free-audit/', privacy: '/privacy-policy/', terms: '/terms/', clinics: '/industries/clinics/' },
+  crumbHome: 'होम',
+  footer: { blurb: 'क्लिनिक और स्थानीय व्यवसायों के लिए वेबसाइट और लोकल सर्च।', services: 'सेवाएँ', company: 'कंपनी', talk: 'हमसे बात करें', chat: 'WhatsApp पर बात करें', waLabel: 'WhatsApp', reply: (t: string) => `हम ${t} के भीतर जवाब देते हैं।`, privacy: 'प्राइवेसी पॉलिसी (अंग्रेज़ी)', terms: 'शर्तें (अंग्रेज़ी)', analytics: 'एनालिटिक्स विकल्प', websiteDesign: 'वेबसाइट डिज़ाइन', localSeo: 'लोकल SEO', googleAds: 'गूगल विज्ञापन', clinics: 'क्लिनिक के लिए' },
+  cta: { title: 'पहले क्या ठीक करना है, जानिए', text: (t: string) => `अपनी वेबसाइट भेजिए। हम ${t} के भीतर सबसे ज़रूरी तीन सुधार बताएँगे।`, or: 'या WhatsApp पर संदेश भेजिए' },
+  sticky: { label: 'त्वरित विकल्प', wa: 'WhatsApp' },
+  faq: { title: 'आपके सवाल, सीधे जवाब', lead: 'कीमत, समय, मालिकाना हक़ और हम क्या वादा कर सकते हैं और क्या नहीं, इन पर सीधे जवाब।', more: 'और सवाल देखें', still: 'कोई और सवाल है?', person: 'जवाब इंसान देता है, बॉट नहीं।', msg: 'WhatsApp पर संदेश भेजें' },
+  consent: { label: 'एनालिटिक्स विकल्प', text: 'क्या हम विज़िट और बटन टैप गिनने के लिए Google Analytics इस्तेमाल कर सकते हैं? आपकी हाँ के बिना यह बंद रहता है, और फ़ॉर्म में आप जो लिखते हैं वह इसे कभी नहीं दिखता।', yes: 'हाँ, मेरी विज़िट गिनें', no: 'नहीं, धन्यवाद' },
+  form: {
+    label: 'मुफ़्त वेबसाइट ऑडिट का अनुरोध', kicker: 'मुफ़्त वेबसाइट ऑडिट', h: 'अपनी वेबसाइट भेजिए। हम बताएँगे कि पहले क्या ठीक करें।',
+    intro: (t: string) => `आपको प्राथमिकता के क्रम में सबसे ज़रूरी तीन सुधार मिलेंगे, किसी इंसान से। हम ${t} के भीतर जवाब देते हैं।`,
+    name: 'आपका नाम', wa: 'WhatsApp नंबर', site: 'वेबसाइट या Google प्रोफ़ाइल का लिंक', siteHint: 'अभी वेबसाइट नहीं है? "no website" लिखिए और नीचे अपना Google प्रोफ़ाइल लिंक जोड़िए।',
+    problem: 'अभी सबसे बड़ी समस्या क्या है?', problemPh: 'जैसे: कॉल कम आते हैं, Google पर हम नहीं मिलते, फ़ोन पर साइट धीमी चलती है',
+    honeypot: 'इसे खाली छोड़ें', consent: 'मैं सहमत हूँ कि {name} मेरे अनुरोध का जवाब देने के लिए ये जानकारी इस्तेमाल कर सकता है, जैसा', privacyLink: 'प्राइवेसी पॉलिसी (अंग्रेज़ी)', consentEnd: ' में लिखा है। मैं यह सहमति कभी भी वापस ले सकता/सकती हूँ।',
+    privacy: 'हम आपकी जानकारी सिर्फ़ इस अनुरोध का जवाब देने के लिए इस्तेमाल करते हैं और 12 महीने बाद मिटा देते हैं। कृपया फ़ॉर्म में मरीज़ों की जानकारी न लिखें।',
+    sending: 'भेज रहे हैं…', sent: 'भेज दिया गया। अगले पेज पर ले जा रहे हैं…', failed: 'कुछ गड़बड़ हो गई। आपका लिखा हुआ यहीं है।', network: 'सर्वर तक नहीं पहुँच सके। आपका लिखा हुआ यहीं है। कृपया दोबारा कोशिश करें।', waLink: 'WhatsApp पर संदेश भेजें', check: 'कृपया यह फ़ील्ड जाँचें।',
+  },
+  audit_cta: 'मुफ़्त वेबसाइट ऑडिट पाएँ',
+};
+
+export const ui = (l: Lang) => (l === 'hi' ? hi : en);

@@ -1,0 +1,164 @@
+---
+import Base from '../../layouts/Base.astro';
+import AuditForm from '../../components/AuditForm.astro';
+import StickyBar from '../../components/StickyBar.astro';
+import Searches from '../../components/Searches.astro';
+import Faq from '../../components/Faq.astro';
+import HeroArt from '../../components/HeroArt.astro';
+import WaIcon from '../../components/WaIcon.astro';
+import Icon from '../../components/Icon.astro';
+import Illustration from '../../components/Illustration.astro';
+import FounderPhoto from '../../components/FounderPhoto.astro';
+import { site } from '../../config/site';
+import { faqsHi as faqs } from '../../content/faqs';
+
+const { prices, hi } = site;
+const services = [
+  { n: '01', art: 'website', href: '/hi/services/website-design/', title: 'वेबसाइट डिज़ाइन', outcome: 'ऐसी साइट जो तेज़ खुले और कॉल या मैसेज करना सबसे आसान अगला कदम बना दे।', items: 'मोबाइल-पहले पेज, संपर्क के रास्ते, बुनियादी SEO, ट्रैकिंग, हैंडओवर।', price: prices.website, unit: hi.priceUnits.website },
+  { n: '02', art: 'local-seo', href: '/hi/services/local-seo/', title: 'लोकल SEO', outcome: 'जब लोग आपके पास ही वही सेवा खोजें, तो आपकी Google प्रोफ़ाइल ज़्यादा लोगों को दिखे।', items: 'Google प्रोफ़ाइल, लिस्टिंग, सेवा पेज, कॉल ट्रैकिंग।', price: prices.localSeo, unit: hi.priceUnits.localSeo },
+  { n: '03', art: 'google-ads', href: '/hi/services/google-ads/', title: 'गूगल विज्ञापन', outcome: 'ठीक उस समय दिखें जब लोग खोज रहे हों, और देखें कि कौन सा क्लिक कॉल बना।', items: 'आपके अपने अकाउंट में विज्ञापन, लैंडिंग पेज, कॉल ट्रैकिंग, मासिक रिपोर्ट।', price: prices.googleAds, unit: hi.priceUnits.googleAds },
+];
+const why = [
+  { icon: 'phone', t: 'पहले फ़ोन', d: 'हम आपके ग्राहक के हाथ की छोटी स्क्रीन के लिए पहले डिज़ाइन करते हैं, फिर बड़ी स्क्रीन के लिए।' },
+  { icon: 'tag', t: 'कीमत लिखित में', d: 'शुरुआती कीमतें हमारी साइट पर हैं। भुगतान से पहले आपको तय कीमत लिखित में मिलती है।' },
+  { icon: 'lock', t: 'मालिक आप हैं', d: 'भुगतान के बाद साइट, डोमेन, सामग्री और अकाउंट आपके हैं।' },
+];
+const checks = ['मोबाइल पर अनुभव', 'पेज की गति', 'सर्च की बुनियादी बातें', 'Google Business Profile', 'संपर्क का रास्ता', 'स्पष्टता और भरोसा'];
+const steps = [
+  { t: 'ऑडिट', art: 'audit', you: 'हमें अपनी वेबसाइट भेजिए।', get: 'प्राथमिकता के क्रम में सबसे ज़रूरी तीन सुधार।' },
+  { t: 'योजना', art: 'plan', you: 'अपने लक्ष्य और बजट बताइए।', get: 'काम शुरू होने से पहले लिखित दायरा और कीमत।' },
+  { t: 'निर्माण', art: 'build', you: 'अपनी सामग्री भेजिए और हर पेज मंज़ूर कीजिए।', get: 'एक चालू साइट जिसे आप फ़ोन पर देख सकें।' },
+  { t: 'लॉन्च', art: 'launch', you: 'अंतिम संस्करण मंज़ूर कीजिए।', get: 'ट्रैकिंग, पुरानी साइट से रीडायरेक्ट और हैंडओवर के साथ चालू साइट।' },
+  { t: 'सुधार', art: 'improve', you: 'एक छोटी मासिक रिपोर्ट पढ़िए।', get: 'असली कॉल और संदेशों के आधार पर अगले सुधार।' },
+];
+const searches = ['क्लिनिक के लिए वेबसाइट', 'डॉक्टर की वेबसाइट', 'डेंटल क्लिनिक वेबसाइट', 'छोटे व्यवसाय की वेबसाइट', 'वेबसाइट बनवाने का खर्च', 'लोकल SEO', 'गूगल बिज़नेस प्रोफ़ाइल', 'गूगल मैप पर क्लिनिक कैसे दिखाएँ', 'Google Ads क्लिनिक के लिए', 'गूगल विज्ञापन', 'मुफ़्त वेबसाइट ऑडिट', 'वेबसाइट की स्पीड जाँच', 'मोबाइल फ्रेंडली वेबसाइट', 'हिन्दी वेबसाइट', 'website banwane ka kharcha', 'clinic ki website', 'digital marketing for clinics', 'near me search'];
+---
+<Base
+  alt="/"
+  home
+  title={`${site.name}: क्लिनिक और लोकल व्यवसायों के लिए वेबसाइट और लोकल SEO`}
+  description="हम तेज़ वेबसाइट बनाते हैं और लोकल सर्च सेट करते हैं ताकि ज़्यादा लोग आपको कॉल या WhatsApp करें। मुफ़्त वेबसाइट ऑडिट पाइए।"
+>
+  <section class="wrap hero" aria-labelledby="hero-h">
+    <div>
+      <div class="pill"><Icon name="search" />पूरे भारत के व्यवसायों के लिए वेबसाइट और लोकल सर्च</div>
+      <h1 id="hero-h">हम ऐसी वेबसाइट बनाते हैं जो <em>सर्च को कॉल में बदलें।</em></h1>
+      <p class="lead">उन क्लिनिक और स्थानीय व्यवसायों के लिए जो चाहते हैं कि ज़्यादा लोग उन्हें खोजें, उन पर भरोसा करें और संपर्क करें।</p>
+      <form class="auditbox" id="hero-form" action="/hi/free-audit/" method="get" data-hero-form>
+        <label class="sr-only" for="hero-site">आपकी वेबसाइट, जैसे myclinic.com</label>
+        <input id="hero-site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="आपकी वेबसाइट, जैसे myclinic.com" />
+        <button class="btn" type="submit">मुफ़्त वेबसाइट ऑडिट पाएँ <span aria-hidden="true">↗</span></button>
+      </form>
+      <ul class="tagrow" aria-label="हम क्या करते हैं">{['वेबसाइट', 'लोकल सर्च', 'व्यवसाय की बढ़त'].map((k, i) => <li><Icon name={['phone', 'pin', 'growth'][i]} />{k}</li>)}</ul>
+      <p class="subnote">अभी वेबसाइट नहीं है? हमें अपनी Google प्रोफ़ाइल भेजिए या संदेश कीजिए।</p>
+      <a class="btn btn--wa btn--wa-hero" href={site.whatsappHref}><WaIcon />WhatsApp पर संदेश भेजें</a>
+    </div>
+    <div class="heroart"><HeroArt /></div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <span><Icon name="phone" /><b>वेबसाइट</b> जो तेज़ खुलें</span>
+      <span><Icon name="pin" /><b>Google प्रोफ़ाइल</b> जो पूरी हों</span>
+      <span><Icon name="growth" /><b>विज्ञापन</b> जिन्हें आप ट्रैक कर सकें</span>
+    </div>
+  </div>
+
+  <section class="section services" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-h">पहले वह ठीक कीजिए जो ग्राहक खो रहा है</h2>
+        <p>आज जो समस्या है, वही चुनिए।</p>
+      </div>
+      <div class="service-list rail" tabindex="0">
+        {services.map((s) => (
+          <a class="service" href={s.href}>
+            <span class="service-num">{s.n}</span>
+            <span class="service-art"><Illustration name={s.art} /></span>
+            <span class="service-text">
+              <h3>{s.title}</h3>
+              <span class="service-body"><strong>{s.outcome}</strong>{s.items}</span>
+            </span>
+            <span class="service-price">{s.price.from} से <small>{s.unit}</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+      <p class="service-note">{hi.priceNote} विज्ञापन खर्च Google को जाता है, हमें नहीं।</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="band-h">
+    <div class="wrap band-inner">
+      <div>
+        <h2 id="band-h">जानिए आपकी वेबसाइट क्या गँवा रही है</h2>
+        <div class="report" aria-hidden="true">
+          <p class="report-head"><span>आपका ऑडिट</span><b>शीर्ष 3 सुधार</b></p>
+          {[1, 2, 3].map((n) => <div class="report-row"><span class="report-n">{n}</span><i class="bar"></i><i class="bar bar--short"></i></div>)}
+          <p class="report-tag">नमूना ढाँचा</p>
+        </div>
+      </div>
+      <div>
+        <ul class="checklist">{checks.map((c) => <li class="check">{c}</li>)}</ul>
+        <p class="band-get"><b>आपको मिलता है:</b> प्राथमिकता के क्रम में सबसे ज़रूरी तीन सुधार, किसी इंसान से। हम {site.replyTimeHi} के भीतर जवाब देते हैं।</p>
+        <a class="btn" href="#audit">मुफ़्त वेबसाइट ऑडिट पाएँ <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sand-section" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="why-h">भरोसा करना आसान बनाने के लिए</h2>
+        <p>तीन वादे जो हम हर प्रोजेक्ट में निभाते हैं।</p>
+      </div>
+      <ul class="cards cards--3 cards--big rail" tabindex="0">
+        {why.map((w) => (
+          <li class="card card--paper"><span class="card-icon"><Icon name={w.icon} /></span><h3>{w.t}</h3><p>{w.d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section" id="process" aria-labelledby="process-h">
+    <div class="section-head">
+      <h2 id="process-h">आपको हमेशा पता रहेगा कि आगे क्या होगा</h2>
+      <p>पाँच कदम। हर कदम पर आप जानते हैं कि हमें क्या चाहिए और आपको क्या मिलेगा।</p>
+    </div>
+    <ol class="process rail" tabindex="0">
+      {steps.map((s, i) => (
+        <li class="step">
+          <span class="step-icon"><Illustration name={s.art} /></span>
+          <small>0{i + 1}</small>
+          <h3>{s.t}</h3>
+          <p><b>आप:</b> {s.you}</p>
+          <p><b>आपको मिलता है:</b> {s.get}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="founders" aria-labelledby="founders-h">
+    <div class="wrap">
+      <h2 id="founders-h">तीन संस्थापक जिन्हें आप नाम से जान सकते हैं और संदेश कर सकते हैं</h2>
+      <div class="founder-grid rail" tabindex="0">
+        {site.founders.map((f) => (
+          <div class="founder">
+            <div class="founder-photo"><FounderPhoto photo={f.photo} name={f.name} size={140} /></div>
+            <div>
+              <h3>{f.name}</h3>
+              <p>संस्थापक</p>
+              <a class="link" href={`/about/${f.slug}/`} hreflang="en-IN" lang="en">Profile (in English) ↗</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Searches title="लोग क्या खोजते हैं" lead="जब लोगों को वेबसाइट, Google प्रोफ़ाइल या विज्ञापन चाहिए तो वे सीधे यही शब्द टाइप करते हैं। अगर इनमें से कोई आपको अपना लगे, तो हमें अपनी साइट भेजिए।" items={searches} />
+  <Faq items={faqs} />
+
+  <AuditForm />
+  <StickyBar slot="after" />
+</Base>

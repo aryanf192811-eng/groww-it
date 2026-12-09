@@ -16,6 +16,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/anek-latin": "^5.3.1",
+    "@fontsource/noto-sans-devanagari": "^5.3.2",
     "astro": "^7.4.14"
   },
   "devDependencies": {

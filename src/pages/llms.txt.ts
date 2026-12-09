@@ -25,10 +25,12 @@ export const GET = () => {
 - [Google Ads](${u('/services/google-ads/')}): ${services['google-ads'].description}
 - [Clinics](${u('/industries/clinics/')}): What a clinic website needs, and a summary of the NMC advertising notice dated 6 October 2026.
 - [Pricing](${u('/pricing/')}): Starting prices, other costs and payment terms.
+- [FAQ](${u('/faq/')}): Short answers on price, time, ownership, local SEO and Google Ads.
 - [Our work](${u('/work/')}): Projects built by the three founders, each with a short story of the problem, what was built and where it stands. No results are claimed that we have not measured.
 - [Free website audit](${u('/free-audit/')}): Request the audit.
 - [About](${u('/about/')}): The founders and how we work.
 - [Contact](${u('/contact/')}): How to reach us.
+- Hindi (हिन्दी) pages: [Home](${u('/hi/')}), [Website design](${u('/hi/services/website-design/')}), [Local SEO](${u('/hi/services/local-seo/')}), [Google Ads](${u('/hi/services/google-ads/')}), [Pricing](${u('/hi/pricing/')}), [Free audit](${u('/hi/free-audit/')}), [FAQ](${u('/hi/faq/')}). Same prices and promises as the English pages.
 - [Privacy policy](${u('/privacy-policy/')})
 - [Terms](${u('/terms/')})
 `;

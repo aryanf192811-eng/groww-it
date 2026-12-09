@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import AuditForm from '../../components/AuditForm.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import { site } from '../../config/site';
+
+const checks = [
+  { icon: 'phone', t: 'मोबाइल पर अनुभव', d: 'फ़ोन पर साइट कैसी लगती और चलती है।' },
+  { icon: 'speed', t: 'पेज की गति', d: 'सामान्य कनेक्शन पर वह कितनी जल्दी खुलती है।' },
+  { icon: 'search', t: 'सर्च की बुनियादी बातें', d: 'शीर्षक, हेडिंग और क्या Google पेज पढ़ पाता है।' },
+  { icon: 'pin', t: 'Google Business Profile', d: 'आपकी प्रोफ़ाइल पूरी और सही है या नहीं।' },
+  { icon: 'chat', t: 'संपर्क का रास्ता', d: 'कॉल, संदेश या बुकिंग करना कितना आसान है।' },
+  { icon: 'shield', t: 'स्पष्टता और भरोसा', d: 'कोई अजनबी समझ पाता है या नहीं कि आप क्या करते हैं और आप पर भरोसा क्यों करे।' },
+];
+const faqs = [
+  { q: 'क्या यह सच में मुफ़्त है?', a: 'हाँ। कोई शुल्क नहीं और कोई बाध्यता नहीं। हम सुझा सकते हैं कि हम कैसे मदद कर सकते हैं, और आप मना कर सकते हैं।' },
+  { q: 'मेरा अनुरोध कौन पढ़ता है?', a: 'तीन संस्थापकों में से कोई एक। हम कौन हैं, यह जानने के लिए हमारे बारे में पेज (अंग्रेज़ी में) देखिए।' },
+  { q: 'आप मेरी जानकारी का क्या करते हैं?', a: 'हम उसे इस अनुरोध का जवाब देने के लिए इस्तेमाल करते हैं और 12 महीने तक रखते हैं। विवरण प्राइवेसी पॉलिसी (अंग्रेज़ी में) में है।' },
+  { q: 'अगर मेरी वेबसाइट नहीं है तो?', a: '"no website" लिखिए और समस्या वाले बॉक्स में अपनी Google प्रोफ़ाइल का लिंक जोड़िए। हम उसकी समीक्षा करेंगे।' },
+];
+---
+<Base
+  alt="/free-audit/"
+  title={`मुफ़्त वेबसाइट ऑडिट | ${site.name}`}
+  description={`अपनी वेबसाइट भेजिए और हम ${site.replyTimeHi} के भीतर प्राथमिकता के क्रम में सबसे ज़रूरी तीन सुधार बताएँगे।`}
+  crumbs={[{ name: 'मुफ़्त वेबसाइट ऑडिट', href: '/hi/free-audit/' }]}
+  focus
+>
+  <PageHero kicker="मुफ़्त वेबसाइट ऑडिट" title="अपनी वेबसाइट भेजिए। हम बताएँगे कि पहले क्या ठीक करें।" lede={`किसी इंसान की छोटी समीक्षा। आपको प्राथमिकता के क्रम में सबसे ज़रूरी तीन सुधार मिलते हैं। हम ${site.replyTimeHi} के भीतर जवाब देते हैं।`} crumbs={[{ name: 'मुफ़्त वेबसाइट ऑडिट' }]} tone="sand" scene="audit" />
+  <AuditForm compact />
+
+  <section class="wrap section" aria-labelledby="checks-h">
+    <div class="sec-head"><h2 class="sec-title" id="checks-h">हम क्या जाँचते हैं</h2><p class="sec-lede">छह बातें, उसी तरह देखी जैसे एक विज़िटर देखता है।</p></div>
+    <ul class="cards cards--3 rail" tabindex="0">
+      {checks.map((x) => <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
+    </ul>
+    <div class="callout callout--gap"><p><b>यह एक छोटी समीक्षा है, पूरी रणनीति नहीं।</b> यह आपको वे तीन चीज़ें दिखाती है जिन्हें पहले ठीक करना सार्थक है। यह रैंकिंग, कॉल या किसी भी नतीजे का वादा नहीं करती।</p></div>
+  </section>
+
+  <Faq items={faqs} title="भेजने से पहले" />
+</Base>

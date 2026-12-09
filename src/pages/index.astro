@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import AuditForm from '../components/AuditForm.astro';
 import StickyBar from '../components/StickyBar.astro';
+import Searches from '../components/Searches.astro';
 import Faq from '../components/Faq.astro';
 import HeroArt from '../components/HeroArt.astro';
 import WaIcon from '../components/WaIcon.astro';
@@ -9,6 +10,7 @@ import Icon from '../components/Icon.astro';
 import Illustration from '../components/Illustration.astro';
 import FounderPhoto from '../components/FounderPhoto.astro';
 import { site, auditCta } from '../config/site';
+import { faqsEn as faqs } from '../content/faqs';
 
 const { prices } = site;
 const services = [
@@ -44,24 +46,10 @@ const steps = [
   { t: 'Launch', art: 'launch', you: 'Approve the final version.', get: 'A live site with tracking, redirects from your old site and a handover.' },
   { t: 'Improve', art: 'improve', you: 'Read a short monthly report.', get: 'The next fixes, based on real calls and messages.' },
 ];
-const faqs = [
-  { q: 'How much does a website cost?', a: `Website design starts from ${prices.website.from}, before GST. The price goes up with more pages, online booking or Hindi pages. You get a written price before we start, and the same pricing is on our pricing page.` },
-  { q: 'How long does a project take?', a: 'Most five-page sites take three to four weeks from the day we receive your content. Delays almost always come from waiting for content, not from the build.' },
-  { q: 'Will I own my website?', a: 'Yes. Once you have paid for the work, the website, domain, content and accounts are yours.' },
-  { q: 'Do you support the site after launch?', a: 'Yes. For 30 days after launch we fix anything we built that breaks, at no charge. After that you can pay per change or take a monthly care plan.' },
-  { q: 'Can you guarantee Google rankings?', a: 'No. Nobody outside Google controls its rankings. We can fix technical problems, improve your pages and profile, and show you what changed.' },
-  { q: 'What do I get in the free audit?', a: `The top three fixes for your website or Google profile, in priority order, written by a person. We reply within ${site.replyTime}. There is no charge and no obligation to hire us.` },
-  { q: 'How do we talk to each other?', a: 'On WhatsApp. It is our direct line, so you reach a person, not a ticket queue. Use the WhatsApp button on any page, or send the audit form and we will message you.' },
-  { q: 'Is GST added to the prices?', a: `Yes. ${site.priceNote} You see the full amount in writing before you pay anything.` },
-  { q: 'Do I pay Google for ads, or you?', a: 'You pay Google directly for ad spend, from your own account. Our fee is a flat monthly amount for setting up, running and reporting on the ads. We never take a cut of your ad spend.' },
-  { q: 'I already have a website. Can you improve it?', a: 'Yes. Send it with the audit form and we will tell you what to fix first. Sometimes a few fixes are enough, and we will say so instead of selling you a new site.' },
-  { q: 'Do you work with businesses outside my city?', a: `Yes. We work remotely with businesses ${site.area}, so you do not need to be in the same city as us. Everything happens over WhatsApp, calls and shared documents.` },
-  { q: 'What do you need from me to start?', a: 'Your website or Google profile link, a short description of the problem you want solved, and a WhatsApp number. For a new website we also ask for your photos, services and contact details, and we help you collect them.' },
-  { q: 'What happens to the details I send?', a: 'We use them only to reply to your request. We keep them for up to 12 months and then delete them. Read the privacy policy for the full detail.' },
-  { q: 'Do you only work with clinics?', a: `No. Clinics are our focus, but we also work with other local businesses ${site.area}, such as dental practices, physiotherapists, salons and coaching centres.` },
-];
+const searches = ['website for clinic', 'doctor website design', 'dental clinic website', 'physiotherapy website', 'local business website', 'small business website India', 'website design cost India', 'local SEO India', 'Google Business Profile setup', 'Google Maps ranking help', 'Google Ads for clinics', 'Google Ads management', 'free website audit', 'website speed check', 'mobile friendly website', 'website with WhatsApp button', 'Hindi website design', 'website redesign', 'clinic near me marketing', 'digital marketing for clinics'];
 ---
 <Base
+  alt="/hi/"
   home
   title={`${site.name}: websites and local SEO for clinics and local businesses`}
   description={`We build fast websites and set up local search so more people call or WhatsApp you. Get a free website audit from ${site.name}.`}
@@ -184,6 +172,7 @@ const faqs = [
     </div>
   </section>
 
+  <Searches title="What people search for" lead="The plain phrases people type when they need a website, a Google profile or ads. If one sounds like you, send us your site." items={searches} />
   <Faq items={faqs} />
 
   <AuditForm />

@@ -104,3 +104,11 @@ All phases are built: 14 pages, Worker, SEO files, tests. Nothing is deployed.
 - Mobile: long stacks are swipe rows via the `.rail` class (CSS in `premium.css`, needs `tabindex="0"` for keyboard).
 - Photos in `src/assets/founders/`. Naresh's template demos are linked (couples gave permission).
 - Still open: phone/WhatsApp/email/hours, social links, GA4, Lighthouse pass before deploy.
+
+## 9 December (latest): Hindi, landing pages, keywords, FAQ page
+- **Hindi (`/hi/`)**: home, free-audit, pricing, 3 services, FAQ. UI strings in `src/config/ui.ts`, content in `src/content/services-hi.ts` and `src/content/faqs.ts`. hreflang en-IN/hi-IN/x-default and sitemap alternates are wired. Clinics, about, work, contact and legal stay English (the Hindi UI links to them). **A native Hindi reader should review the copy before launch.**
+- **Ad landing pages** (`/lp/clinic-website/`, `/lp/google-business-profile/`, `/lp/google-ads-for-local-business/`, `/hi/lp/clinic-website/`): noindex, not in the sitemap, no site nav, one goal (the audit form). Content in `src/content/landing.ts`. Point Google Ads final URLs here; add UTM params freely. Conversion tracking needs the GA4 ID and a Google Ads account (not set up).
+- **Keywords**: visible "What people search for" chips plus question-style FAQs on the homes and service pages. No hidden or stuffed text on purpose; it hurts SEO.
+- **FAQ**: pages show 6 questions, then "More questions" to `/faq/` (`/hi/faq/`) with all of them; the WhatsApp card sits below the list. Shared FAQs live in `src/content/faqs.ts`.
+- Sitemap: 40 indexable URLs. Playwright: 428 passed on the previous build; audit-pages clean on 46 pages.
+- Lighthouse (3-run median, 4x CPU throttle): every page 100/100/100/100 on desktop; mobile 100 except the three `/hi/services/*` pages at 98-99 (TBT about 150 ms, all Style & Layout from Devanagari text; font-display, content-visibility and text-wrap experiments did not move it). Revisit if it matters; the Hindi pages are still LCP 0.76 s, CLS under 0.03.
