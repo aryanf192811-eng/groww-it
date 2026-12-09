@@ -2,11 +2,10 @@
 import WaIcon from './WaIcon.astro';
 import Logo from './Logo.astro';
 import { site } from '../config/site';
-import { langOf, ui, home, auditWa } from '../config/ui';
+import { langOf, ui, home } from '../config/ui';
 const lang = langOf(Astro.url.pathname);
 const t = ui(lang);
 const p = lang === 'hi' ? '/hi' : '';
-const auditHref = auditWa(lang);
 const services = [
   { href: `${p}/services/website-design/`, label: t.footer.websiteDesign },
   { href: `${p}/services/local-seo/`, label: t.footer.localSeo },
@@ -48,7 +47,7 @@ const reply = lang === 'hi' ? site.replyTimeHi : site.replyTime;
         <p><a href={site.emailHref}>{site.email}</a></p>
         <p>{site.hours}</p>
         <p>{t.footer.reply(reply)}</p>
-        <p><a class="btn btn--light btn--sm" href={auditHref}>{t.audit}</a></p>
+        <p><a class="btn btn--light btn--sm" href={site.waLink(t.footer.waCall)}>{t.footer.book}</a></p>
       </div>
     </div>
     <p class="footer-legal">
