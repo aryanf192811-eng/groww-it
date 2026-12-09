@@ -226,3 +226,40 @@
   .chapter-grid { grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; padding: 48px 56px; }
   .chapter--flip .chapter-media { order: 2; }
 }
+
+/* ================= modern motion layer (CSS only, progressive enhancement) ================= */
+/* smooth page-to-page transitions where the browser supports them */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: .18s ease-out both vt-out; } ::view-transition-new(root) { animation: .28s ease-out both vt-in; }
+@keyframes vt-out { to { opacity: .6; } } @keyframes vt-in { from { opacity: .6; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* headline highlight draws in */
+  .hero h1 em { animation: hl-draw .9s .25s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes hl-draw { from { background-size: 0% .74em; } }
+
+  /* hero illustration comes alive */
+  .hero-svg .hf { animation: art-float 5s ease-in-out infinite; } .hero-svg .hf2 { animation-delay: 1.2s; animation-duration: 5.6s; } .hero-svg .hf3 { animation-delay: .6s; animation-duration: 4.4s; }
+  .hero-svg .ring { transform-box: fill-box; transform-origin: center; animation: ring-out 2.4s ease-out infinite; }
+  .hero-svg .pin-ring { transform-box: fill-box; transform-origin: center; animation: ring-out 2.4s .4s ease-out infinite; }
+  .hero-svg .dot { animation: dot-bounce 1.2s ease-in-out infinite; } .hero-svg .dot.d2 { animation-delay: .15s; } .hero-svg .dot.d3 { animation-delay: .3s; }
+  .hero-svg .spark { transform-box: fill-box; transform-origin: center; animation: art-pulse 3s ease-in-out infinite; } .hero-svg .d2 { animation-delay: .8s; } .hero-svg .d3 { animation-delay: 1.6s; }
+  @keyframes ring-out { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+  @keyframes dot-bounce { 50% { transform: translateY(-5px); } }
+  .hero-svg .dot { transform-box: fill-box; }
+
+  /* cards rise into place as they scroll in (transform only, so text is never faded out) */
+  @supports (animation-timeline: view()) {
+    .card, .service, .step, .faq-item, .chapter-grid, .price-card, .founder-card, .cost-list li, .story-line li, .contact-card, .related a, .band-inner, .cta-inner, .rule {
+      animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 28%;
+    }
+    @keyframes rise { from { transform: translateY(28px) scale(.985); } }
+  }
+  /* lift on hover */
+  .card, .price-card, .founder-card, .contact-card, .related a, .cost-list li, .rule { transition: transform .2s ease, box-shadow .2s ease; }
+  .card:hover, .price-card:hover, .founder-card:hover, .contact-card:hover, .related a:hover, .cost-list li:hover, .rule:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -16px #4a0d2b55; }
+}
+
+/* reading progress bar, no JavaScript */
+.scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 4px; background: var(--marigold); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+@supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) { .scroll-progress { animation: progress linear both; animation-timeline: scroll(root); } @keyframes progress { to { transform: scaleX(1); } } } }

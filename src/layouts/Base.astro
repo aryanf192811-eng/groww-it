@@ -73,6 +73,7 @@ const graph = [organization, website, webpage, ...breadcrumb, ...schema];
     <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to main content</a>
     <Header focus={focus} />
     <main id="main"><slot /></main>
