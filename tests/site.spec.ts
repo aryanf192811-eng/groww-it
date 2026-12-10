@@ -33,7 +33,7 @@ test.describe('every page', () => {
       for (const raw of await page.locator('script[type="application/ld+json"]').allTextContents()) {
         const data = JSON.parse(raw);
         expect(data['@context']).toBe('https://schema.org');
-        expect(JSON.stringify(data)).not.toMatch(/aggregateRating|review"|ratingValue/);
+        expect(JSON.stringify(data)).not.toMatch(/"(aggregateRating|reviews?|ratingValue)":|"@type":"(Review|AggregateRating)"/);
       }
       for (const img of await page.locator('img').all()) expect(await img.getAttribute('alt')).not.toBeNull();
       expect(errors).toEqual([]);
@@ -225,5 +225,5 @@ test('llms.txt is served as text and its prices match the site config', async ({
   const r = await request.get('/llms.txt');
   expect(r.headers()['content-type']).toContain('text/plain');
   const t = await r.text();
-  expect(t).toContain('₹39,999'); expect(t).toContain('/pricing/'); expect(t).toContain('Founders:');
+  expect(t).toContain('₹4,999'); expect(t).toContain('/pricing/'); expect(t).toContain('Founders:');
 });

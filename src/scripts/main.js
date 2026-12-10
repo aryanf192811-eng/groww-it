@@ -16,7 +16,7 @@ if (header && menuBtn) {
   });
   document.addEventListener('click', (e) => { if (!header.contains(e.target)) setOpen(false); });
   header.addEventListener('click', (e) => { if (e.target.closest('.nav-links a')) setOpen(false); });
-  matchMedia('(min-width: 900px)').addEventListener('change', (e) => e.matches && setOpen(false));
+  matchMedia('(min-width: 1200px)').addEventListener('change', (e) => e.matches && setOpen(false));
 }
 
 // Hero form: open WhatsApp with the audit request and the typed website already in the message.

@@ -7,12 +7,9 @@ Nothing here has been done for you. No account was created, nothing was bought a
 | Marker on the site | What to put | Where |
 |---|---|---|
 | business phone number | with country code, e.g. `+91 98xxx xxxxx` | `phone` |
-| business WhatsApp number | same | `whatsapp` |
 | public business email | shown on the site | `email` |
-| working hours | e.g. `Mon to Sat, 10 am to 6 pm` | `hours` |
 | founder photo: each founder | a portrait file in `src/assets/founders/`, then show it in the Founders section and About page (replace the dashed circle) | `founders[].photoMissing` |
-| official Instagram and LinkedIn links | add to `social`, then remove `socialMissing` | `social` |
-| payment stages | e.g. "half to start, half before launch" | `paymentStages` |
+| LinkedIn company page (optional) | add to `social`; Instagram is already there | `social` |
 | Google Analytics 4 measurement ID | `G-XXXXXXXXXX` from your GA4 property | `ga4` |
 | Soundrich written permission, stored | store the written yes (email or letter) somewhere safe, then set the text to where it is kept | `permission` |
 | name of the founder who handles privacy and complaint requests | one of the three founders | `grievanceOfficer` |
@@ -21,17 +18,17 @@ Nothing here has been done for you. No account was created, nothing was bought a
 
 ## 2. Confirm the copy I assumed
 These are written as plain facts on the site. Change or remove any that are not true.
-- Five-page sites take "three to four weeks" (`timeline`, homepage FAQ).
+- Five-page sites take "two to three weeks" (`timeline`, homepage FAQ).
 - "30 days of free fixes after launch" (`supportDays`).
 - The five process steps and their "You / You get" lines (homepage).
-- Starting prices (`prices`), the three-month minimum on Local SEO, and ad spend up to ₹75,000 in the Ads fee.
+- The price chart in `site.ts` follows the 10 December price list. Not in that list, so confirm: GST on top, the three-month minimum on a stand-alone Growth plan, call and WhatsApp buttons on Basic, and 30 days of free fixes on every website plan.
 - The ownership sentence (`ownership`).
 - Reply within "2 working days" (`replyTime`).
 - Founder bios: only roles and skills from the portfolio sites were used. Add anything else you want said.
 - Hindi: no Hindi copy was written. The clinics page and service pages mention Hindi pages as an option only.
 
 ## 3. Checks only you can do
-- **Name:** search "GROWW" and "GROWWIT" in classes 35 and 42 on the IP India trademark search, and confirm you own `groww-it.com`. Groww is a large stockbroker, so the name carries some risk. The name lives in `site.name`, so a change is one edit.
+- **Name:** the founders decided on 10 December 2026 to keep Groww-It. Get a lawyer's view before spending much on the name. It lives in `site.name` and `site.url`; the logo, social images and Instagram handle would change with it.
 - **Lawyer:** privacy policy, terms, the clinics page (NMC summary) and the review wording on the Local SEO page.
 - **Soundrich:** confirm hours, phone numbers, centres and the named audiologist before any of them appear on our site. The case study shows screenshots that contain their phone number and hours; confirm they are current or retake the screens. Confirm whether we ran their Google Ads (the Ads page shows no Soundrich evidence for that reason).
 - **Hindi reader:** needed before any Hindi page is added.
@@ -78,3 +75,4 @@ Preview first, then production, each after a separate yes: `npm run build && npx
 ## 8. Added 9 December
 - Have a native Hindi reader check every `/hi/` page and the Hindi FAQ.
 - Landing pages are noindex on purpose. Before running ads: GA4 ID, Google Ads account and conversion action (form submit and WhatsApp click), Google Ads policy check of the claims, then the final URLs.
+- Foreign clients: have the lawyer cover them in the privacy policy and terms (for example GDPR for EU or UK visitors), and decide on prices outside rupees and GST.

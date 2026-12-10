@@ -2,17 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Faq from '../../components/Faq.astro';
-import Illustration from '../../components/Illustration.astro';
+import Plans from '../../components/Plans.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { site } from '../../config/site';
 
-const { prices, hi } = site;
-const plans = [
-  { art: 'website', href: '/hi/services/website-design/', name: 'वेबसाइट डिज़ाइन', price: prices.website, unit: hi.priceUnits.website, line: 'पाँच पेज तक, मोबाइल-पहले, ट्रैकिंग और हैंडओवर के साथ।' },
-  { art: 'local-seo', href: '/hi/services/local-seo/', name: 'लोकल SEO', price: prices.localSeo, unit: hi.priceUnits.localSeo, line: 'एक स्थान के लिए Google Business Profile, लोकल पेज और लिस्टिंग। न्यूनतम तीन महीने।' },
-  { art: 'google-ads', href: '/hi/services/google-ads/', name: 'गूगल विज्ञापन', price: prices.googleAds, unit: hi.priceUnits.googleAds, line: '₹75,000 प्रति माह तक के विज्ञापन खर्च के लिए, आपके अपने सर्च विज्ञापन। तय फ़ीस।' },
-];
+const { hi } = site;
 const costs = [
+  { t: 'भुगतान वाले प्लगइन, थीम और स्टॉक मीडिया', d: 'आपके प्रोजेक्ट को ज़रूरत हो तभी, असली लागत पर।' },
   { t: 'डोमेन नाम', d: 'रजिस्ट्रार को दी गई लागत पर आपको बिल होता है। डोमेन आपका है।' },
   { t: 'होस्टिंग', d: 'हमारी साइटें तेज़ स्टैटिक होस्टिंग पर चलती हैं। अगर कोई भुगतान वाला प्लान ज़रूरी हो, तो आप प्रदाता को सीधे चुकाते हैं।' },
   { t: 'Google Ads का खर्च', d: 'Google को जाता है, हमें नहीं। हमारी फ़ीस अलग और तय है।' },
@@ -23,12 +19,12 @@ const faqs = [
   { q: 'क्या कीमत अंतिम है?', a: 'शुरुआती कीमत "से" वाली है। मुफ़्त ऑडिट के बाद हम लिखित में तय कीमत भेजते हैं, और उसे मानने से पहले आप कुछ नहीं चुकाते।' },
   { q: 'विज्ञापन खर्च के प्रतिशत या प्रति लीड फ़ीस क्यों नहीं?', a: 'दोनों ज़्यादा खर्च करने या ज़्यादा गिनने को इनाम देते हैं। तय फ़ीस हमारी सलाह को ईमानदार रखती है। क्लिनिक के लिए, मरीज़ों के रेफ़रल से जुड़ा भुगतान NMC की अधिसूचना में भी निषिद्ध बताया गया है।' },
   { q: 'अगर मैं आपके साथ काम बंद कर दूँ तो?', a: hi.ownership },
-  { q: 'क्या मैं किस्तों में भुगतान कर सकता हूँ?', a: 'हम चरणों में बिल करते हैं। चरण आपको लिखित कीमत में पहले से बता दिए जाते हैं।' },
+  { q: 'क्या मैं किस्तों में भुगतान कर सकता हूँ?', a: hi.paymentStages },
 ];
 ---
 <Base
   alt="/pricing/"
-  modified="2026-12-08"
+  modified="2026-12-10"
   title={`भारत में वेबसाइट और लोकल SEO की कीमतें | ${site.name}`}
   description="शुरुआती कीमतें, क्या लागत बढ़ाता है, भुगतान के चरण और बाकी खर्च। कोई छिपी शर्त नहीं।"
   crumbs={[{ name: 'कीमतें', href: '/hi/pricing/' }]}
@@ -37,20 +33,7 @@ const faqs = [
     <p class="reviewed reviewed--on">अंतिम समीक्षा {hi.reviewed}। {hi.priceNote}</p>
   </PageHero>
 
-  <section class="wrap section" aria-labelledby="plans-h">
-    <h2 class="sr-only" id="plans-h">शुरुआती कीमतें</h2>
-    <div class="price-table rail" tabindex="0">
-      {plans.map((p) => (
-        <article class="price-card">
-          <div class="price-art"><Illustration name={p.art} /></div>
-          <h3>{p.name}</h3>
-          <p class="amount"><span class="sr-only">शुरुआती कीमत </span>{p.price.from} से<small>{p.unit}</small></p>
-          <p>{p.line}</p>
-          <a class="btn btn--sm" href={p.href}>क्या शामिल है देखिए <span aria-hidden="true">↗</span></a>
-        </article>
-      ))}
-    </div>
-  </section>
+  <Plans lang="hi" />
 
   <section class="section sand-section" aria-labelledby="costs-h">
     <div class="wrap">
@@ -60,7 +43,7 @@ const faqs = [
   </section>
 
   <section class="wrap section" aria-labelledby="own-h">
-    <div class="callout"><p><b id="own-h">मालिक आप हैं।</b> {hi.ownership}</p><p>इस काम का बाज़ार बहुत फैला हुआ है: टेम्पलेट के कुछ हज़ार रुपये से लेकर बुकिंग वाली क्लिनिक साइट के कई लाख तक। ये हमारे शुरुआती बिंदु हैं, और हम यह दावा नहीं करते कि ये दूसरों की तुलना में कैसे हैं।</p></div>
+    <div class="callout"><p><b id="own-h">मालिक आप हैं।</b> {hi.ownership}</p></div>
   </section>
 
   <Faq items={faqs} title="कीमत के बारे में" />

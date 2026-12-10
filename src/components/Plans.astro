@@ -1,0 +1,46 @@
+---
+// The price chart, shared by /pricing/ and /hi/pricing/. Facts come from site.ts.
+import { site } from '../config/site';
+const { lang = 'en' } = Astro.props;
+const hi = lang === 'hi';
+const { bundle } = site;
+const t = hi
+  ? { web: 'वेबसाइट प्लान', webLede: 'एक बार का भुगतान। अंतिम कीमत पेज, सुविधाओं, सामग्री और समय-सीमा पर निर्भर है।', mkt: 'मासिक मार्केटिंग प्लान', mktLede: 'वेबसाइट सँभालने और पूछताछ बढ़ाने के लिए। विज्ञापन का बजट आप अलग से देते हैं।', once: 'एकमुश्त', month: 'प्रति माह', ask: 'इस प्लान के बारे में पूछिए', from: 'शुरुआती कीमत', pick: 'हमारा सुझाव', kinds: ['वेबसाइट', 'वेबसाइट', 'वेबसाइट', 'वेबसाइट + बैकएंड', 'वेबसाइट + बैकएंड'], tier: 'स्तर', wa: (n: string) => `नमस्ते, मुझे ${n} प्लान के बारे में जानकारी चाहिए।`, with: 'बंडल कीमत', offer: 'वेबसाइट और मार्केटिंग साथ लें और बचाएँ', terms: [`Standard या उससे ऊपर का वेबसाइट प्लान और कोई मार्केटिंग प्लान साथ बुक करने पर वेबसाइट पर ${bundle.websiteOff} छूट।`, `पहले ${bundle.months} महीने मार्केटिंग प्लान बंडल कीमत पर, उसके बाद सामान्य कीमत।`, `कम से कम ${bundle.minMonths} महीने का समझौता। पहला महीना अग्रिम।`] }
+  : { web: 'Website plans', webLede: 'Paid once. The final price depends on pages, features, how ready your content is and your deadline.', mkt: 'Monthly marketing plans', mktLede: 'For looking after your site and bringing in enquiries. You pay any ad budget separately.', once: 'one-time', month: 'a month', ask: 'Ask about this plan', from: 'Starts from', pick: 'Our suggestion', kinds: ['Website', 'Website', 'Website', 'Website + backend', 'Website + backend'], tier: 'Level', wa: (n: string) => `Hi, I would like to know about the ${n} plan.`, with: 'Bundle price', offer: 'Take a website and marketing together and save', terms: [`Book Standard or a higher website plan with a marketing plan and get ${bundle.websiteOff} off the website.`, `The marketing plan is at the bundle price for the first ${bundle.months} months, then the standard price.`, `Minimum agreement of ${bundle.minMonths} months. The first month is paid in advance.`] };
+const groups = [
+  { id: 'web', title: t.web, lede: t.webLede, plans: site.websitePlans, unit: t.once },
+  { id: 'mkt', title: t.mkt, lede: t.mktLede, plans: site.marketingPlans, unit: t.month },
+];
+const catalogue = {
+  '@context': 'https://schema.org', '@type': 'OfferCatalog', name: hi ? `${site.name} प्लान` : `${site.name} plans`,
+  itemListElement: groups.flatMap((g) => g.plans.map((p) => ({
+    '@type': 'Offer', name: p.name, description: p[hi ? 'hi' : 'en'].join('. '), seller: { '@id': `${site.url}/#org` },
+    priceSpecification: { '@type': 'UnitPriceSpecification', priceCurrency: 'INR', minPrice: Number(p.price.replace(/\D/g, '')), valueAddedTaxIncluded: false, ...(g.id === 'mkt' && { unitCode: 'MON' }) },
+  }))),
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(catalogue)} />
+{groups.map((g) => (
+  <section class="wrap section" id={g.id === 'web' ? 'website-plans' : 'marketing-plans'} aria-labelledby={`${g.id}-h`}>
+    <div class="sec-head"><h2 class="sec-title" id={`${g.id}-h`}>{g.title}</h2><p class="sec-lede">{g.lede}</p></div>
+    <div class={`price-table price-table--${g.id} rail`} tabindex="0">
+      {g.plans.map((p, i) => (
+        <article class:list={['price-card', 'plan', `plan--${i + 1}`, p.pick && 'plan--pick', g.id === 'web' && i === 4 && 'plan--top']}>
+          {p.pick && <p class="plan-flag">{t.pick}</p>}
+          {g.id === 'web' && (
+            <p class="plan-level"><span class="meter" aria-hidden="true">{[0, 1, 2, 3, 4].map((n) => <i class:list={[n <= i && 'on']}></i>)}</span>{t.tier} {i + 1} · {t.kinds[i]}</p>
+          )}
+          <h3>{p.name}</h3>
+          <p class="plan-who">{p.who[hi ? 'hi' : 'en']}</p>
+          <p class="amount"><span class="plan-from">{t.from}</span>{p.price}<small>{g.unit}</small></p>
+          {p.bundle && <p class="plan-bundle">{t.with}: <b>{p.bundle}</b></p>}
+          <ul class="plan-list">{p[hi ? 'hi' : 'en'].map((f) => <li>{f}</li>)}</ul>
+          <a class="btn btn--sm" href={site.waLink(t.wa(p.name))}>{t.ask} <span aria-hidden="true">↗</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
+))}
+<section class="wrap section" aria-labelledby="offer-h">
+  <div class="callout"><h2 class="plan-offer" id="offer-h">{t.offer}</h2>{t.terms.map((line) => <p>{line}</p>)}</div>
+</section>

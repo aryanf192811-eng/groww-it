@@ -497,7 +497,7 @@
 .menu-btn .ic-close { display: none; }
 .menu-btn[aria-expanded='true'] .ic-close { display: block; }
 .menu-btn[aria-expanded='true'] .ic-open { display: none; }
-@media (max-width: 899px) {
+@media (max-width: 1199px) {
   .nav { gap: 6px; }
   .brand { margin-right: auto; }
   .lang-ic { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: var(--maroon); }
@@ -572,5 +572,69 @@
 @media (max-width: 759px) {
   .foot-contact .f-wa-line { display: none; }
 }
-.foot-social-missing { display: inline-flex; align-items: center; min-height: 40px; }
+
 .ts-box { min-height: 65px; grid-column: 1 / -1; }
+
+/* Header: six links, WhatsApp, language and the audit button need 1200px; below that they live in the menu. */
+.nav-links a, .nav-links .btn { white-space: nowrap; }
+@media (min-width: 1200px) and (max-width: 1359px) { .nav-links { gap: 16px; } .nav-links .btn { padding-inline: 14px; } }
+@media (min-width: 640px) and (max-width: 1199px) { .nav-links .btn { align-self: center; width: min(100%, 420px); justify-content: center; } }
+
+/* Tablets: no lone card beside an empty cell, no stretched phone layout, no squeezed columns. */
+@media (min-width: 640px) and (max-width: 999px) {
+  .cards > :last-child:nth-child(odd), .process > .step:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .hero { text-align: center; }
+  .hero h1, .hero .lead, .hero .auditbox, .hero .subnote { margin-inline: auto; }
+  .hero .tagrow, .hero :is(.hero-actions, .lp-actions, .price-line) { justify-content: center; }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  .service { grid-template-columns: 170px 1fr 48px; gap: 4px 22px; }
+  .service-num { display: none; }
+  .service-art { grid-column: 1; grid-row: 1 / 3; width: 170px; }
+  .service-text { grid-column: 2; grid-row: 1; }
+  .service-price { grid-column: 2; grid-row: 2; }
+  .service .arrow { grid-column: 3; grid-row: 1 / 3; }
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .form-intro p { max-width: 560px; }
+  .audit-form { grid-template-columns: 1fr 1fr; }
+  .field--full, .audit-form .btn, .form-privacy, .form-status { grid-column: 1 / -1; }
+}
+@media (min-width: 760px) and (max-width: 1099px) {
+  .foot-main { grid-template-columns: 1.4fr 1fr 1fr; }
+  .foot-card { grid-column: 1 / -1; }
+  .footer-cta { max-width: 440px; }
+  .foot-contact { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+}
+
+/* Price chart: tiered boxes. Five website plans (3 + 2), two marketing plans. Colour deepens with the tier; one suggested plan per group. */
+.price-card.plan { display: flex; flex-direction: column; gap: 12px; align-items: stretch; border: 2px solid var(--line); border-top: 8px solid #f6d58a; }
+.price-card.plan--2 { border-top-color: var(--marigold); }
+.price-card.plan--3 { border-top-color: #ff6b5e; }
+.price-card.plan--4 { border-top-color: #1fb5a3; }
+.price-card.plan--5 { border-top-color: var(--maroon); }
+.price-card.plan--pick { border: 3px solid var(--maroon); border-top-width: 3px; background: #fff7e3; box-shadow: 0 22px 44px -18px #4a0d2b66; }
+.plan-flag { align-self: start; margin: 0; padding: 5px 14px; border-radius: 100px; background: var(--maroon); color: #fff; font-size: 14px; font-weight: 800; }
+.plan-level { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); }
+.meter { display: inline-flex; gap: 3px; }
+.meter i { width: 14px; height: 8px; border-radius: 3px; background: #ecd9e2; }
+.meter i.on { background: var(--maroon); }
+.plan h3 { margin: 0; }
+.plan-who { margin: 0; min-height: 3em; font-size: 16px; line-height: 1.45; color: var(--muted); }
+.price-card.plan .amount { padding-top: 14px; border-top: 1px solid var(--line); }
+.plan-from { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; letter-spacing: 0; color: var(--muted); }
+.plan-bundle { align-self: start; margin: 0; padding: 6px 12px; border-radius: 10px; background: #e6f5ee; color: #0b5c2f; font-size: 15px; font-weight: 600; }
+.plan-list { margin: 4px 0 8px; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 16px; line-height: 1.45; }
+.plan-list li { position: relative; padding-left: 28px; }
+.plan-list li::before { content: '✓'; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--marigold); color: var(--maroon); font-size: 12px; font-weight: 800; }
+.price-card.plan .btn { align-self: stretch; justify-content: center; margin-top: auto; }
+.price-card.plan--top { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+.plan--top :is(h3, .amount) { color: #fff; }
+.price-card.plan--top .amount { color: #fff; border-top-color: #ffffff30; }
+.plan--top :is(.plan-who, .plan-level, .plan-from, .amount small) { color: #f0dde7; }
+.plan--top .meter i.on { background: var(--marigold); }
+.price-card.plan--top .btn { background: var(--marigold); color: var(--maroon); }
+.plan-offer { margin: 0 0 10px; font-size: 24px; letter-spacing: -.03em; }
+@media (min-width: 700px) { .price-table--web, .price-table--mkt { grid-template-columns: 1fr 1fr; align-items: stretch; } .price-table--web > :last-child { grid-column: 1 / -1; } .price-card.plan { align-content: normal; } }
+@media (min-width: 1000px) { .price-table--web { grid-template-columns: repeat(6, 1fr); } .price-table--web > * { grid-column: span 2; } .price-table--web > :nth-child(n+4) { grid-column: span 3; } }

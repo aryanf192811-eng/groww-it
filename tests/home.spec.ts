@@ -85,6 +85,7 @@ test('the homepage is about us: no client name or client screens', async ({ page
 });
 
 test('booking form: validates, posts to /api/book and hands over to WhatsApp or the thank-you page', async ({ page }) => {
+  await page.route('https://wa.me/**', (r) => r.fulfill({ contentType: 'text/html', body: '<title>wa</title>' })); // never load the real WhatsApp
   await page.setViewportSize({ width: 390, height: 844 });
   let body = '';
   await page.route('**/api/book', async (r) => { body = r.request().postData() ?? ''; await r.fulfill({ json: { ok: true } }); });
@@ -98,7 +99,7 @@ test('booking form: validates, posts to /api/book and hands over to WhatsApp or 
   await page.locator('#b-slot').selectOption('evening');
   await page.locator('#b-consent').check();
   await page.getByRole('button', { name: /Request this call/ }).click();
-  await expect(page).toHaveURL(/thank-you/); // no WhatsApp number yet, so the fallback page opens
+  await expect(page).toHaveURL(/^https:\/\/wa\.me\/919352398437\?text=.*Asha/); // saved, then handed to WhatsApp
   expect(body).toContain('topic=local-seo'); expect(body).toContain('slot=evening'); expect(body).toContain(`date=${min}`);
 });
 
@@ -119,3 +120,20 @@ for (const [w, h] of [[360, 740], [390, 844]]) {
     }
   });
 }
+
+test('header: no overlap or wrapped links at tablet and laptop widths', async ({ page }) => {
+  for (const path of ['/', '/hi/']) {
+    for (const width of [768, 912, 1024, 1180, 1200, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      const r = await page.evaluate(() => {
+        const brand = document.querySelector('.site-header .brand')!.getBoundingClientRect();
+        const shown = [...document.querySelectorAll<HTMLElement>('.site-header .nav-links a, .site-header .menu-btn')]
+          .map((e) => e.getBoundingClientRect()).filter((b) => b.width);
+        return { overlap: shown.some((b) => b.left < brand.right), tallest: Math.max(...shown.map((b) => b.height)) };
+      });
+      expect(r.overlap, `${path} ${width}`).toBe(false);
+      expect(r.tallest, `${path} ${width}`).toBeLessThanOrEqual(60);
+    }
+  }
+});

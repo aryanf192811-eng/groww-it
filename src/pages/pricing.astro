@@ -2,17 +2,12 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Faq from '../components/Faq.astro';
-import Illustration from '../components/Illustration.astro';
+import Plans from '../components/Plans.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../config/site';
 
-const { prices } = site;
-const plans = [
-  { art: 'website', href: '/services/website-design/', name: 'Website design', price: prices.website, line: 'Up to five pages, mobile-first, with tracking and a handover.' },
-  { art: 'local-seo', href: '/services/local-seo/', name: 'Local SEO', price: prices.localSeo, line: 'Google Business Profile, local pages and listings for one location. Three-month minimum.' },
-  { art: 'google-ads', href: '/services/google-ads/', name: 'Google Ads', price: prices.googleAds, line: 'Search ads you own, for ad spend up to ₹75,000 a month. Flat fee.' },
-];
 const costs = [
+  { t: 'Paid plugins, themes and stock media', d: 'Billed at actual cost, only if your project needs them.' },
   { t: 'Domain name', d: 'Billed to you at cost, paid to the registrar. The domain is yours.' },
   { t: 'Hosting', d: 'Our sites run on fast static hosting. If a paid plan is needed, you pay the provider directly.' },
   { t: 'Google Ads spend', d: 'Paid to Google, not to us. Our fee is separate and flat.' },
@@ -23,12 +18,12 @@ const faqs = [
   { q: 'Is the price final?', a: 'The starting price is a "from". After the free audit we send a fixed price in writing, and you pay nothing before you agree to it.' },
   { q: 'Why not a percentage of ad spend, or a fee per lead?', a: 'Both reward spending more or counting more. A flat fee keeps our advice honest. For clinics, payment linked to individual patient referrals is also listed as prohibited under the NMC notice.' },
   { q: 'What if I stop working with you?', a: site.ownership },
-  { q: 'Can I pay in parts?', a: `We bill in stages. ${site.paymentStages}` },
+  { q: 'Can I pay in parts?', a: site.paymentStages },
 ];
 ---
 <Base
   alt="/hi/pricing/"
-  modified="2026-12-08"
+  modified="2026-12-10"
   title={`Website and local SEO pricing in India | ${site.name}`}
   description="Starting prices, what raises the cost, payment stages and ongoing costs. No hidden terms."
   crumbs={[{ name: 'Pricing', href: '/pricing/' }]}
@@ -37,20 +32,7 @@ const faqs = [
     <p class="reviewed reviewed--on">Last reviewed {site.reviewed}. {site.priceNote}</p>
   </PageHero>
 
-  <section class="wrap section" aria-labelledby="plans-h">
-    <h2 class="sr-only" id="plans-h">Starting prices</h2>
-    <div class="price-table rail" tabindex="0">
-      {plans.map((p) => (
-        <article class="price-card">
-          <div class="price-art"><Illustration name={p.art} /></div>
-          <h3>{p.name}</h3>
-          <p class="amount"><span class="sr-only">From </span>From {p.price.from}<small>{p.price.unit}</small></p>
-          <p>{p.line}</p>
-          <a class="btn btn--sm" href={p.href}>See what is included <span aria-hidden="true">↗</span></a>
-        </article>
-      ))}
-    </div>
-  </section>
+  <Plans />
 
   <section class="section sand-section" aria-labelledby="costs-h">
     <div class="wrap">
@@ -60,7 +42,7 @@ const faqs = [
   </section>
 
   <section class="wrap section" aria-labelledby="own-h">
-    <div class="callout"><p><b id="own-h">You own it.</b> {site.ownership}</p><p>The market for this work varies widely, from a few thousand rupees for a template to several lakh for a clinic site with booking. These are our starting points, and we make no claim about how they compare.</p></div>
+    <div class="callout"><p><b id="own-h">You own it.</b> {site.ownership}</p></div>
   </section>
 
   <Faq items={faqs} title="About the price" />

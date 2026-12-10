@@ -16,12 +16,12 @@ export const landing: Lp[] = [
     kicker: 'Website for any business',
     h1: 'A website that makes contacting you the easy next step',
     lede: 'Shop, service, school, startup or practice: most people look you up on a phone first. We build a fast, clear site that turns a visit into a call or a message, and you own it.',
-    cta: 'Get a free website audit', price: prices.website, priceLabel: 'Website design, up to five pages',
+    cta: 'Get a free website audit', price: prices.website, priceLabel: 'Basic website, about five pages',
     getsTitle: 'What you get', stepsTitle: 'How it works',
     gets: [
       { icon: 'phone', t: 'Built for the phone', d: 'Large buttons, readable text and pages that open quickly on a normal connection.' },
       { icon: 'chat', t: 'Call and WhatsApp on every page', d: 'A customer never has to hunt for how to reach you.' },
-      { icon: 'search', t: 'Basic SEO included', d: 'Page titles, headings, sitemap and Google Search Console set up.' },
+      { icon: 'search', t: 'On-page SEO included', d: 'Page titles, descriptions, headings and clean web addresses.' },
       { icon: 'lock', t: 'You own everything', d: 'Website, domain, content and accounts are yours once paid for.' },
     ],
     steps: [
@@ -31,7 +31,7 @@ export const landing: Lp[] = [
     ],
     proof: ['Three founders you can name and message', 'Fixed price in writing before you pay', `${site.supportDays} days of free fixes after launch`, 'No rankings promised, no per-lead fees'],
     faqs: [
-      { q: 'How much does a business website cost?', a: `Website design starts from ${prices.website.from} before GST, for up to five pages. You get a fixed price in writing before you pay anything.` },
+      { q: 'How much does a business website cost?', a: `Website design starts from ${prices.website.from} before GST, for about five pages. You get a fixed price in writing before you pay anything.` },
       { q: 'How long does it take?', a: `Most five-page sites take ${site.timeline} from the day we have your content.` },
       { q: 'Can you promise more customers?', a: 'No. We make it easy to find and contact you, and we report what happened. We never promise rankings or customer numbers.' },
     ],
@@ -44,12 +44,12 @@ export const landing: Lp[] = [
     kicker: 'Website for clinics and doctors',
     h1: 'A clinic website that makes calling you the easy next step',
     lede: 'Most patients look you up on a phone. We build a fast, clear site with call and WhatsApp buttons on every page, and you own it.',
-    cta: 'Get a free website audit', price: prices.website, priceLabel: 'Website design, up to five pages',
+    cta: 'Get a free website audit', price: prices.website, priceLabel: 'Basic website, about five pages',
     getsTitle: 'What you get', stepsTitle: 'How it works',
     gets: [
       { icon: 'phone', t: 'Built for the phone', d: 'Large buttons, readable text and pages that open quickly on a normal connection.' },
       { icon: 'chat', t: 'Call and WhatsApp on every page', d: 'A patient never has to hunt for how to reach you.' },
-      { icon: 'search', t: 'Basic SEO included', d: 'Page titles, headings, sitemap and Google Search Console set up.' },
+      { icon: 'search', t: 'On-page SEO included', d: 'Page titles, descriptions, headings and clean web addresses.' },
       { icon: 'lock', t: 'You own everything', d: 'Website, domain, content and accounts are yours once paid for.' },
     ],
     steps: [
@@ -59,7 +59,7 @@ export const landing: Lp[] = [
     ],
     proof: ['Three founders you can name and message', 'Fixed price in writing before you pay', `${site.supportDays} days of free fixes after launch`, 'No rankings promised, no per-patient fees'],
     faqs: [
-      { q: 'How much does a clinic website cost?', a: `Website design starts from ${prices.website.from} before GST, for up to five pages. You get a fixed price in writing before you pay anything.` },
+      { q: 'How much does a clinic website cost?', a: `Website design starts from ${prices.website.from} before GST, for about five pages. You get a fixed price in writing before you pay anything.` },
       { q: 'How long does it take?', a: `Most five-page sites take ${site.timeline} from the day we have your content.` },
       { q: 'Can you promise more patients?', a: 'No. We make it easy to find and contact you, and we report what happened. We never promise rankings or patient numbers.' },
     ],
@@ -72,7 +72,7 @@ export const landing: Lp[] = [
     kicker: 'Local SEO',
     h1: 'Be easy to find when someone nearby searches',
     lede: 'We complete your Google Business Profile, build a clear page for each service and make your details match everywhere. You get a short monthly report.',
-    cta: 'Get a free website audit', price: prices.localSeo, priceLabel: 'Local SEO, one location, three-month minimum',
+    cta: 'Get a free website audit', price: prices.localSeo, priceLabel: 'Growth plan, one location, three-month minimum',
     getsTitle: 'What we fix', stepsTitle: 'How it works',
     gets: [
       { icon: 'pin', t: 'A complete Google profile', d: 'Categories, services, hours, photos and description, correct and current.' },
@@ -100,12 +100,12 @@ export const landing: Lp[] = [
     kicker: 'Google Ads',
     h1: 'Ads you own, and a report you can read',
     lede: 'We run search ads for people looking for what you offer right now, and show you what each rupee did. The account is yours.',
-    cta: 'Get a free website audit', price: prices.googleAds, priceLabel: 'Google Ads management, ad spend extra',
+    cta: 'Get a free website audit', price: prices.googleAds, priceLabel: 'Full Marketing plan, ad spend extra',
     getsTitle: 'What you get', stepsTitle: 'How it works',
     gets: [
       { icon: 'target', t: 'Search ads in your account', d: 'Built around what people actually type. If you leave, the account stays with you.' },
       { icon: 'phone', t: 'Call and WhatsApp tracking', d: 'See which ads led to contact.' },
-      { icon: 'file', t: 'A landing page check', d: 'Advice on what to change so visitors know what to do.' },
+      { icon: 'file', t: 'Landing pages', d: 'A page for each campaign, so visitors know what to do.' },
       { icon: 'eye', t: 'A plain monthly report', d: 'What you spent, what came in and what we change next.' },
     ],
     steps: [
@@ -128,12 +128,12 @@ export const landing: Lp[] = [
     kicker: 'हर तरह के व्यवसाय के लिए वेबसाइट',
     h1: 'ऐसी वेबसाइट जो आपसे संपर्क करना आसान बना दे',
     lede: 'दुकान, सेवा, स्कूल, स्टार्टअप या प्रैक्टिस: ज़्यादातर लोग पहले फ़ोन पर आपको खोजते हैं। हम तेज़, साफ़ साइट बनाते हैं जो विज़िट को कॉल या संदेश में बदले, और मालिक आप रहते हैं।',
-    cta: 'मुफ़्त वेबसाइट ऑडिट पाएँ', price: prices.website, priceLabel: 'वेबसाइट डिज़ाइन, पाँच पेज तक',
+    cta: 'मुफ़्त वेबसाइट ऑडिट पाएँ', price: prices.website, priceLabel: 'Basic वेबसाइट, लगभग पाँच पेज',
     getsTitle: 'आपको क्या मिलता है', stepsTitle: 'यह कैसे काम करता है',
     gets: [
       { icon: 'phone', t: 'फ़ोन के लिए बनी', d: 'बड़े बटन, पढ़ने लायक अक्षर और ऐसे पेज जो सामान्य कनेक्शन पर जल्दी खुलें।' },
       { icon: 'chat', t: 'हर पेज पर कॉल और WhatsApp', d: 'ग्राहक को संपर्क का तरीका ढूँढना नहीं पड़ता।' },
-      { icon: 'search', t: 'बुनियादी SEO शामिल', d: 'पेज शीर्षक, हेडिंग, साइटमैप और Google Search Console सेट।' },
+      { icon: 'search', t: 'ऑन-पेज SEO शामिल', d: 'पेज शीर्षक, विवरण, हेडिंग और साफ़ वेब पते।' },
       { icon: 'lock', t: 'सब कुछ आपका', d: 'भुगतान के बाद वेबसाइट, डोमेन, सामग्री और अकाउंट आपके हैं।' },
     ],
     steps: [
@@ -143,7 +143,7 @@ export const landing: Lp[] = [
     ],
     proof: ['तीन संस्थापक जिन्हें आप नाम से जानकर संदेश कर सकते हैं', 'भुगतान से पहले लिखित तय कीमत', `लॉन्च के बाद ${site.supportDays} दिन मुफ़्त सुधार`, 'रैंकिंग का कोई वादा नहीं, प्रति लीड कोई फ़ीस नहीं'],
     faqs: [
-      { q: 'किसी व्यवसाय की वेबसाइट की कीमत कितनी है?', a: `वेबसाइट डिज़ाइन ${prices.website.from} से शुरू होता है, GST से पहले, पाँच पेज तक। भुगतान से पहले आपको लिखित तय कीमत मिलती है।` },
+      { q: 'किसी व्यवसाय की वेबसाइट की कीमत कितनी है?', a: `वेबसाइट डिज़ाइन ${prices.website.from} से शुरू होता है, GST से पहले, लगभग पाँच पेज। भुगतान से पहले आपको लिखित तय कीमत मिलती है।` },
       { q: 'इसमें कितना समय लगता है?', a: `ज़्यादातर पाँच पेज की साइट में आपकी सामग्री मिलने के दिन से ${hi.timeline} लगते हैं।` },
       { q: 'क्या आप ज़्यादा ग्राहकों का वादा करते हैं?', a: 'नहीं। हम आपको खोजना और संपर्क करना आसान बनाते हैं और बताते हैं कि क्या हुआ। रैंकिंग या ग्राहकों की संख्या का वादा हम कभी नहीं करते।' },
     ],
@@ -156,12 +156,12 @@ export const landing: Lp[] = [
     kicker: 'क्लिनिक और डॉक्टर के लिए वेबसाइट',
     h1: 'ऐसी क्लिनिक वेबसाइट जो आपको कॉल करना आसान बना दे',
     lede: 'ज़्यादातर मरीज़ फ़ोन पर आपको खोजते हैं। हम तेज़, साफ़ साइट बनाते हैं जिसके हर पेज पर कॉल और WhatsApp बटन हों, और मालिक आप रहते हैं।',
-    cta: 'मुफ़्त वेबसाइट ऑडिट पाएँ', price: prices.website, priceLabel: 'वेबसाइट डिज़ाइन, पाँच पेज तक',
+    cta: 'मुफ़्त वेबसाइट ऑडिट पाएँ', price: prices.website, priceLabel: 'Basic वेबसाइट, लगभग पाँच पेज',
     getsTitle: 'आपको क्या मिलता है', stepsTitle: 'यह कैसे काम करता है',
     gets: [
       { icon: 'phone', t: 'फ़ोन के लिए बनी', d: 'बड़े बटन, पढ़ने लायक अक्षर और ऐसे पेज जो सामान्य कनेक्शन पर जल्दी खुलें।' },
       { icon: 'chat', t: 'हर पेज पर कॉल और WhatsApp', d: 'मरीज़ को संपर्क का तरीका ढूँढना नहीं पड़ता।' },
-      { icon: 'search', t: 'बुनियादी SEO शामिल', d: 'पेज शीर्षक, हेडिंग, साइटमैप और Google Search Console सेट।' },
+      { icon: 'search', t: 'ऑन-पेज SEO शामिल', d: 'पेज शीर्षक, विवरण, हेडिंग और साफ़ वेब पते।' },
       { icon: 'lock', t: 'सब कुछ आपका', d: 'भुगतान के बाद वेबसाइट, डोमेन, सामग्री और अकाउंट आपके हैं।' },
     ],
     steps: [
@@ -171,7 +171,7 @@ export const landing: Lp[] = [
     ],
     proof: ['तीन संस्थापक जिन्हें आप नाम से जानकर संदेश कर सकते हैं', 'भुगतान से पहले लिखित तय कीमत', `लॉन्च के बाद ${site.supportDays} दिन मुफ़्त सुधार`, 'रैंकिंग का वादा नहीं, प्रति मरीज़ फ़ीस नहीं'],
     faqs: [
-      { q: 'क्लिनिक की वेबसाइट की कीमत कितनी है?', a: `वेबसाइट डिज़ाइन ${prices.website.from} से शुरू होता है, GST से पहले, पाँच पेज तक। कुछ भी चुकाने से पहले आपको लिखित में तय कीमत मिलती है।` },
+      { q: 'क्लिनिक की वेबसाइट की कीमत कितनी है?', a: `वेबसाइट डिज़ाइन ${prices.website.from} से शुरू होता है, GST से पहले, लगभग पाँच पेज। कुछ भी चुकाने से पहले आपको लिखित में तय कीमत मिलती है।` },
       { q: 'इसमें कितना समय लगता है?', a: `ज़्यादातर पाँच पेज की साइट में आपकी सामग्री मिलने के दिन से ${hi.timeline} लगते हैं।` },
       { q: 'क्या आप ज़्यादा मरीज़ों का वादा करते हैं?', a: 'नहीं। हम आपको खोजना और संपर्क करना आसान बनाते हैं और जो हुआ उसकी रिपोर्ट देते हैं। हम रैंकिंग या मरीज़ों की संख्या का वादा कभी नहीं करते।' },
     ],

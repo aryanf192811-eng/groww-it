@@ -19,7 +19,7 @@ const html = (kicker, title) => `<!doctype html><meta charset=utf-8><style>
 .s{width:100%;height:100%;background:#FFFDF9;border-radius:36px;padding:26px 20px}.b{height:16px;border-radius:8px;background:#4A0D2B;margin-bottom:14px}.b.m{background:#8B6878;width:60%}.b.k{background:#F6E9D9;height:70px;border-radius:14px}.b.n{height:42px;border-radius:21px;margin-top:20px}
 .t{position:absolute;left:72px;top:72px;width:660px}.brand{display:flex;align-items:center;gap:14px;font-weight:800;font-size:44px;letter-spacing:-.035em}.mark{width:58px;height:58px}.mark svg{display:block;width:100%}.it{margin-left:.04em;padding:0 .14em;background:#FFB81C;border-radius:.2em;transform:rotate(-3deg);display:inline-block}
 .k2{margin-top:92px;font-size:26px;font-weight:700;display:flex;gap:14px;align-items:center}.k2:before{content:'';width:40px;height:4px;background:#FFB81C}
-h1{margin-top:18px;font-size:${title.length > 75 ? 52 : title.length > 50 ? 62 : 78}px;line-height:${/[0900-097F]/.test(title) ? 1.22 : .98};letter-spacing:${/[ऀ-ॿ]/.test(title) ? 0 : '-.05em'};font-weight:800}
+h1{margin-top:18px;font-size:${title.length > 75 ? 52 : title.length > 50 ? 62 : 78}px;line-height:${/[ऀ-ॿ]/.test(title) ? 1.22 : .98};letter-spacing:${/[ऀ-ॿ]/.test(title) ? 0 : '-.05em'};font-weight:800}
 </style><body><div class=c></div><div class=p><div class=s><div class=b></div><div class="b k"></div><div class="b m"></div><div class=b></div><div class="b n"></div><div class="b n" style="background:#FFB81C"></div></div></div>
 <div class=t><div class=brand><span class=mark>${MARK}</span><span>Groww-<span class=it>It</span></span></div><div class=k2>${esc(kicker)}</div><h1>${esc(title)}</h1></div>`;
 
@@ -30,8 +30,8 @@ for (const { slug, file, rel } of pages) {
   const h1 = (doc.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '').replace(/&#39;|&#x27;/g, '’').replace(/&amp;/g, '&').trim();
   const hindi = rel.startsWith('/hi');
   const title = rel === '' ? 'We build websites that turn searches into calls.' : h1;
-  const kick = { '': 'Websites and local search across India', services: 'Service', industries: 'For clinics', work: 'Case study', pricing: 'Pricing', about: 'About us', contact: 'Contact', 'free-audit': 'Free website audit' }[rel.split('/')[1] ?? ''] ?? 'Groww-It';
-  const kick2 = hindi ? ({ '/hi': 'पूरे भारत में वेबसाइट और लोकल सर्च', services: 'सेवा', pricing: 'कीमतें', 'free-audit': 'मुफ़्त वेबसाइट ऑडिट' }[rel === '/hi' ? '/hi' : rel.split('/').pop() === '' ? '' : (rel.split('/')[2] === 'services' ? 'services' : rel.split('/')[2])] ?? kick) : kick;
+  const kick = { '': 'Websites and local search, India and abroad', services: 'Service', industries: 'For clinics', work: 'Case study', pricing: 'Pricing', about: 'About us', contact: 'Contact', 'free-audit': 'Free website audit' }[rel.split('/')[1] ?? ''] ?? 'Groww-It';
+  const kick2 = hindi ? ({ '/hi': 'भारत और विदेश के लिए वेबसाइट और लोकल सर्च', services: 'सेवा', pricing: 'कीमतें', 'free-audit': 'मुफ़्त वेबसाइट ऑडिट' }[rel === '/hi' ? '/hi' : rel.split('/').pop() === '' ? '' : (rel.split('/')[2] === 'services' ? 'services' : rel.split('/')[2])] ?? kick) : kick;
   await page.setContent(html(kick2, title));
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: `public/og/${slug}.png` });

@@ -6,8 +6,8 @@ import AuditForm from '../components/AuditForm.astro';
 import { site } from '../config/site';
 ---
 <Base
-  title={`Contact ${site.name} | ${site.name}`}
-  description={`Call, WhatsApp or email us. We reply within ${site.replyTime}.`}
+  title={`Contact us on WhatsApp or book a call | ${site.name}`}
+  description={`Message us on WhatsApp, call or email about a website, SEO or ads. We reply within ${site.replyTime}. ${site.areaLong}`}
   crumbs={[{ name: 'Contact', href: '/contact/' }]}
 >
   <PageHero kicker="Contact" title="Talk to a person" lede={`Call, message us on WhatsApp or email. We reply within ${site.replyTime}. ${site.areaLong}`} crumbs={[{ name: 'Contact' }]} tone="sand" scene="contact" />

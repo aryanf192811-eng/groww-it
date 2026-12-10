@@ -18,7 +18,7 @@ const s = services[slug];
 const crumbs = [{ name: 'सेवाएँ', href: '/hi/#services' }, { name: s.name }];
 const serviceSchema = {
   '@type': 'Service', name: s.name, serviceType: s.name, inLanguage: 'hi-IN',
-  provider: { '@id': `${site.url}/#org` }, areaServed: 'IN',
+  provider: { '@id': `${site.url}/#org` }, areaServed: 'Worldwide',
   url: new URL(Astro.url.pathname, site.url).href, description: s.description,
 };
 ---

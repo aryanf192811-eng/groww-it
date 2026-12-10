@@ -14,7 +14,7 @@ const en = {
   footer: { blurb: 'Websites, local search and Google Ads for businesses of every kind.', services: 'Services', company: 'Company', talk: 'Talk to us', chat: 'Chat on WhatsApp', book: 'Book a call', waCall: 'Hi, I would like to book a call about my website. A good time for me: ', waLabel: 'WhatsApp', reply: (t: string) => `We reply within ${t}.`, privacy: 'Privacy policy', terms: 'Terms', analytics: 'Analytics choice', websiteDesign: 'Website design', localSeo: 'Local SEO', googleAds: 'Google Ads', clinics: 'For clinics' },
   cta: { title: 'Find out what to fix first', text: (t: string) => `Send us your website and we will reply with the top three fixes within ${t}.`, or: 'or message us on WhatsApp' },
   sticky: { label: 'Quick actions', form: 'Form' },
-  faq: { title: 'Questions, answered', lead: 'Straight answers on price, time, ownership and what we can and cannot promise.', more: 'More questions', still: 'Still have a question?', person: 'A person replies, not a bot.', msg: 'Message us on WhatsApp' },
+  faq: { title: 'Questions, answered', lead: 'Straight answers on price, time, ownership and what we can and cannot promise.', more: 'More questions', still: 'Still have a question?', person: 'A founder will follow up.', msg: 'Message us on WhatsApp' },
   consent: { label: 'Analytics choice', text: 'May we use Google Analytics to count visits and button taps? It stays off unless you say yes, and it never sees what you type in a form.', yes: 'Yes, count my visit', no: 'No thanks' },
   form: {
     label: 'Free website audit request', kicker: 'Free website audit', h: "Send us your website. We'll tell you what to fix first.",
@@ -48,7 +48,7 @@ const hi: typeof en = {
   footer: { blurb: 'हर तरह के व्यवसाय के लिए वेबसाइट, लोकल सर्च और Google Ads।', services: 'सेवाएँ', company: 'कंपनी', talk: 'हमसे बात करें', chat: 'WhatsApp पर बात करें', book: 'कॉल बुक करें', waCall: 'नमस्ते, मैं अपनी वेबसाइट के बारे में एक कॉल बुक करना चाहता/चाहती हूँ। मेरे लिए सही समय: ', waLabel: 'WhatsApp', reply: (t: string) => `हम ${t} के भीतर जवाब देते हैं।`, privacy: 'प्राइवेसी पॉलिसी (अंग्रेज़ी)', terms: 'शर्तें (अंग्रेज़ी)', analytics: 'एनालिटिक्स विकल्प', websiteDesign: 'वेबसाइट डिज़ाइन', localSeo: 'लोकल SEO', googleAds: 'गूगल विज्ञापन', clinics: 'क्लिनिक के लिए' },
   cta: { title: 'पहले क्या ठीक करना है, जानिए', text: (t: string) => `अपनी वेबसाइट भेजिए। हम ${t} के भीतर सबसे ज़रूरी तीन सुधार बताएँगे।`, or: 'या WhatsApp पर संदेश भेजिए' },
   sticky: { label: 'त्वरित विकल्प', form: 'फ़ॉर्म' },
-  faq: { title: 'आपके सवाल, सीधे जवाब', lead: 'कीमत, समय, मालिकाना हक़ और हम क्या वादा कर सकते हैं और क्या नहीं, इन पर सीधे जवाब।', more: 'और सवाल देखें', still: 'कोई और सवाल है?', person: 'जवाब इंसान देता है, बॉट नहीं।', msg: 'WhatsApp पर संदेश भेजें' },
+  faq: { title: 'आपके सवाल, सीधे जवाब', lead: 'कीमत, समय, मालिकाना हक़ और हम क्या वादा कर सकते हैं और क्या नहीं, इन पर सीधे जवाब।', more: 'और सवाल देखें', still: 'कोई और सवाल है?', person: 'एक संस्थापक आपसे बात करेंगे।', msg: 'WhatsApp पर संदेश भेजें' },
   consent: { label: 'एनालिटिक्स विकल्प', text: 'क्या हम विज़िट और बटन टैप गिनने के लिए Google Analytics इस्तेमाल कर सकते हैं? आपकी हाँ के बिना यह बंद रहता है, और फ़ॉर्म में आप जो लिखते हैं वह इसे कभी नहीं दिखता।', yes: 'हाँ, मेरी विज़िट गिनें', no: 'नहीं, धन्यवाद' },
   form: {
     label: 'मुफ़्त वेबसाइट ऑडिट का अनुरोध', kicker: 'मुफ़्त वेबसाइट ऑडिट', h: 'अपनी वेबसाइट भेजिए। हम बताएँगे कि पहले क्या ठीक करें।',

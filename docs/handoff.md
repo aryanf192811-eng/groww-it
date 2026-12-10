@@ -90,7 +90,7 @@ All phases are built: 14 pages, Worker, SEO files, tests. Nothing is deployed.
 
 - Founder photos and the Naresh Suthar bio (needed for the founder section and for trust).
 - Soundrich written permission and a launch status.
-- Confirm the prices, 'three to four weeks' and '30 days of free fixes' (assumptions).
+- Confirm the prices, 'two to three weeks' and '30 days of free fixes' (assumptions).
 - Phone, WhatsApp, email, hours, social links, GA4 ID, payment stages.
 - IP India check on the Groww name.
 - Google Search Console and Bing Webmaster verification, then submit the sitemap (needs your accounts).

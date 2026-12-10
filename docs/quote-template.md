@@ -25,7 +25,7 @@ For: [client name, business name, address, GSTIN if any]
 - Invoices are due in [7] days.
 
 **4. Timeline**
-- Start: after the first payment and when we have your content. Estimated delivery: [date or "3 to 4 weeks"]. Delays on your side move our dates.
+- Start: after the first payment and when we have your content. Estimated delivery: [date or "2 to 3 weeks"]. Delays on your side move our dates.
 
 **5. Revisions and support**
 - [2] rounds of revisions included. More are quoted before we start them.

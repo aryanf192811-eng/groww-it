@@ -7,6 +7,7 @@ import '../styles/pages.css';
 import '../styles/premium.css';
 import latinFont from '@fontsource-variable/anek-latin/files/anek-latin-latin-wght-normal.woff2?url';
 import devFont from '@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-400-normal.woff2?url';
+import devBold from '@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-700-normal.woff2?url';
 import { langOf, ui } from '../config/ui';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -40,9 +41,10 @@ const organization = {
   '@id': `${site.url}/#org`,
   name: site.name,
   url: site.url,
-  areaServed: 'IN',
+  areaServed: 'Worldwide',
   logo: `${site.url}/logo/mark-512.png`,
   founder: site.founders.map((f) => ({ '@type': 'Person', name: f.name, url: `${site.url}/about/${f.slug}/`, sameAs: [f.linkedin, f.github, f.portfolio] })),
+  ...(have(site.whatsapp) && { contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: site.whatsapp, url: site.whatsappHref, availableLanguage: ['en', 'hi'] } }),
   ...(have(site.email) && { email: site.email }),
   ...(have(site.phone) && { telephone: site.phone }),
   ...(site.social.length && { sameAs: site.social.map((s) => s.url) }),
@@ -82,6 +84,7 @@ const graph = [organization, website, webpage, ...breadcrumb, ...schema];
     <meta name="ga4-id" content={site.ga4} />
     <link rel="preload" href={latinFont} as="font" type="font/woff2" crossorigin />
     {lang === 'hi' && <link rel="preload" href={devFont} as="font" type="font/woff2" crossorigin />}
+    {lang === 'hi' && <link rel="preload" href={devBold} as="font" type="font/woff2" crossorigin />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <noscript><link rel="stylesheet" href="/noscript.css" /></noscript>
     <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />

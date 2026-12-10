@@ -9,10 +9,17 @@ const price = (p: { from: string; unit: string }) => `from ${p.from} ${p.unit}`;
 export const GET = () => {
   const body = `# ${site.name}
 
-> ${site.name} builds fast, mobile-first websites and sets up local search and Google Ads for businesses of every kind ${site.area}. Founders: ${site.founders.map((f) => f.name).join(' and ')}. We reply to every request within ${site.replyTime}.
+> ${site.name} builds fast, mobile-first websites and sets up local search and Google Ads for businesses of every kind ${site.area}. Founders: ${site.founders.map((f) => f.name).join(', ')}. We reply to every request within ${site.replyTime}.
 
 ## Facts
 - Services and starting prices, before GST: website design ${price(site.prices.website)}; local SEO ${price(site.prices.localSeo)}; Google Ads management ${price(site.prices.googleAds)} (flat fee, ad spend is paid to Google).
+- Website plans, one-time, starting prices before GST:
+${site.websitePlans.map((x) => `  - ${x.name}, from ${x.price}: ${x.en.join('; ')}.`).join('\n')}
+- Monthly plans, starting prices before GST:
+${site.marketingPlans.map((x) => `  - ${x.name}, from ${x.price} a month: ${x.en.join('; ')}.`).join('\n')}
+- Payment: ${site.paymentStages}
+- Delivery: most five-page sites take ${site.timeline} from the day we receive the content.
+- WhatsApp: ${site.whatsapp}
 - Who we serve: businesses of every kind ${site.area}, remotely: shops, services, startups, clinics and more.
 - Free website audit: send a website, get the top three fixes in priority order within ${site.replyTime}.
 - Ownership: ${site.ownership}
