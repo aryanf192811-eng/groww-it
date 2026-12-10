@@ -28,7 +28,7 @@ const serviceSchema = {
 ---
 <Base alt={`/hi/services/${slug}/`} title={`${s.title} | ${site.name}`} description={s.description} crumbs={[{ name: s.name, href: Astro.url.pathname }]} schema={[serviceSchema]}>
   <PageHero kicker="Service" title={s.h1} lede={s.lede} crumbs={crumbs} tone="sand">
-    <a class="btn" href={auditWa('en')}>{auditCta} <span aria-hidden="true">↗</span></a>
+    <a class="btn" href={auditWa('en', Astro.url.pathname)}>{auditCta} <span aria-hidden="true">↗</span></a>
     <span class="link-note">From <b>{s.price.from}</b> {s.price.unit}</span>
     <Fragment slot="art"><Illustration name={s.art} /></Fragment>
   </PageHero>

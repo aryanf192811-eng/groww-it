@@ -53,7 +53,7 @@ export const services = {
       { q: 'What makes a website mobile friendly?', a: 'Readable text without zooming, buttons large enough to tap, pages that open quickly on a normal connection, and a call or WhatsApp button that is easy to find.' },
       { q: 'Do you build pages in Hindi?', a: 'Yes. Hindi pages cost more because they add writing and checking, and we ask a native reader to review them before launch.' },
     ],
-    related: ['local-seo', 'pricing', 'clinics'],
+    related: ['local-seo', 'pricing', 'clinics', 'delhi', 'abroad'],
     searches: ['website design for small business', 'clinic website design', 'doctor website', 'dental clinic website', 'physiotherapy clinic website', 'salon website', 'coaching centre website', 'mobile friendly website', 'fast loading website', 'website with WhatsApp button', 'website with call button', 'website cost in India', 'website design price India', 'website redesign', 'website speed optimisation', 'website for local business', 'Hindi website', 'bilingual website Hindi English'],
   },
 
@@ -112,7 +112,7 @@ export const services = {
       { q: 'Do I need a website first?', a: 'It helps, because Google reads your site to understand what you do. If you have none, we suggest starting with the website.' },
       { q: 'Can you guarantee I will appear in the top three on Maps?', a: 'No, and be careful of anyone who does. We improve what we can control and report honestly.' },
     ],
-    related: ['website-design', 'google-ads', 'pricing'],
+    related: ['website-design', 'google-ads', 'pricing', 'notShowing'],
     searches: ['local SEO India', 'local SEO for clinics', 'local SEO for doctors', 'Google Business Profile setup', 'Google My Business', 'Google Maps listing', 'show on Google Maps', 'near me searches', 'clinic near me', 'doctor near me', 'dentist near me', 'business listing', 'NAP consistency', 'Google reviews', 'local citations', 'service area pages', 'Hindi local SEO'],
   },
 
@@ -182,4 +182,7 @@ export const relatedLinks = {
   'google-ads': { href: '/services/google-ads/', t: 'Google Ads', d: 'Ads you own' },
   pricing: { href: '/pricing/', t: 'Pricing', d: 'Starting prices and what changes them' },
   clinics: { href: '/industries/clinics/', t: 'For clinics', d: 'What a clinic site needs' },
+  delhi: { href: '/website-design-delhi/', t: 'Website design in Delhi', d: 'We meet in person' },
+  abroad: { href: '/website-design-from-india/', t: 'Outside India', d: 'Working remotely with us' },
+  notShowing: { href: '/guides/business-not-showing-on-google/', t: 'Not showing on Google?', d: 'What to check' },
 } as const;

@@ -1,4 +1,5 @@
 ---
+import { waHere } from '../config/ui';
 import Base from '../layouts/Base.astro';
 import AuditForm from '../components/AuditForm.astro';
 import StickyBar from '../components/StickyBar.astro';
@@ -60,14 +61,14 @@ const searches = ['website for small business', 'website for shop', 'startup web
       <div class="pill"><Icon name="search" />Websites &amp; local search for businesses {site.area}</div>
       <h1 id="hero-h">We build websites that turn <em>searches into calls.</em></h1>
       <p class="lead">For shops, services, startups, clinics and every local business that wants more people to find them, trust them and get in touch.</p>
-            <form class="auditbox" id="hero-form" action={site.whatsappHref} method="get" data-hero-form data-wa={auditWa('en')}>
+            <form class="auditbox" id="hero-form" action={site.whatsappHref} method="get" data-hero-form data-wa={auditWa('en', Astro.url.pathname)}>
         <label class="sr-only" for="hero-site">Your website, for example yourbusiness.com</label>
         <input id="hero-site" name="text" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="Your website, e.g. yourbusiness.com" />
         <button class="btn" type="submit">{auditCta} <span aria-hidden="true">↗</span></button>
       </form>
       <ul class="tagrow" aria-label="What we do">{site.taglineKeywords.map((k, i) => <li><Icon name={['phone', 'pin', 'growth'][i]} />{k}</li>)}</ul>
       <p class="subnote">No website yet? Send us your Google profile or message us.</p>
-      <a class="btn btn--wa btn--wa-hero" href={site.whatsappHref}><WaIcon />Message us on WhatsApp</a>
+      <a class="btn btn--wa btn--wa-hero" href={waHere(Astro.url.pathname)}><WaIcon />Message us on WhatsApp</a>
     </div>
 
     <div class="heroart"><HeroArt /></div>
@@ -118,7 +119,7 @@ const searches = ['website for small business', 'website for shop', 'startup web
       <div>
         <ul class="checklist">{checks.map((c) => <li class="check">{c}</li>)}</ul>
         <p class="band-get"><b>You get:</b> the top three fixes in priority order, from a person. We reply within {site.replyTime}.</p>
-        <a class="btn" href={auditWa('en')}>{auditCta} <span aria-hidden="true">↗</span></a>
+        <a class="btn" href={auditWa('en', Astro.url.pathname)}>{auditCta} <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>

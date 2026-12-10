@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site } from '../../config/site';
+
+const [basic, standard, plus, pro, premium] = site.websitePlans;
+const [growth] = site.marketingPlans;
+const choose = [
+  { p: basic, d: 'A single doctor or a new clinic that needs about five clear pages: who you are, what you treat, timings, directions and a contact form.' },
+  { p: standard, d: 'More services or doctors, about 8 to 10 pages, with Google Maps and payment links.' },
+  { p: plus, d: 'You also want to be found on Google: keyword work, technical SEO, schema, and your Google Business Profile set up and sent for verification.' },
+  { p: pro, d: 'You need logins, a dashboard or bookings that are stored and managed, which means a backend and database.' },
+  { p: premium, d: 'The system above, with full SEO and the Business Profile setup.' },
+];
+const changes = [
+  { t: 'Number of pages', d: 'Each service or doctor page takes writing and checking.' },
+  { t: 'How ready your content is', d: 'Having text and your own photos ready saves time. Starting from nothing takes longer.' },
+  { t: 'Booking', d: 'A call button or a request form is simple. Live slots, logins and records need a backend.' },
+  { t: 'Languages', d: 'A second language means more pages and a native reader to check them.' },
+  { t: 'Deadline', d: 'A very short deadline can change the price.' },
+];
+const extra = [
+  { t: 'Domain name', d: 'Billed to you at cost, paid to the registrar. The domain is yours.' },
+  { t: 'Hosting', d: 'Our sites run on fast static hosting. If a paid plan is needed, you pay the provider directly.' },
+  { t: 'GST', d: site.priceNote },
+  { t: 'Ongoing work', d: `Optional. Updates, backups and monthly SEO start from ${growth.price} a month.` },
+  { t: 'Advertising', d: 'If you run Google Ads, the ad budget is paid to Google and is separate from any fee.' },
+];
+const ask = [
+  'Will the domain, website and accounts be in my name?',
+  'Is the price one-time, and what do I pay every year after that?',
+  'Who writes the text, and who checks medical wording?',
+  'Will it load quickly and be easy to read on a basic phone?',
+  'What happens to the website if we stop working together?',
+  'Do you promise rankings or patient numbers? No one honestly can.',
+];
+const faqs = [
+  { q: 'How much does a basic clinic website cost?', a: `Our Basic plan starts from ${basic.price}, one-time, for about five pages. ${site.priceNote} This is our price, not a market average.` },
+  { q: 'Is there a monthly fee?', a: `Not for building the website. Domain renewal is paid to the registrar, and monthly care or SEO is optional, from ${growth.price} a month.` },
+  { q: 'When do I pay?', a: site.paymentStages },
+  { q: 'How long does it take?', a: `Most five-page sites take ${site.timeline} from the day we receive the content.` },
+];
+const article = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: 'Clinic website cost in India: what you pay for', inLanguage: 'en-IN',
+  dateModified: '2026-12-10', datePublished: '2026-12-10', author: { '@id': `${site.url}/#org` }, publisher: { '@id': `${site.url}/#org` },
+  mainEntityOfPage: `${site.url}/guides/clinic-website-cost/`,
+};
+---
+<Base
+  modified="2026-12-10"
+  title={`Clinic website cost in India: what you pay | ${site.name}`}
+  description={`Our clinic website prices start from ${basic.price}. See what each plan includes, what changes the price and the costs people forget.`}
+  crumbs={[{ name: 'Clinics', href: '/industries/clinics/' }, { name: 'Website cost', href: '/guides/clinic-website-cost/' }]}
+  schema={[article]}
+>
+  <PageHero kicker="Guide for clinics" title="Clinic website cost in India: what you pay for" lede={`Our clinic websites start from ${basic.price}, one-time. The right figure depends on how many pages you need, whether patients book online and whether you want help being found on Google.`} crumbs={[{ name: 'Clinics', href: '/industries/clinics/' }, { name: 'Website cost' }]} tone="sand" scene="pricing">
+    <a class="btn" href="/pricing/">See all plans <span aria-hidden="true">→</span></a>
+    <span class="link-note">Prices checked {site.reviewed}</span>
+  </PageHero>
+
+  <section class="wrap section" aria-labelledby="which-h">
+    <div class="sec-head"><h2 class="sec-title" id="which-h">Which plan suits which clinic</h2><p class="sec-lede">Starting prices, paid once. {site.priceNote}</p></div>
+    <ul class="cost-list">
+      {choose.map((c) => <li><b>{c.p.name}, from {c.p.price}</b><span>{c.d}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="section sand-section" aria-labelledby="change-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="change-h">What changes the price</h2></div>
+      <ul class="cost-list">{changes.map((c) => <li><b>{c.t}</b><span>{c.d}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="extra-h">
+    <div class="sec-head"><h2 class="sec-title" id="extra-h">Costs people forget</h2><p class="sec-lede">Ask about these before you compare two quotes.</p></div>
+    <ul class="cost-list">{extra.map((c) => <li><b>{c.t}</b><span>{c.d}</span></li>)}</ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="ask-h">
+    <div class="callout">
+      <h2 class="sec-title sec-title--sm" id="ask-h">Questions to ask any web designer</h2>
+      <ul class="ticks">{ask.map((q) => <li>{q}</li>)}</ul>
+    </div>
+  </section>
+
+  <Faq items={faqs} title="Cost questions" />
+
+  <section class="wrap section" aria-labelledby="rel-h">
+    <h2 class="sec-title" id="rel-h">Read next</h2>
+    <div class="related">
+      <a href="/industries/clinics/"><span>Clinic websites<small>What to include and what to leave out</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="/industries/clinics/delhi/"><span>Clinics in {site.meetCity}<small>We meet in person</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="/pricing/"><span>All prices<small>Website and monthly plans</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

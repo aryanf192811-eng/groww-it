@@ -1,4 +1,5 @@
 ---
+import { waHere } from '../config/ui';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
@@ -14,7 +15,7 @@ import { site } from '../config/site';
   <section class="wrap section" aria-labelledby="ways-h">
     <h2 class="sr-only" id="ways-h">Ways to reach us</h2>
     <div class="contact-grid">
-      <div class="contact-card contact-card--wa"><span class="card-icon"><Icon name="chat" /></span><h3>WhatsApp: the fastest way to reach us</h3><a href={site.whatsappHref}>{site.whatsapp}</a></div>
+      <div class="contact-card contact-card--wa"><span class="card-icon"><Icon name="chat" /></span><h3>WhatsApp: the fastest way to reach us</h3><a href={waHere(Astro.url.pathname)}>{site.whatsapp}</a></div>
       <div class="contact-card"><span class="card-icon"><Icon name="phone" /></span><h3>Call</h3><a href={site.phoneHref}>{site.phone}</a></div>
       <div class="contact-card"><span class="card-icon"><Icon name="mail" /></span><h3>Email</h3><a href={site.emailHref}>{site.email}</a></div>
       <div class="contact-card"><span class="card-icon"><Icon name="clock" /></span><h3>Hours</h3><p>{site.hours}</p></div>

@@ -137,3 +137,12 @@ test('header: no overlap or wrapped links at tablet and laptop widths', async ({
     }
   }
 });
+
+test('every WhatsApp link opens with a message that fits the page', async ({ page }) => {
+  for (const [path, want] of [['/', 'found your website'], ['/industries/clinics/dental/', 'dental clinic'], ['/pricing/', 'plans and prices'], ['/hi/services/local-seo/', 'लोकल SEO']]) {
+    await page.goto(path);
+    const hrefs = await page.locator('a[href*="wa.me"]').evaluateAll((as) => as.map((a) => decodeURIComponent((a as HTMLAnchorElement).href)));
+    expect(hrefs.filter((h) => !h.includes('?text=')), path).toEqual([]);
+    expect(hrefs.some((h) => h.includes(want)), `${path} should mention ${want}`).toBe(true);
+  }
+});

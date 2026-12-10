@@ -1,4 +1,5 @@
 ---
+import { waHere } from '../config/ui';
 import WaIcon from './WaIcon.astro';
 import Logo from './Logo.astro';
 import { site } from '../config/site';
@@ -20,6 +21,16 @@ const company = [
   { href: t.hrefs.contact, label: t.nav.contact },
 ];
 const replyT = lang === 'hi' ? site.replyTimeHi : site.replyTime;
+// English-only pages; without these links most of them have a single link pointing at them.
+const more = lang === 'hi' ? [] : [
+  { href: '/industries/clinics/hearing/', label: 'Hearing clinic websites' },
+  { href: '/industries/clinics/dental/', label: 'Dental clinic websites' },
+  { href: '/industries/clinics/physiotherapy/', label: 'Physiotherapy websites' },
+  { href: '/website-design-delhi/', label: `Website design in ${site.meetCity}` },
+  { href: '/website-design-from-india/', label: 'Clients outside India' },
+  { href: '/guides/clinic-website-cost/', label: 'Clinic website cost' },
+  { href: '/guides/business-not-showing-on-google/', label: 'Not showing on Google?' },
+];
 ---
 <footer class="footer">
   <div class="wrap">
@@ -40,18 +51,19 @@ const replyT = lang === 'hi' ? site.replyTimeHi : site.replyTime;
       <div class="foot-card">
         <h2>{t.footer.talk}</h2>
         <div class="footer-cta">
-          <a class="btn btn--wa-solid btn--wa-footer" href={site.whatsappHref}><WaIcon />{t.footer.chat}</a>
+          <a class="btn btn--wa-solid btn--wa-footer" href={waHere(Astro.url.pathname)}><WaIcon />{t.footer.chat}</a>
           <a class="btn btn--light btn--footer-book" href={t.hrefs.book}>{t.footer.book}</a>
         </div>
         <ul class="foot-contact">
           <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></g></svg><a href={site.phoneHref}>{site.phone}</a></li>
-          <li class="f-wa-line"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.500 7.200L4 20.500l1.400-4.700A8 8 0 1 1 21 12z"/></g></svg><a href={site.whatsappHref}>{t.footer.waLabel}: {site.whatsapp}</a></li>
+          <li class="f-wa-line"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.500 7.200L4 20.500l1.400-4.700A8 8 0 1 1 21 12z"/></g></svg><a href={waHere(Astro.url.pathname)}>{t.footer.waLabel}: {site.whatsapp}</a></li>
           <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.500 7.500 12 13l8.500-5.500"/></g></svg><a href={site.emailHref}>{site.email}</a></li>
           <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></svg><span>{lang === 'hi' ? site.hi.hours : site.hours}</span></li>
         </ul>
         <p class="foot-reply">{t.footer.reply(replyT)}</p>
       </div>
     </div>
+    {more.length > 0 && <nav class="foot-links" aria-label="More pages">{more.map((l) => <a href={l.href}>{l.label}</a>)}</nav>}
     <div class="foot-bar">
       <p>© {new Date().getFullYear()} {site.legalLine}.</p>
       <p class="foot-links">

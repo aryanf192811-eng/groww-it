@@ -20,6 +20,7 @@ export const site = {
   area: 'in India and abroad',
   areaLong: 'We work remotely with businesses in India and abroad.',
   firstClientCity: 'Delhi',
+  meetCity: 'Delhi', // where the founders meet clients in person
 
   phone,
   phoneHref: isNeeded(phone) ? phone : `tel:+${withCode(phone)}`,

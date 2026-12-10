@@ -1,5 +1,6 @@
 import { site } from '../config/site';
 import { services } from '../content/services';
+import { topicPages } from '../content/topic-pages';
 
 // A plain-text map of the site for AI assistants (the llms.txt convention). Built from the same config as the pages,
 // so prices and facts can never disagree with what visitors see.
@@ -33,6 +34,9 @@ ${site.marketingPlans.map((x) => `  - ${x.name}, from ${x.price} a month: ${x.en
 - [Local SEO](${u('/services/local-seo/')}): ${services['local-seo'].description}
 - [Google Ads](${u('/services/google-ads/')}): ${services['google-ads'].description}
 - [Clinics](${u('/industries/clinics/')}): What a clinic website needs, and a summary of the NMC advertising notice dated 6 October 2026.
+- [Clinic websites in ${site.meetCity}](${u('/industries/clinics/delhi/')}): Website design for ${site.meetCity} clinics; the founders meet clients in person there.
+- [Clinic website cost](${u('/guides/clinic-website-cost/')}): What each plan includes, what changes the price and the costs people forget.
+${topicPages.map((t) => `- [${t.h1}](${u(`/${t.slug}/`)}): ${t.description}`).join('\n')}
 - [Pricing](${u('/pricing/')}): Starting prices, other costs and payment terms.
 - [Book a call](${u('/book/')}): Request a call with a founder; the time is confirmed on WhatsApp.
 - [FAQ](${u('/faq/')}): Short answers on price, time, ownership, local SEO and Google Ads.

@@ -1,0 +1,80 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Icon from '../../../components/Icon.astro';
+import Faq from '../../../components/Faq.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { site, auditCta } from '../../../config/site';
+import { auditWa } from '../../../config/ui';
+
+const city = site.meetCity;
+const local = [
+  { icon: 'pin', t: 'Directions people can follow', d: 'Your map pin, the nearest metro station, a landmark, the floor and where to park, written the way you would say it on the phone.' },
+  { icon: 'language', t: 'English and Hindi', d: 'Pages in the language your patients are comfortable reading. A native reader checks the Hindi before launch.' },
+  { icon: 'phone', t: 'Call and WhatsApp first', d: 'Both buttons stay within a thumb’s reach, so nobody has to fill in a long form to reach you.' },
+  { icon: 'search', t: 'Pages that name your area', d: 'Your locality and services in plain words, because people often search with the name of their neighbourhood.' },
+  { icon: 'users', t: 'One profile, one set of facts', d: 'The same clinic name, address, phone and hours on your website and your Google Business Profile.' },
+  { icon: 'eye', t: 'Easy for older patients', d: 'Large readable text, strong contrast and big buttons, on a phone as well as a computer.' },
+];
+const steps = [
+  { t: 'We meet', d: `At your clinic in ${city}, or on a call. We listen to what patients ask you most.` },
+  { t: 'You share the facts', d: 'Doctors, services, timings, photos and the questions your front desk answers every day.' },
+  { t: 'We build and you check', d: `You review it on your own phone. Most five-page sites take ${site.timeline} from the day we receive the content.` },
+  { t: 'It goes live and is yours', d: site.ownership },
+];
+const faqs = [
+  { q: `Do you visit clinics in ${city}?`, a: `Yes. We meet clients in person in ${city}. We also work remotely, so nothing waits for a visit.` },
+  { q: 'What does a clinic website cost?', a: `Our website plans start from ${site.prices.website.from}, one-time. ${site.priceNote} The clinic website cost guide shows what each plan includes.` },
+  { q: 'Can you put my clinic on Google Maps?', a: 'We can set up your Google Business Profile and send it for verification, which is included in the Plus and Premium website plans. Google decides whether to verify it and where it appears, so no one can promise a position.' },
+  { q: 'Can you collect patient reviews for me?', a: 'No. We do not write, buy or ask for reviews on your behalf. Check your professional body’s rules before you ask a patient yourself.' },
+];
+const service = {
+  '@context': 'https://schema.org', '@type': 'Service', name: `Clinic website design in ${city}`, serviceType: 'Website design for clinics',
+  provider: { '@id': `${site.url}/#org` }, areaServed: { '@type': 'City', name: city },
+};
+---
+<Base
+  modified="2026-12-10"
+  title={`Clinic website design in ${city} | ${site.name}`}
+  description={`Websites for ${city} clinics with clear directions, call and WhatsApp buttons and Hindi pages if you want them. We meet in person.`}
+  crumbs={[{ name: 'Clinics', href: '/industries/clinics/' }, { name: city, href: '/industries/clinics/delhi/' }]}
+  schema={[service]}
+>
+  <PageHero kicker={`For clinics in ${city}`} title={`Clinic website design in ${city}`} lede="A website that helps a patient nearby find you, trust what they read and get in touch in one tap. We can sit down with you at your clinic to plan it." crumbs={[{ name: 'Clinics', href: '/industries/clinics/' }, { name: city }]} tone="sand" scene="clinics">
+    <a class="btn" href={auditWa('en', Astro.url.pathname)}>{auditCta} <span aria-hidden="true">↗</span></a>
+    <span class="link-note">From <b>{site.prices.website.from}</b> {site.prices.website.unit}</span>
+  </PageHero>
+
+  <section class="wrap section" aria-labelledby="local-h">
+    <div class="sec-head"><h2 class="sec-title" id="local-h">What a {city} patient needs from your site</h2><p class="sec-lede">Most people check on a phone, often on the way.</p></div>
+    <ul class="cards cards--3 rail" tabindex="0">
+      {local.map((x) => <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="section sand-section" aria-labelledby="steps-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="steps-h">How we work with you</h2></div>
+      <ol class="cost-list">{steps.map((s) => <li><b>{s.t}</b><span>{s.d}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="rules-h">
+    <div class="callout">
+      <h2 class="sec-title sec-title--sm" id="rules-h">What we leave off a clinic website</h2>
+      <p>No before-and-after photos, no testimonials we arrange and no claims that one clinic is better than the rest. National medical advertising rules prohibit these for registered medical practitioners and hospitals. <a class="link" href="/industries/clinics/#advertising-rules">Read the summary of the rules</a>.</p>
+    </div>
+  </section>
+
+  <Faq items={faqs} title={`Questions from ${city} clinics`} />
+
+  <section class="wrap section" aria-labelledby="rel-h">
+    <h2 class="sec-title" id="rel-h">Read next</h2>
+    <div class="related">
+      <a href="/guides/clinic-website-cost/"><span>Clinic website cost<small>What each plan includes</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="/work/soundrich-hearing/"><span>A hearing clinic redesign<small>Our work for Soundrich Hearing</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="/services/local-seo/"><span>Local SEO<small>Google Business Profile and local pages</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

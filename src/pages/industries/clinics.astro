@@ -46,7 +46,7 @@ const faqs = [
   crumbs={[{ name: 'Clinics', href: '/industries/clinics/' }]}
 >
   <PageHero kicker="For clinics" title="Clinic websites that patients can use and that take advertising rules seriously" lede="People looking for a doctor are often worried, in a hurry or on a small phone. Your site should make the next step easy and say nothing it should not." crumbs={[{ name: 'Clinics' }]} tone="sand" scene="clinics">
-    <a class="btn" href={auditWa('en')}>{auditCta} <span aria-hidden="true">↗</span></a>
+    <a class="btn" href={auditWa('en', Astro.url.pathname)}>{auditCta} <span aria-hidden="true">↗</span></a>
     <span class="link-note">From <b>{site.prices.website.from}</b> {site.prices.website.unit}</span>
   </PageHero>
 
@@ -92,6 +92,11 @@ const faqs = [
   <section class="wrap section" aria-labelledby="rel-h">
     <h2 class="sec-title" id="rel-h">See it in practice</h2>
     <div class="related">
+      <a href="/industries/clinics/hearing/"><span>Hearing clinics<small>Prices, self-check and centres</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="/industries/clinics/dental/"><span>Dental clinics<small>Treatments, hours and booking</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="/industries/clinics/physiotherapy/"><span>Physiotherapy clinics<small>Pages by problem</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="/industries/clinics/delhi/"><span>Clinics in {site.meetCity}<small>We meet in person</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      <a href="/guides/clinic-website-cost/"><span>Clinic website cost<small>What each plan includes</small></span><span class="arrow" aria-hidden="true">↗</span></a>
       <a href="/work/"><span>Our work<small>Soundrich Hearing and more, told as stories</small></span><span class="arrow" aria-hidden="true">↗</span></a>
       <a href={relatedLinks['website-design'].href}><span>{relatedLinks['website-design'].t}<small>{relatedLinks['website-design'].d}</small></span><span class="arrow" aria-hidden="true">↗</span></a>
       <a href={relatedLinks.pricing.href}><span>{relatedLinks.pricing.t}<small>{relatedLinks.pricing.d}</small></span><span class="arrow" aria-hidden="true">↗</span></a>

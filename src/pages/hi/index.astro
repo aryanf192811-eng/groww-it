@@ -1,4 +1,5 @@
 ---
+import { waHere } from '../../config/ui';
 import Base from '../../layouts/Base.astro';
 import AuditForm from '../../components/AuditForm.astro';
 import StickyBar from '../../components/StickyBar.astro';
@@ -45,14 +46,14 @@ const searches = ['दुकान की वेबसाइट', 'स्टा�
       <div class="pill"><Icon name="search" />भारत और विदेश के व्यवसायों के लिए वेबसाइट और लोकल सर्च</div>
       <h1 id="hero-h">हम ऐसी वेबसाइट बनाते हैं जो <em>सर्च को कॉल में बदलें।</em></h1>
       <p class="lead">दुकान, सेवा, स्टार्टअप, क्लिनिक और हर स्थानीय व्यवसाय के लिए जो चाहता है कि ज़्यादा लोग उन्हें खोजें, उन पर भरोसा करें और संपर्क करें।</p>
-      <form class="auditbox" id="hero-form" action={site.whatsappHref} method="get" data-hero-form data-wa={auditWa('hi')}>
+      <form class="auditbox" id="hero-form" action={site.whatsappHref} method="get" data-hero-form data-wa={auditWa('hi', Astro.url.pathname)}>
         <label class="sr-only" for="hero-site">आपकी वेबसाइट, जैसे yourbusiness.com</label>
         <input id="hero-site" name="text" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="आपकी वेबसाइट, जैसे yourbusiness.com" />
         <button class="btn" type="submit">मुफ़्त वेबसाइट ऑडिट पाएँ <span aria-hidden="true">↗</span></button>
       </form>
       <ul class="tagrow" aria-label="हम क्या करते हैं">{['वेबसाइट', 'लोकल सर्च', 'व्यवसाय की बढ़त'].map((k, i) => <li><Icon name={['phone', 'pin', 'growth'][i]} />{k}</li>)}</ul>
       <p class="subnote">अभी वेबसाइट नहीं है? हमें अपनी Google प्रोफ़ाइल भेजिए या संदेश कीजिए।</p>
-      <a class="btn btn--wa btn--wa-hero" href={site.whatsappHref}><WaIcon />WhatsApp पर संदेश भेजें</a>
+      <a class="btn btn--wa btn--wa-hero" href={waHere(Astro.url.pathname)}><WaIcon />WhatsApp पर संदेश भेजें</a>
     </div>
     <div class="heroart"><HeroArt /></div>
   </section>
@@ -102,7 +103,7 @@ const searches = ['दुकान की वेबसाइट', 'स्टा�
       <div>
         <ul class="checklist">{checks.map((c) => <li class="check">{c}</li>)}</ul>
         <p class="band-get"><b>आपको मिलता है:</b> प्राथमिकता के क्रम में सबसे ज़रूरी तीन सुधार, किसी इंसान से। हम {site.replyTimeHi} के भीतर जवाब देते हैं।</p>
-        <a class="btn" href={auditWa('hi')}>मुफ़्त वेबसाइट ऑडिट पाएँ <span aria-hidden="true">↗</span></a>
+        <a class="btn" href={auditWa('hi', Astro.url.pathname)}>मुफ़्त वेबसाइट ऑडिट पाएँ <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>

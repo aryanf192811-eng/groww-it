@@ -1,4 +1,5 @@
 ---
+import { waHere } from '../../config/ui';
 import { auditWa } from '../../config/ui';
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
@@ -138,7 +139,7 @@ const hasPhones = !!p.phones?.length && phoneShots.length === 0;
       <div>
         <h2 class="sec-title" id="fit-h">Need something like this?</h2>
         <p class="sec-lede">We build {p.category.toLowerCase()} for businesses {site.area}. If you are looking for any of these, we have already done something close.</p>
-        <p class="fit-actions"><a class="btn" href={auditWa('en')}>Start with a free audit <span aria-hidden="true">↗</span></a> <a class="btn btn--wa" href={site.whatsappHref}>Message us on WhatsApp</a></p>
+        <p class="fit-actions"><a class="btn" href={auditWa('en', Astro.url.pathname)}>Start with a free audit <span aria-hidden="true">↗</span></a> <a class="btn btn--wa" href={waHere(Astro.url.pathname)}>Message us on WhatsApp</a></p>
       </div>
       <ul class="fit-tags" aria-label="Related services">{p.keywords.map((k) => <li>{k}</li>)}</ul>
     </div>

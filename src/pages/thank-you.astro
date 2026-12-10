@@ -1,4 +1,5 @@
 ---
+import { waHere } from '../config/ui';
 import Base from '../layouts/Base.astro';
 import { site } from '../config/site';
 ---
@@ -11,6 +12,6 @@ import { site } from '../config/site';
       <li><span>We reply on WhatsApp within {site.replyTime}: with the top three fixes for an audit, or to confirm the time for a call.</span></li>
       <li><span>If you want help with any of them, we send a fixed price in writing. If not, the fixes are yours to use.</span></li>
     </ol>
-    <p class="page-hero-actions"><a class="btn" href="/">Back to the homepage</a><a class="link" href={site.whatsappHref}>Message us on WhatsApp</a></p>
+    <p class="page-hero-actions"><a class="btn" href="/">Back to the homepage</a><a class="link" href={waHere(Astro.url.pathname)}>Message us on WhatsApp</a></p>
   </section>
 </Base>

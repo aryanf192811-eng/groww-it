@@ -22,7 +22,7 @@ const hi = lang === 'hi';
       <p class="lead">{p.lede}</p>
       <p class="lp-price"><b>{p.price.from}</b> {hi ? 'से' : 'from'} <small>{hi ? p.priceLabel : `${p.priceLabel}. ${site.priceNote}`}</small></p>
       <div class="lp-actions">
-        <a class="btn btn--wa" href={auditWa(p.lang)}><WaIcon />{p.cta}</a>
+        <a class="btn btn--wa" href={auditWa(p.lang, Astro.url.pathname)}><WaIcon />{p.cta}</a>
         <a class="btn btn--ghost" href="#audit">{hi ? 'या फ़ॉर्म भरें' : 'Or fill the form'}</a>
       </div>
     </div>

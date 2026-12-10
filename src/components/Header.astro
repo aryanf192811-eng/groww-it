@@ -1,4 +1,5 @@
 ---
+import { waHere } from '../config/ui';
 import Logo from './Logo.astro';
 import WaIcon from './WaIcon.astro';
 import { site } from '../config/site';
@@ -7,7 +8,7 @@ const { focus = false, alt: altIn } = Astro.props;
 const lang = langOf(Astro.url.pathname);
 const alt = altIn ?? (lang === 'hi' ? '/' : '/hi/'); // pages with no translation lead to the other language's home
 const t = ui(lang);
-const auditHref = auditWa(lang);
+const auditHref = auditWa(lang, Astro.url.pathname);
 const links = [
   { href: home(lang), label: t.nav.home },
   { href: t.hrefs.services, label: t.nav.services },
@@ -34,7 +35,7 @@ const links = [
     </button>
     <nav id="site-nav" class="nav-links" aria-label="Main">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
-      <a class="btn btn--sm btn--wa-outline" href={site.whatsappHref}><WaIcon />{t.nav.whatsapp}</a>
+      <a class="btn btn--sm btn--wa-outline" href={waHere(Astro.url.pathname)}><WaIcon />{t.nav.whatsapp}</a>
       <a class="lang-switch" href={alt} hreflang={lang === 'hi' ? 'en-IN' : 'hi-IN'} lang={lang === 'hi' ? 'en' : 'hi'} aria-label={t.nav.otherLabel}>{t.nav.other}</a>
       <a class="btn btn--sm" href={auditHref}>{t.audit} <span aria-hidden="true">↗</span></a>
     </nav>

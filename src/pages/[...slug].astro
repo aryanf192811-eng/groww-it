@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, auditCta } from '../config/site';
+import { auditWa } from '../config/ui';
+import { topicPages, type TopicPage } from '../content/topic-pages';
+
+export const getStaticPaths = () => topicPages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+const { page: p } = Astro.props as { page: TopicPage };
+const url = `${site.url}/${p.slug}/`;
+const date = '2026-12-10';
+const schema = p.kind === 'Article'
+  ? { '@type': 'Article', headline: p.h1, inLanguage: 'en-IN', datePublished: date, dateModified: date, author: { '@id': `${site.url}/#org` }, publisher: { '@id': `${site.url}/#org` }, mainEntityOfPage: url }
+  : { '@type': 'Service', name: p.h1, serviceType: 'Website design', url, provider: { '@id': `${site.url}/#org` } };
+const external = p.link?.href.startsWith('http');
+---
+<Base modified={date} title={`${p.h1} | ${site.name}`} description={p.description} crumbs={p.crumbs} schema={[{ '@context': 'https://schema.org', ...schema }]}>
+  <PageHero kicker={p.kicker} title={p.h1} lede={p.lede} crumbs={p.crumbs.map((c, i) => (i === p.crumbs.length - 1 ? { name: c.name } : c))} tone="sand" scene={p.scene}>
+    <a class="btn" href={auditWa('en', Astro.url.pathname)}>{auditCta} <span aria-hidden="true">↗</span></a>
+    <span class="link-note">From <b>{site.prices.website.from}</b> {site.prices.website.unit}</span>
+  </PageHero>
+
+  <section class="wrap section" aria-labelledby="cards-h">
+    <div class="sec-head"><h2 class="sec-title" id="cards-h">{p.cardsTitle}</h2></div>
+    <ul class="cards cards--3 rail" tabindex="0">
+      {p.cards.map((x) => <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="section sand-section" aria-labelledby="list-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="list-h">{p.listTitle}</h2></div>
+      <ul class="cost-list">{p.list.map((x) => <li><b>{x.t}</b><span>{x.d}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="note-h">
+    <div class="callout">
+      <h2 class="sec-title sec-title--sm" id="note-h">{p.noteTitle}</h2>
+      <p>{p.note}</p>
+      {p.link && <p><a class="link" href={p.link.href} rel={external ? 'noopener' : undefined}>{p.link.text}</a></p>}
+    </div>
+  </section>
+
+  <Faq items={p.faqs} title="Common questions" />
+
+  <section class="wrap section" aria-labelledby="rel-h">
+    <h2 class="sec-title" id="rel-h">Read next</h2>
+    <div class="related">
+      {p.related.map((r) => <a href={r.href}><span>{r.t}<small>{r.d}</small></span><span class="arrow" aria-hidden="true">↗</span></a>)}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

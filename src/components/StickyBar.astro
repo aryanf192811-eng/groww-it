@@ -1,10 +1,11 @@
 ---
+import { waHere } from '../config/ui';
 import WaIcon from './WaIcon.astro';
 import { site } from '../config/site';
 import { langOf, ui } from '../config/ui';
 const t = ui(langOf(Astro.url.pathname));
 ---
 <aside class="sticky-bar" data-sticky aria-label={t.sticky.label}>
-  <a class="btn btn--sm btn--wa" href={site.whatsappHref}><WaIcon />{t.footer.waLabel}</a>
+  <a class="btn btn--sm btn--wa" href={waHere(Astro.url.pathname)}><WaIcon />{t.footer.waLabel}</a>
   <a class="btn btn--sm btn--book" href={t.hrefs.book}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.500 10h17M8.500 14.500l2.200 2.200 4.300-4.400"/></g></svg>{t.footer.book}</a>
 </aside>

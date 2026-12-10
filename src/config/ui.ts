@@ -74,5 +74,40 @@ const hi: typeof en = {
 
 export const ui = (l: Lang) => (l === 'hi' ? hi : en);
 
-/** WhatsApp link that opens with the audit request already typed. */
-export const auditWa = (lang: Lang, extra = '') => site.waLink(ui(lang).waText + extra);
+// What a visitor is likely asking about, by page: [path pattern, English, Hindi]. First match wins.
+const topics: [RegExp, string, string][] = [
+  [/clinics\/delhi\//, 'a website for my clinic in Delhi', 'दिल्ली में मेरे क्लिनिक की वेबसाइट'],
+  [/clinics\/hearing\//, 'a website for my hearing clinic', 'मेरे हियरिंग क्लिनिक की वेबसाइट'],
+  [/clinics\/dental\//, 'a website for my dental clinic', 'मेरे डेंटल क्लिनिक की वेबसाइट'],
+  [/clinics\/physiotherapy\//, 'a website for my physiotherapy clinic', 'मेरे फ़िज़ियोथेरेपी क्लिनिक की वेबसाइट'],
+  [/clinic-website-cost/, 'the cost of a clinic website', 'क्लिनिक वेबसाइट की कीमत'],
+  [/not-showing-on-google/, 'my business not showing on Google', 'Google पर मेरा व्यवसाय न दिखने'],
+  [/website-design-delhi/, 'a website for my business in Delhi', 'दिल्ली में मेरे व्यवसाय की वेबसाइट'],
+  [/website-design-from-india/, 'a website for my business outside India', 'भारत के बाहर मेरे व्यवसाय की वेबसाइट'],
+  [/industries\/clinics\//, 'a website for my clinic', 'मेरे क्लिनिक की वेबसाइट'],
+  [/services\/website-design\//, 'website design', 'वेबसाइट डिज़ाइन'],
+  [/services\/local-seo\//, 'local SEO and my Google Business Profile', 'लोकल SEO और मेरी Google Business Profile'],
+  [/services\/google-ads\//, 'Google Ads', 'Google Ads'],
+  [/\/pricing\//, 'your plans and prices', 'आपके प्लान और कीमतें'],
+  [/work\/soundrich-hearing\//, 'a clinic website like the Soundrich Hearing one', 'Soundrich Hearing जैसी क्लिनिक वेबसाइट'],
+  [/\/work\/./, 'building something like the project on this page', 'इस पेज जैसा प्रोजेक्ट बनवाने'],
+  [/\/work\//, 'a project like the ones on your work page', 'आपके काम जैसा प्रोजेक्ट'],
+  [/\/book\//, 'booking a call', 'कॉल बुक करने'],
+  [/privacy-policy/, 'your privacy policy', 'आपकी प्राइवेसी पॉलिसी'],
+  [/\/terms\//, 'your terms', 'आपकी शर्तें'],
+];
+const topicOf = (path: string, lang: Lang) => topics.find(([re]) => re.test(path))?.[lang === 'hi' ? 2 : 1];
+
+/** WhatsApp link whose first message matches the page, and the FAQ card, it was tapped on. */
+export const waHere = (path: string, spot?: 'faq') => {
+  const lang = langOf(path), topic = topicOf(path, lang);
+  if (path.includes('thank-you')) return site.waLink('Hi, I have just sent a request on your website.');
+  if (lang === 'hi') return site.waLink(spot === 'faq' ? `नमस्ते, ${topic ? `${topic} के बारे में ` : ''}मेरा एक सवाल है।` : topic ? `नमस्ते, मुझे ${topic} के बारे में बात करनी है।` : 'नमस्ते, मैंने आपकी वेबसाइट देखी। मुझे अपने व्यवसाय के बारे में बात करनी है।');
+  return site.waLink(spot === 'faq' ? `Hi, I have a question${topic ? ` about ${topic}` : ''}.` : topic ? `Hi, I would like to talk about ${topic}.` : 'Hi, I found your website and would like to talk about my business.');
+};
+
+/** WhatsApp link that opens with the audit request already typed, naming the page's topic. */
+export const auditWa = (lang: Lang, path = '') => {
+  const topic = topicOf(path, lang);
+  return site.waLink(ui(lang).waText + (topic ? `\n${lang === 'hi' ? 'विषय' : 'About'}: ${topic}` : ''));
+};
