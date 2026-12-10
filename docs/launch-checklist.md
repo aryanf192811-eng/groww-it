@@ -63,7 +63,7 @@ Already built in: sitemap (`/sitemap-index.xml`), `robots.txt` (search and AI cr
 1. **Google Search Console:** add `groww-it.com` as a Domain property (DNS TXT record in Cloudflare), submit `https://groww-it.com/sitemap-index.xml`, and request indexing for the home page.
 2. **Bing Webmaster Tools:** import from Search Console. Bing feeds several AI assistants.
 3. **IndexNow (optional, instant Bing/Yandex pings):** I can add the key file when you want it.
-4. **Google Business Profile for Groww-It:** free. Choose "service-area business" if you do not want to show an address.
+4. **Google Business Profile for Groww-It:** only if the founders meet clients in person (service-area business, address hidden). Google excludes online-only businesses: https://support.google.com/business/answer/13763036
 5. **Rich Results Test and Schema validator** on `/`, `/pricing/` and one service page.
 6. **PageSpeed Insights** on the live URL: lab scores are in the test report, real-user data appears only after traffic.
 7. **Links and mentions, honestly earned:** both founders' portfolio sites link to us, the Soundrich site links to its case study once launched, and the official social profiles are added to `social` (they become `sameAs` in the data automatically).

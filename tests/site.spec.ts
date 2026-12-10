@@ -150,7 +150,7 @@ test('analytics: nothing loads before consent, and only after "yes"', async ({ p
   await page.route('**/*', async (r) => {
     const u = r.request().url();
     if (u.includes('googletagmanager.com')) { gtm.push(u); return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }); }
-    if (r.request().resourceType() === 'document') { const res = await r.fetch(); return r.fulfill({ response: res, body: (await res.text()).replace(/content="\[\[NEEDED: Google Analytics[^"]*"/, 'content="G-TEST123456"') }); }
+    if (r.request().resourceType() === 'document') { const res = await r.fetch(); return r.fulfill({ response: res, body: (await res.text()).replace(/(<meta name="ga4-id" content)(="[^"]*")?/, '$1="G-TEST123456"') }); }
     return r.continue();
   });
   await page.goto('/');

@@ -84,7 +84,7 @@ const faqs = [
       <p>Read the notice yourself: <a class="link" href="https://nmc.org.in/whats-new/download/1874" rel="noopener">NMC Public Notice, 6 October 2026 (PDF)</a>. We do not certify that any website complies, and rules can change.</p>
       <p>The notice covers registered medical practitioners and hospitals. Audiologists, dentists and other professionals may fall under a different council. Check with yours.</p>
     </div>
-    <p class="reviewed">{site.legalReview}</p>
+    {site.legalReview && <p class="reviewed">{site.legalReview}</p>}
   </section>
 
   <Faq items={faqs} title="Questions from clinics" />

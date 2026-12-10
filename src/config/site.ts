@@ -4,9 +4,9 @@
 export const needed = (what: string) => `[[NEEDED: ${what}]]`;
 export const isNeeded = (v: string) => v.startsWith('[[NEEDED');
 
-const phone = needed('business phone number');
 const whatsapp = '+91 93523 98437';
-const email = needed('public business email');
+const phone = whatsapp; // calls and WhatsApp use the same number
+const email = 'info@groww-it.com';
 
 const digits = (s: string) => s.replace(/\D/g, '');
 const withCode = (s: string) => (digits(s).length === 10 ? `91${digits(s)}` : digits(s));
@@ -91,13 +91,13 @@ export const site = {
   paymentStages: 'For one-time work you pay 50% before we start and 50% after the work is done. Monthly plans are paid month by month, with the first month in advance.',
   ownership: 'Yes. Once you have paid for the work, the website, domain, content and accounts are yours.',
   reviewed: '10 December 2026', // shown as "Last reviewed" on pricing, clinics and the case study
-  legalReview: needed('lawyer review of this page before launch'),
+  legalReview: '', // after a lawyer reviews the legal and clinics pages: 'Reviewed by a lawyer on <date>.'
   legalUpdated: '10 December 2026', // shown on the privacy policy and terms; change it whenever either page changes
-  grievanceOfficer: needed('name of the founder who handles privacy and complaint requests'),
-  jurisdiction: needed('city whose courts will hear disputes, for example the founders’ home city'),
+  grievanceOfficer: 'Ganpati Kumar',
+  jurisdiction: 'Delhi',
   permission: 'Shown with the clinic’s permission.',
 
-  ga4: needed('Google Analytics 4 measurement ID (G-XXXXXXXXXX)'),
+  ga4: '', // 'G-XXXXXXXXXX' once a GA4 property exists; no analytics or consent banner until then
 
   social: [{ label: 'Instagram', url: 'https://www.instagram.com/groww.it/' }] as { label: string; url: string }[],
   // Founder facts come from each person's own public portfolio and profiles. LinkedIn links are the ones those portfolios publish.

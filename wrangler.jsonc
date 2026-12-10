@@ -1,6 +1,12 @@
 {
   "name": "groww-it",
   "main": "worker/index.ts",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "groww-it.com", "custom_domain": true },
+    { "pattern": "www.groww-it.com", "custom_domain": true }
+  ],
   "compatibility_date": "2026-12-08",
   "assets": {
     "directory": "./dist",

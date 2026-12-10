@@ -145,3 +145,9 @@ All phases are built: 14 pages, Worker, SEO files, tests. Nothing is deployed.
 - Preview redeployed from commit 53f24a6 (version 6671ec7e). Live Lighthouse on the preview: 99 / 100 / 100 / SEO 69. The SEO 69 is only the preview's `noindex` header (`is-crawlable`); the production build will not have it.
 
 - **Turnstile** is live on the audit and booking forms (widget "Groww-It forms", Worker secret `TURNSTILE_SECRET`, CSP allows challenges.cloudflare.com, privacy policy updated). Preview redeployed from this commit (version e3ab2887). The forms need JavaScript now; WhatsApp is the no-JS route. If you add a new domain, add it to the widget's hostnames in the Cloudflare dashboard.
+
+## 10 December: live on groww-it.com
+- Production deploy on `groww-it.com` and `www.groww-it.com`; `workers_dev` and preview URLs are off. No noindex header (never commit one).
+- Business address `info@groww-it.com` (Cloudflare Email Routing to a founder's inbox); form notifications are sent from it.
+- Leads sheet: Worker writes `Requests!A:G`; `google/leads.gs` adds follow-up columns, dashboard, WhatsApp-lead menu and a 9 am summary (paste into the sheet, run `setup` once).
+- Open: one real form submission to prove sheet and email; GA4 ID into `site.ga4`; Search Console and Bing; "Always Use HTTPS" in Cloudflare; lawyer review; native Hindi check. Google Business Profile only if founders meet clients in person.
