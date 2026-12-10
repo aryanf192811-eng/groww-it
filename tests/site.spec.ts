@@ -163,6 +163,7 @@ test('analytics: nothing loads before consent, and only after "yes"', async ({ p
   await expect(page.locator('[data-consent]')).toBeHidden(); // choice remembered
 });
 test('analytics: without a measurement ID there is no banner and no script', async ({ page }) => {
+  await page.route('**/', async (r) => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace(/(<meta name="ga4-id" content)(="[^"]*")?/, '$1=""') }); });
   await page.goto('/');
   await expect(page.locator('[data-consent]')).toBeHidden();
 });

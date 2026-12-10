@@ -25,8 +25,8 @@ const links = [
     {focus ? (
       <nav class="nav-links nav-links--focus" aria-label="Main"><a href={t.hrefs.contact}>{t.nav.contact}</a></nav>
     ) : (<>
-    <a class="lang-ic" href={alt} hreflang={lang === 'hi' ? 'en-IN' : 'hi-IN'} lang={lang === 'hi' ? 'en' : 'hi'} aria-label={t.nav.otherLabel} title={t.nav.otherLabel}>
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.600 3.900 5.600 3.900 9S14.600 18.400 12 21c-2.600-2.600-3.900-5.600-3.900-9S9.400 5.600 12 3z"/></g></svg>
+    <a class="lang-ic" href={alt} hreflang={lang === 'hi' ? 'en-IN' : 'hi-IN'} lang={lang === 'hi' ? 'en' : 'hi'} aria-label={`EN/हि: ${t.nav.otherLabel}`} title={t.nav.otherLabel}>
+      <svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" focusable="false"><text x="20" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">EN/हि</text></svg>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={t.nav.menu} data-menu>
       <svg class="ic-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>

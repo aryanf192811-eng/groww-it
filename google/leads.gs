@@ -43,6 +43,7 @@ function formatLeads() {
   sh.getRange(2, 5, rows).setWrap(true);
 
   var all = sh.getRange(2, 1, rows, HEAD.length);
+  all.setFontWeight('normal'); // a row appended right under the header copies its bold
   var rule = function (formula, colour) {
     return SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied(formula).setBackground(colour).setRanges([all]).build();
   };

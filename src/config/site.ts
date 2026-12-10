@@ -97,7 +97,7 @@ export const site = {
   jurisdiction: 'Delhi',
   permission: 'Shown with the clinic’s permission.',
 
-  ga4: '', // 'G-XXXXXXXXXX' once a GA4 property exists; no analytics or consent banner until then
+  ga4: 'G-KZ11Y2S9E7', // property under info@; loads only after the visitor accepts
 
   social: [{ label: 'Instagram', url: 'https://www.instagram.com/groww.it/' }] as { label: string; url: string }[],
   // Founder facts come from each person's own public portfolio and profiles. LinkedIn links are the ones those portfolios publish.

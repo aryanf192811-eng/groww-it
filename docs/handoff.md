@@ -150,4 +150,7 @@ All phases are built: 14 pages, Worker, SEO files, tests. Nothing is deployed.
 - Production deploy on `groww-it.com` and `www.groww-it.com`; `workers_dev` and preview URLs are off. No noindex header (never commit one).
 - Business address `info@groww-it.com` (Cloudflare Email Routing to a founder's inbox); form notifications are sent from it.
 - Leads sheet: Worker writes `Requests!A:G`; `google/leads.gs` adds follow-up columns, dashboard, WhatsApp-lead menu and a 9 am summary (paste into the sheet, run `setup` once).
-- Open: one real form submission to prove sheet and email; GA4 ID into `site.ga4`; Search Console and Bing; "Always Use HTTPS" in Cloudflare; lawyer review; native Hindi check. Google Business Profile only if founders meet clients in person.
+- Done: live form writes to the sheet; "Always Use HTTPS" on; Search Console domain property verified (keep the TXT record) and sitemap submitted; GA4 (consent-gated, 2-month retention, signals and enhanced measurement off).
+- Cloudflare Real User Measurements is disabled for the zone: its injected beacon breaks the CSP and Best Practices score. Leave it off.
+- Accounts: Cloudflare is on the founder's own login; Google (sheet, script, Cloud project `groww-it-forms-0805e4`, Search Console, Analytics) is on `info@`.
+- Open: Bing Webmaster; Google Ads (no campaign or card yet); lawyer review; native Hindi check. Google Business Profile only if founders meet clients in person.
