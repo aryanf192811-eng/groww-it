@@ -19,7 +19,9 @@ ${site.websitePlans.map((x) => `  - ${x.name}, from ${x.price}: ${x.en.join('; '
 ${site.marketingPlans.map((x) => `  - ${x.name}, from ${x.price} a month: ${x.en.join('; ')}.`).join('\n')}
 - Payment: ${site.paymentStages}
 - Delivery: most five-page sites take ${site.timeline} from the day we receive the content.
-- WhatsApp: ${site.whatsapp}
+- WhatsApp and phone: ${site.whatsapp}
+- Email: ${site.email}
+- Profiles: ${site.social.map((s) => `[${s.label}](${s.url})`).join(', ')}
 - Who we serve: businesses of every kind ${site.area}, remotely: shops, services, startups, clinics and more.
 - Free website audit: send a website, get the top three fixes in priority order within ${site.replyTime}.
 - Ownership: ${site.ownership}
