@@ -8,7 +8,7 @@ const font = `data:font/woff2;base64,${readFileSync('node_modules/@fontsource-va
 const dev = (w) => `data:font/woff2;base64,${readFileSync(`node_modules/@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-${w}-normal.woff2`).toString('base64')}`;
 const MARK = readFileSync('public/logo/mark.svg', 'utf8');
 const pages = [];
-const walk = (dir, rel = '') => { for (const n of readdirSync(dir)) { const p = join(dir, n); if (statSync(p).isDirectory()) { if (n !== '_astro') walk(p, `${rel}/${n}`); } else if (n === 'index.html') pages.push({ slug: rel.slice(1).replace(/\//g, '-') || 'home', file: p, rel }); } };
+const walk = (dir, rel = '') => { for (const n of readdirSync(dir)) { const p = join(dir, n); if (statSync(p).isDirectory()) { if (n !== '_astro' && n !== 'usd' && n !== 'preview-home') walk(p, `${rel}/${n}`); } else if (n === 'index.html') pages.push({ slug: rel.slice(1).replace(/\//g, '-') || 'home', file: p, rel }); } };
 walk('dist');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const html = (kicker, title) => `<!doctype html><meta charset=utf-8><style>

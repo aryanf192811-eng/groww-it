@@ -1,10 +1,10 @@
 // Search topic pages, rendered by src/pages/[...slug].astro. Each answers one need and says only what we can back up.
-import { site } from '../config/site';
+import { site, abroad, entry } from '../config/site';
 
-const [basic, standard, plus, pro] = site.websitePlans;
-const [growth] = site.marketingPlans;
+const [starter, business, businessSeo, store, , app] = site.websitePlans;
+const [care] = site.marketingPlans;
 const city = site.meetCity;
-const from = `Our website plans start from ${basic.price}, one-time. ${site.priceNote}`;
+const from = `Our website plans start from ${entry.price}, one-time. ${site.priceNote}`;
 const delivery = `Most five-page sites take ${site.timeline} from the day we receive the content.`;
 const councils = 'The National Medical Commission’s advertising notice covers registered medical practitioners and hospitals. Other professions may fall under a different council with its own rules, so check with yours. We write to the stricter standard: no before-and-after photos, no testimonials we arrange and no claims of being better than other clinics.';
 
@@ -76,13 +76,13 @@ export const topicPages: TopicPage[] = [
       { t: 'Treatments', d: 'The ones you offer, in the words patients use.' },
       { t: 'Your team and clinic', d: 'Qualifications and your own photos of the place.' },
       { t: 'Booking habit', d: 'Whether you confirm by phone, WhatsApp or a slot system. Stored online bookings need a backend.' },
-      { t: 'Time and cost', d: `${delivery} ${from} Plans with a backend and logins start from ${pro.price}.` },
+      { t: 'Time and cost', d: `${delivery} ${from} Plans with a backend and logins start from ${app.price}.` },
     ],
     noteTitle: 'Dental advertising rules', note: councils, link: rules,
     faqs: [
-      { q: 'Can patients book a time online?', a: `A booking request that you confirm is simple. Live slots and stored records need a backend, which starts with the ${pro.name} plan from ${pro.price}.` },
+      { q: 'Can patients book a time online?', a: `A booking request that you confirm is simple. Live slots and stored records need a backend, which starts with the ${app.name} plan from ${app.price}.` },
       { q: 'Can you show before-and-after photos?', a: 'We leave them out. Medical advertising rules prohibit them for registered medical practitioners, and dentists should check their own council’s rules.' },
-      { q: 'Will my clinic show on Google Maps?', a: `We can set up your Google Business Profile and send it for verification, included from the ${plus.name} plan. Google decides where it appears.` },
+      { q: 'Will my clinic show on Google Maps?', a: `We can set up your Google Business Profile and send it for verification, included in the ${businessSeo.name} plan. Google decides where it appears.` },
     ],
     related: [cost, delhiClinics, { href: '/services/local-seo/', t: 'Local SEO', d: 'Google profile and local pages' }],
   },
@@ -133,10 +133,10 @@ export const topicPages: TopicPage[] = [
     ],
     listTitle: 'Starting prices',
     list: [
-      { t: `${basic.name}, from ${basic.price}`, d: basic.who.en },
-      { t: `${standard.name}, from ${standard.price}`, d: standard.who.en },
-      { t: `${plus.name}, from ${plus.price}`, d: plus.who.en },
-      { t: `${pro.name}, from ${pro.price}`, d: pro.who.en },
+      ...(abroad ? [] : [{ t: `${starter.name}, from ${starter.price}`, d: starter.who.en }]),
+      { t: `${business.name}, from ${business.price}`, d: business.who.en },
+      { t: `${businessSeo.name}, from ${businessSeo.price}`, d: businessSeo.who.en },
+      { t: `${store.name}, from ${store.price}`, d: store.who.en },
     ],
     noteTitle: 'Before you choose a designer', note: 'Ask whose name the domain is in, what you pay every year after launch and what happens if you stop working together. Be wary of anyone who promises a ranking.',
     faqs: [
@@ -175,7 +175,7 @@ export const topicPages: TopicPage[] = [
       { q: 'Why do I appear for my name but not my service?', a: 'Your name is easy to match. For a service search, other businesses may be closer, better described or better known.' },
       { q: 'Can you check mine?', a: `Yes. Send your website for a free audit and we reply with the top three fixes within ${site.replyTime}.` },
     ],
-    related: [{ href: '/services/local-seo/', t: 'Local SEO', d: 'Google profile and local pages' }, { href: '/free-audit/', t: 'Free website audit', d: 'Top three fixes' }, { href: '/pricing/', t: 'Pricing', d: `Monthly care from ${growth.price}` }],
+    related: [{ href: '/services/local-seo/', t: 'Local SEO', d: 'Google profile and local pages' }, { href: '/free-audit/', t: 'Free website audit', d: 'Top three fixes' }, { href: '/pricing/', t: 'Pricing', d: `Monthly care from ${care.price}` }],
   },
   {
     slug: 'website-design-from-india', kind: 'Service', scene: 'work', kicker: 'For clients outside India',
@@ -194,8 +194,8 @@ export const topicPages: TopicPage[] = [
     ],
     listTitle: 'Prices and timing',
     list: [
-      { t: 'Starting prices', d: `${from} Prices are quoted in Indian rupees.` },
-      { t: 'Payment', d: site.paymentStages },
+      { t: 'Starting prices', d: `Designed websites start from ${business.usd} for clients outside India, quoted in US dollars, before taxes.` },
+      { t: 'Payment', d: site.paymentStagesAbroad },
       { t: 'Timing', d: delivery },
       { t: 'Your local rules', d: 'Tell us the privacy, accessibility or industry rules that apply where you are. Confirm them with your own adviser; we do not give legal advice.' },
     ],
@@ -205,6 +205,6 @@ export const topicPages: TopicPage[] = [
       { q: 'Do I need to visit India?', a: 'No. Everything is done remotely.' },
       { q: 'Who owns the website?', a: site.ownership },
     ],
-    related: [{ href: '/pricing/', t: 'Pricing', d: 'Starting prices' }, { href: '/about/', t: 'About the founders', d: 'Who you would work with' }, { href: '/free-audit/', t: 'Free website audit', d: 'Top three fixes' }],
+    related: [{ href: '/pricing/international/', t: 'Pricing', d: 'Prices in US dollars' }, { href: '/about/', t: 'About the founders', d: 'Who you would work with' }, { href: '/free-audit/', t: 'Free website audit', d: 'Top three fixes' }],
   },
 ];

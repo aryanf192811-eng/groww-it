@@ -7,7 +7,7 @@ const indexable = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)
 const all = [...indexable, '/thank-you/'];
 
 test('sitemap lists every indexable page and nothing else', () => {
-  expect(indexable.length).toBe(50);
+  expect(indexable.length).toBe(62);
   expect(indexable).not.toContain('/thank-you/');
 });
 
@@ -226,5 +226,5 @@ test('llms.txt is served as text and its prices match the site config', async ({
   const r = await request.get('/llms.txt');
   expect(r.headers()['content-type']).toContain('text/plain');
   const t = await r.text();
-  expect(t).toContain('₹4,999'); expect(t).toContain('/pricing/'); expect(t).toContain('Founders:');
+  expect(t).toContain('₹9,999'); expect(t).toContain('/pricing/'); expect(t).toContain('Founders:');
 });

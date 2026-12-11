@@ -111,3 +111,11 @@ export const auditWa = (lang: Lang, path = '') => {
   const topic = topicOf(path, lang);
   return site.waLink(ui(lang).waText + (topic ? `\n${lang === 'hi' ? 'विषय' : 'About'}: ${topic}` : ''));
 };
+
+// Picture and tag for each plan: [illustration, English tag, Hindi tag]. Used by the price cards and the plan pages.
+export const planLook = {
+  'starter-site': ['website', 'Website', 'वेबसाइट'], 'business-site': ['versus', 'Website', 'वेबसाइट'], 'business-seo': ['found', 'Website + SEO', 'वेबसाइट + SEO'],
+  'online-store': ['store', 'Store', 'स्टोर'], 'b2b-catalogue': ['catalogue', 'B2B', 'B2B'], 'web-app': ['webapp', 'Software', 'सॉफ़्टवेयर'],
+  'website-care': ['care', 'Care', 'देखभाल'], 'lead-follow-up': ['follow', 'Follow-up', 'फ़ॉलो-अप'], 'local-seo': ['local-seo', 'Search', 'सर्च'],
+  'ads-management': ['google-ads', 'Ads', 'विज्ञापन'], 'full-marketing': ['full', 'Marketing', 'मार्केटिंग'],
+} as Record<string, [any, string, string]>;

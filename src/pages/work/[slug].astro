@@ -7,7 +7,6 @@ import PageHero from '../../components/PageHero.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
 import PhoneStrip from '../../components/PhoneStrip.astro';
 import Icon from '../../components/Icon.astro';
-import FounderPhoto from '../../components/FounderPhoto.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { site, projects } from '../../config/site';
 
@@ -150,7 +149,6 @@ const hasPhones = !!p.phones?.length && phoneShots.length === 0;
     <ul class="pick pick--row">
       {people.map((f, i) => (
         <li class={`pick-card pick-card--${T[i % 3]}`}>
-          <FounderPhoto class="pick-photo" photo={f.photo} name={f.name} size={96} />
           <h3>{f.name}</h3>
           <p class="pick-role">{f.role}</p>
           <a class="pick-link" href={f.portfolio} rel="noopener">Their portfolio <span aria-hidden="true">↗</span></a>

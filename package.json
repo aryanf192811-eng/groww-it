@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/build-usd.mjs",
     "preview": "astro preview",
     "test:worker": "node --test tests/worker/audit.test.ts tests/worker/leads.test.mjs",
     "check:links": "node scripts/check-links.mjs",

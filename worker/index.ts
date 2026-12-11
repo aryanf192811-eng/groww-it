@@ -1,5 +1,5 @@
 // /api/audit: validates, stores the request in a Google Sheet, emails the founders. See docs/plan.md section 5.
-// Static pages are served by Workers Static Assets. This Worker runs first only for /api/*.
+// Static pages are served by Workers Static Assets. This Worker runs first so visitors outside India get dollar prices.
 import { FIELDS, BOOK_FIELDS, validate, validateBooking, type Clean, type Booking } from './validate.ts';
 import { appendRow, deleteOlderThan, type SheetsEnv } from './google.ts';
 
@@ -144,13 +144,49 @@ export const handleBook = (request: Request, env: Env) => intake(request, env, {
   body: (v, when, stored) => `New call booking\n\nName: ${v.name}\nWhatsApp: ${v.whatsapp}\nWebsite: ${v.website || '-'}\nTopic: ${v.topic}\nPreferred: ${v.date}, ${v.slot}\nNote: ${v.note || '-'}\n\nReceived: ${when}\n${saved(stored)}\nConfirm the time with them on WhatsApp.\n`,
 });
 
+// Prices follow the visitor's country: India sees rupees, everyone else US dollars. Cloudflare supplies the country; we store nothing.
+// Crawlers are never redirected (most crawl from the US and would lose the rupee page), and ?stay lets a person choose the other page.
+const CRAWLER = /bot|crawl|spider|slurp|preview|facebookexternalhit|google-|chatgpt|perplexity|claude|lighthouse/i;
+// The visitor's country, or '' when we should not act on it (unknown, Tor, a crawler, or they chose with ?stay).
+function visitorCountry(request: Request, env: Env): string {
+  const url = new URL(request.url);
+  // ?country=US only works in local dev (MOCK), so every case can be tried without a VPN.
+  const country = (env.MOCK === '1' && url.searchParams.get('country')) || (request as { cf?: { country?: string } }).cf?.country;
+  if (!country || country === 'XX' || country === 'T1' || url.searchParams.has('stay') || CRAWLER.test(request.headers.get('user-agent') ?? '')) return '';
+  return country;
+}
+
+// Every other page has a dollar copy under /usd/ (built by scripts/build-usd.mjs), served at the same address.
+// Pricing has its own pages, and the legal pages are one text for everyone.
+async function dollarPage(request: Request, env: Env): Promise<Response | null> {
+  const url = new URL(request.url);
+  const country = visitorCountry(request, env);
+  if (!country || country === 'IN' || (request.method !== 'GET' && request.method !== 'HEAD') || !url.pathname.endsWith('/') || /^\/(pricing|terms|privacy-policy)\//.test(url.pathname)) return null;
+  const res = await env.ASSETS.fetch(new Request(new URL(`/usd${url.pathname}`, url), request));
+  if (res.status !== 200) return null;
+  const out = new Response(res.body, res);
+  out.headers.set('cache-control', 'private, no-store');
+  return out;
+}
+
+export function geoRedirect(request: Request, env: Env): Response | null {
+  const url = new URL(request.url);
+  const m = url.pathname.match(/^\/pricing\/(international\/)?([a-z0-9-]+\/)?$/);
+  const abroadPage = m ? `/pricing/${m[1] ? '' : 'international/'}${m[2] ?? ''}` : '';
+  const country = visitorCountry(request, env);
+  if (!abroadPage || !country) return null;
+  if ((country !== 'IN') === Boolean(m![1])) return null; // already on the right page
+  return new Response(null, { status: 302, headers: { location: abroadPage + url.search, 'cache-control': 'private, no-store' } });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname === '/api/audit') return handleAudit(request, env);
     if (pathname === '/api/book') return handleBook(request, env);
     if (pathname.startsWith('/api/')) return new Response('Not found', { status: 404, headers: headers() });
-    return env.ASSETS.fetch(request);
+    if (pathname === '/usd' || pathname.startsWith('/usd/')) return env.ASSETS.fetch(new Request(new URL('/404/', request.url), request)).then((r) => new Response(r.body, { status: 404, headers: r.headers }));
+    return geoRedirect(request, env) ?? (await dollarPage(request, env)) ?? env.ASSETS.fetch(request);
   },
   // Daily: delete requests older than 12 months (our privacy policy promises this).
   async scheduled(_c: unknown, env: Env): Promise<void> {

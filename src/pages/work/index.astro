@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
-import FounderPhoto from '../../components/FounderPhoto.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { site, projects } from '../../config/site';
 
@@ -28,7 +27,6 @@ const client = projects.filter((p) => p.kind === 'client');
     <ul class="pick rail">
       {people.map((f) => (
         <li class={`pick-card pick-card--${f.tone}`}>
-          <FounderPhoto class="pick-photo" photo={f.photo} name={f.name} size={96} />
           <h3>{f.name}</h3>
           <p class="pick-role">{f.role}</p>
           <p class="pick-n">{f.list.length} {f.list.length === 1 ? 'project' : 'projects'} shown</p>
@@ -62,7 +60,6 @@ const client = projects.filter((p) => p.kind === 'client');
   {people.map((f) => (
     <section class="wrap section" id={`f-${f.id}`} aria-labelledby={`h-${f.id}`}>
       <div class="by">
-        <FounderPhoto class={`pick-photo pick-photo--${f.tone}`} photo={f.photo} name={f.name} size={72} />
         <div><h2 class="sec-title" id={`h-${f.id}`}>{f.name}</h2><p class="by-role">{f.role}</p>{f.list.some((p) => p.kind === 'template') && <p class="by-role by-tpl">Templates are customised and shipped within 24 hours, or sooner.</p>}</div>
         <a class="link by-link" href={f.portfolio} rel="noopener">Full portfolio ↗</a>
       </div>

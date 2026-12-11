@@ -1,5 +1,5 @@
 // Copy for the three service pages. Prices come from site.ts so they never disagree with the homepage.
-import { site } from '../config/site';
+import { abroad, entry, taxNote, site } from '../config/site';
 
 const { prices } = site;
 
@@ -20,13 +20,13 @@ export const services = {
       { icon: 'shield', t: 'It feels out of date', d: 'The look does not match the care you put into the work.' },
     ],
     included: [
-      'Basic, our starting plan: a fixed-content site of about five pages',
+      `${entry.name}, our entry plan: ${entry.what}`,
       'A mobile-first layout checked on real phone widths',
       'Call, WhatsApp and contact form on your site',
       'On-page SEO: titles, descriptions, headings, image alt text, clean web addresses and basic speed setup',
       'Put live, with a handover session and plain instructions for simple edits',
-      'Standard adds more pages, animations, Google Maps and payment links',
-      'Plus and Premium add full SEO and Google Business Profile setup. Pro and Premium add a backend, admin panel and login.',
+      'Business adds our own design, up to eight pages, animations, Google Maps and payment links',
+      'Business + SEO adds full SEO and Google Business Profile setup. Online stores, B2B catalogues and web apps are priced separately.',
     ],
     notIncluded: [
       'Photography or video shoots',
@@ -35,7 +35,7 @@ export const services = {
       'Paid ads or ongoing SEO (see the monthly plans)',
     ],
     price: prices.website,
-    priceChanges: ['A bigger plan: payments, full SEO or a backend', 'More pages than the plan covers', 'Pages in Hindi or other languages', 'Writing the copy for you', 'Moving a large amount of old content'],
+    priceChanges: ['A bigger plan: your own design, full SEO, a store or a backend', 'More pages than the plan covers', 'Pages in Hindi or other languages', 'Writing the copy for you', 'Moving a large amount of old content'],
     steps: [
       { t: 'Audit and plan', you: 'Share your current site and what you want visitors to do.', get: 'A short written plan and a fixed price.' },
       { t: 'Design', you: 'Send your logo, photos and service details. Approve the layout.', get: 'The pages on a private link you can open on your phone.' },
@@ -49,7 +49,7 @@ export const services = {
       { q: 'Can I edit it myself later?', a: 'Simple changes such as text, hours and photos, yes. We write plain instructions and show you how at handover. Bigger changes can be done by us or by anyone you choose, because you own the files.' },
       { q: 'I already have a website. Do you start again?', a: 'Not always. We look first and tell you what to keep. If a rebuild is the cheaper path, we say so.' },
       { q: 'Will the new site rank first on Google?', a: 'Nobody can promise that, and we do not. We make the site fast, clear and easy for Google to read. Where you appear also depends on competition and many things we do not control.' },
-      { q: 'How much does a website cost in India?', a: `Prices vary widely. Our website design starts from ${prices.website.from} before GST, for about five pages, and you get a fixed price in writing before you pay.` },
+      { q: 'How much does a website cost in India?', a: `Prices vary widely. Our website design starts from ${prices.website.from} ${taxNote.en}, for ${entry.what}, and you get a fixed price in writing before you pay.` },
       { q: 'What makes a website mobile friendly?', a: 'Readable text without zooming, buttons large enough to tap, pages that open quickly on a normal connection, and a call or WhatsApp button that is easy to find.' },
       { q: 'Do you build pages in Hindi?', a: 'Yes. Hindi pages cost more because they add writing and checking, and we ask a native reader to review them before launch.' },
     ],
@@ -83,7 +83,7 @@ export const services = {
       'A monthly report on rankings, traffic and enquiries, and one strategy call',
     ],
     notIncluded: [
-      'Paid ads (see the Full Marketing plan under Google Ads)',
+      'Paid ads (see Google Ads)',
       'Building the website (see Website design)',
       'Writing or buying reviews, which we never do',
       'More than one location or one city in the starting price',
@@ -122,7 +122,7 @@ export const services = {
     title: 'Google Ads management for local businesses',
     description: 'Search ads you own, with call and WhatsApp tracking and monthly reports. Ad spend is separate from our fee.',
     h1: 'Ads that you own and can read',
-    lede: 'We run search ads for people who are looking for what you offer right now, and we show you exactly what each rupee did.',
+    lede: 'We run search ads for people who are looking for what you offer right now, and we show you exactly what your money did.',
     signs: [
       { icon: 'target', t: 'You want calls this month', d: 'Search and map results take time. Ads can start sooner.' },
       { icon: 'eye', t: 'You cannot see where the money went', d: 'Past ads came with a vague report or none at all.' },
@@ -133,10 +133,7 @@ export const services = {
     ],
     included: [
       'A new Google Ads account in your name, or access to your existing one',
-      'Everything in the Growth plan, with a larger content plan',
-      'Google and Meta campaigns built around what people search for and want',
-      'Landing pages and enquiry forms',
-      'A content calendar with blogs and social posts',
+      'Google search campaigns built around what people search for',
       'Call and WhatsApp tracking, so you can see which ads lead to contact',
       'Regular adjustments to search terms and budget',
       'A clear monthly report in plain language',
@@ -145,6 +142,7 @@ export const services = {
       'Ad spend, which you pay directly to Google',
       'Building your main website (see Website design)',
       'Video and display ads',
+      'Meta ads and landing pages, which are part of the Full Marketing plan',
       'Any promise of a number of calls, leads or patients',
       'A fee based on a share of your ad spend. Ours is flat.',
     ],

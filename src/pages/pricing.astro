@@ -11,10 +11,12 @@ const costs = [
   { t: 'Domain name', d: 'Billed to you at cost, paid to the registrar. The domain is yours.' },
   { t: 'Hosting', d: 'Our sites run on fast static hosting. If a paid plan is needed, you pay the provider directly.' },
   { t: 'Google Ads spend', d: 'Paid to Google, not to us. Our fee is separate and flat.' },
+  { t: 'Payment gateway and message fees', d: 'Charged by the provider, such as Meta for WhatsApp messages, and paid by you.' },
   { t: 'GST', d: 'Added where it applies. All prices above are before GST.' },
   { t: 'Extra pages or features', d: 'Quoted before we start, in writing.' },
 ];
 const faqs = [
+  { q: 'What does the written quote say?', a: 'The pages, the rounds of changes, the timeline, what is not included, the price and the payment stages.' },
   { q: 'Is the price final?', a: 'The starting price is a "from". After the free audit we send a fixed price in writing, and you pay nothing before you agree to it.' },
   { q: 'Why not a percentage of ad spend, or a fee per lead?', a: 'Both reward spending more or counting more. A flat fee keeps our advice honest. For clinics, payment linked to individual patient referrals is also listed as prohibited under the NMC notice.' },
   { q: 'What if I stop working with you?', a: site.ownership },
@@ -23,13 +25,14 @@ const faqs = [
 ---
 <Base
   alt="/hi/pricing/"
-  modified="2026-12-10"
+  modified="2026-12-11"
   title={`Website and local SEO pricing in India | ${site.name}`}
   description="Starting prices, what raises the cost, payment stages and ongoing costs. No hidden terms."
   crumbs={[{ name: 'Pricing', href: '/pricing/' }]}
 >
   <PageHero kicker="Pricing" title="Prices you can read before you talk to us" lede="Starting prices, what changes them and what else you may pay for. The final price is fixed in writing after the free audit." crumbs={[{ name: 'Pricing' }]} tone="marigold" scene="pricing">
     <p class="reviewed reviewed--on">Last reviewed {site.reviewed}. {site.priceNote}</p>
+    <a class="btn btn--sm" href="/pricing/international/?stay">Outside India? Prices in US dollars <span aria-hidden="true">→</span></a>
   </PageHero>
 
   <Plans />

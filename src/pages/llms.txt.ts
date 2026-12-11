@@ -14,10 +14,11 @@ export const GET = () => {
 
 ## Facts
 - Services and starting prices, before GST: website design ${price(site.prices.website)}; local SEO ${price(site.prices.localSeo)}; Google Ads management ${price(site.prices.googleAds)} (flat fee, ad spend is paid to Google).
-- Website plans, one-time, starting prices before GST:
+- Websites and software, one-time, starting prices before GST:
 ${site.websitePlans.map((x) => `  - ${x.name}, from ${x.price}: ${x.en.join('; ')}.`).join('\n')}
 - Monthly plans, starting prices before GST:
-${site.marketingPlans.map((x) => `  - ${x.name}, from ${x.price} a month: ${x.en.join('; ')}.`).join('\n')}
+${site.marketingPlans.map((x) => `  - ${x.name}, from ${x.price} a month${'setup' in x ? ` plus ${x.setup} setup` : ''}: ${x.en.join('; ')}.`).join('\n')}
+- Clients outside India are quoted in US dollars: [prices](${u('/pricing/international/')}).
 - Payment: ${site.paymentStages}
 - Delivery: most five-page sites take ${site.timeline} from the day we receive the content.
 - WhatsApp and phone: ${site.whatsapp}

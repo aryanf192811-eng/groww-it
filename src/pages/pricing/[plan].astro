@@ -1,0 +1,6 @@
+---
+import PlanPage from '../../components/PlanPage.astro';
+import { site } from '../../config/site';
+export const getStaticPaths = () => [...site.websitePlans, ...site.marketingPlans].map((p) => ({ params: { plan: p.slug } }));
+---
+<PlanPage slug={Astro.params.plan} />

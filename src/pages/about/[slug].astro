@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import FounderPhoto from '../../components/FounderPhoto.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -31,7 +30,6 @@ const t1 = `${f.name}: founder, ${f.role.toLowerCase()} | ${site.name}`;
     <div class="wrap page-hero-inner">
       <Breadcrumbs crumbs={crumbs} />
       <div class="bio-hero">
-        <FounderPhoto class="bio-photo" photo={f.photo} name={f.name} size={240} />
         <div class="page-hero-copy">
           <div class="kicker">Founder</div>
           <h1 id="page-h">{f.name}</h1>
@@ -94,7 +92,6 @@ const t1 = `${f.name}: founder, ${f.role.toLowerCase()} | ${site.name}`;
     <ul class="pick pick--row">
       {others.map((x) => (
         <li class={`pick-card pick-card--${x.tone}`}>
-          <FounderPhoto class="pick-photo" photo={x.photo} name={x.name} size={96} />
           <h3>{x.name}</h3>
           <p class="pick-role">{x.role}</p>
           <a class="pick-link" href={`/about/${x.slug}/`}>Read {x.short}’s bio <span aria-hidden="true">→</span></a>

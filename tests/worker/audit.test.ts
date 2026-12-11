@@ -1,7 +1,7 @@
 // Run with: npm run test:worker   (Node's built-in test runner, no extra packages)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { handleAudit, handleBook, bookingRow, verifyTurnstile, type Env } from '../../worker/index.ts';
+import worker, { handleAudit, handleBook, bookingRow, verifyTurnstile, geoRedirect, type Env } from '../../worker/index.ts';
 import { validate, validateBooking, normaliseWhatsapp, normaliseWebsite } from '../../worker/validate.ts';
 
 const base: Env = { ASSETS: { fetch: async () => new Response('') }, ALLOWED_ORIGINS: 'https://groww-it.com', NOTIFY_TO: 'a@b.c', MAIL_FROM: 'x@groww-it.com', SALT: 's', SHEET_ID: 'id', SHEET_TAB: 'Requests', GOOGLE_SA_EMAIL: 'sa@x', GOOGLE_SA_KEY: 'not-a-key', MOCK: '1' };
@@ -166,4 +166,44 @@ test('turnstile: Cloudflare says yes or no, errors count as no', async () => {
     globalThis.fetch = (async () => { throw new Error('down'); }) as typeof fetch;
     assert.equal(await verifyTurnstile(env, 'tok', '1.2.3.4'), false);
   } finally { globalThis.fetch = orig; }
+});
+
+test('pricing follows the country, but never for crawlers or an explicit choice', () => {
+  const go = (path: string, country?: string, ua = 'Mozilla/5.0') => {
+    const r = new Request(`https://groww-it.com${path}`, { headers: { 'user-agent': ua } });
+    Object.defineProperty(r, 'cf', { value: { country } });
+    return geoRedirect(r, { ...base, MOCK: '' })?.headers.get('location') ?? null;
+  };
+  assert.equal(go('/pricing/', 'US'), '/pricing/international/');
+  assert.equal(go('/pricing/?utm_source=x', 'GB'), '/pricing/international/?utm_source=x');
+  assert.equal(go('/pricing/international/', 'IN'), '/pricing/');
+  assert.equal(go('/pricing/', 'IN'), null);
+  assert.equal(go('/pricing/international/', 'US'), null);
+  assert.equal(go('/pricing/?stay', 'US'), null);
+  assert.equal(go('/pricing/', 'US', 'Mozilla/5.0 (compatible; Googlebot/2.1)'), null);
+  assert.equal(go('/pricing/', undefined), null);
+  assert.equal(go('/pricing/?country=US', 'IN'), null); // the override is for local dev only
+  assert.equal(go('/hi/pricing/', 'US'), null);
+  assert.equal(go('/pricing/web-app/', 'US'), '/pricing/international/web-app/');
+  assert.equal(go('/pricing/international/web-app/', 'IN'), '/pricing/web-app/');
+  assert.equal(go('/pricing/web-app/', 'IN'), null);
+});
+
+test('visitors abroad get the dollar copy; India, crawlers and legal pages do not', async () => {
+  const asked: string[] = [];
+  const env = { ...base, MOCK: '', ASSETS: { fetch: async (r: Request) => { asked.push(new URL(r.url).pathname); return new Response('x'); } } };
+  const get = async (path: string, country: string, ua = 'Mozilla/5.0') => {
+    asked.length = 0;
+    const r = new Request(`https://groww-it.com${path}`, { headers: { 'user-agent': ua } });
+    Object.defineProperty(r, 'cf', { value: { country } });
+    const res = await worker.fetch(r, env);
+    return { path: asked[0], status: res.status };
+  };
+  assert.equal((await get('/services/local-seo/', 'US')).path, '/usd/services/local-seo/');
+  assert.equal((await get('/', 'AE')).path, '/usd/');
+  assert.equal((await get('/services/local-seo/', 'IN')).path, '/services/local-seo/');
+  assert.equal((await get('/', 'US', 'Googlebot/2.1')).path, '/');
+  assert.equal((await get('/terms/', 'US')).path, '/terms/');
+  assert.equal((await get('/sitemap-0.xml', 'US')).path, '/sitemap-0.xml');
+  assert.equal((await get('/usd/services/local-seo/', 'US')).status, 404);
 });

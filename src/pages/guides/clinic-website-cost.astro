@@ -3,17 +3,17 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { site } from '../../config/site';
+import { site, abroad, entry } from '../../config/site';
 
-const [basic, standard, plus, pro, premium] = site.websitePlans;
-const [growth] = site.marketingPlans;
+const [starter, business, businessSeo, , , app] = site.websitePlans;
+const [care] = site.marketingPlans;
 const choose = [
-  { p: basic, d: 'A single doctor or a new clinic that needs about five clear pages: who you are, what you treat, timings, directions and a contact form.' },
-  { p: standard, d: 'More services or doctors, about 8 to 10 pages, with Google Maps and payment links.' },
-  { p: plus, d: 'You also want to be found on Google: keyword work, technical SEO, schema, and your Google Business Profile set up and sent for verification.' },
-  { p: pro, d: 'You need logins, a dashboard or bookings that are stored and managed, which means a backend and database.' },
-  { p: premium, d: 'The system above, with full SEO and the Business Profile setup.' },
+  { p: starter, indiaOnly: true, d: 'A single doctor or a new clinic that needs up to five clear pages from a ready-made template: who you are, what you treat, timings, directions and a contact form.' },
+  { p: business, d: 'Your own design, with more services or doctors on up to 8 pages, Google Maps and payment links.' },
+  { p: businessSeo, d: 'You also want to be found on Google: keyword work, technical SEO, schema, and your Google Business Profile set up and sent for verification.' },
+  { p: app, d: 'You need logins, a dashboard or bookings that are stored and managed, which means a backend and database.' },
 ];
+const choices = choose.filter((c) => !abroad || !c.indiaOnly);
 const changes = [
   { t: 'Number of pages', d: 'Each service or doctor page takes writing and checking.' },
   { t: 'How ready your content is', d: 'Having text and your own photos ready saves time. Starting from nothing takes longer.' },
@@ -24,8 +24,8 @@ const changes = [
 const extra = [
   { t: 'Domain name', d: 'Billed to you at cost, paid to the registrar. The domain is yours.' },
   { t: 'Hosting', d: 'Our sites run on fast static hosting. If a paid plan is needed, you pay the provider directly.' },
-  { t: 'GST', d: site.priceNote },
-  { t: 'Ongoing work', d: `Optional. Updates, backups and monthly SEO start from ${growth.price} a month.` },
+  { t: abroad ? 'Taxes' : 'GST', d: site.priceNote },
+  { t: 'Ongoing work', d: `Optional. Updates and backups start from ${care.price} a month, and local SEO from ${site.prices.localSeo.from} a month.` },
   { t: 'Advertising', d: 'If you run Google Ads, the ad budget is paid to Google and is separate from any fee.' },
 ];
 const ask = [
@@ -37,25 +37,25 @@ const ask = [
   'Do you promise rankings or patient numbers? No one honestly can.',
 ];
 const faqs = [
-  { q: 'How much does a basic clinic website cost?', a: `Our Basic plan starts from ${basic.price}, one-time, for about five pages. ${site.priceNote} This is our price, not a market average.` },
-  { q: 'Is there a monthly fee?', a: `Not for building the website. Domain renewal is paid to the registrar, and monthly care or SEO is optional, from ${growth.price} a month.` },
+  { q: 'How much does a basic clinic website cost?', a: `Our ${entry.name} plan starts from ${entry.price}, one-time, for ${entry.what}. ${site.priceNote} This is our price, not a market average.` },
+  { q: 'Is there a monthly fee?', a: `Not for building the website. Domain renewal is paid to the registrar, and monthly care or SEO is optional, from ${care.price} a month.` },
   { q: 'When do I pay?', a: site.paymentStages },
   { q: 'How long does it take?', a: `Most five-page sites take ${site.timeline} from the day we receive the content.` },
 ];
 const article = {
   '@context': 'https://schema.org', '@type': 'Article', headline: 'Clinic website cost in India: what you pay for', inLanguage: 'en-IN',
-  dateModified: '2026-12-10', datePublished: '2026-12-10', author: { '@id': `${site.url}/#org` }, publisher: { '@id': `${site.url}/#org` },
+  dateModified: '2026-12-11', datePublished: '2026-12-10', author: { '@id': `${site.url}/#org` }, publisher: { '@id': `${site.url}/#org` },
   mainEntityOfPage: `${site.url}/guides/clinic-website-cost/`,
 };
 ---
 <Base
-  modified="2026-12-10"
+  modified="2026-12-11"
   title={`Clinic website cost in India: what you pay | ${site.name}`}
-  description={`Our clinic website prices start from ${basic.price}. See what each plan includes, what changes the price and the costs people forget.`}
+  description={`Our clinic website prices start from ${entry.price}. See what each plan includes, what changes the price and the costs people forget.`}
   crumbs={[{ name: 'Clinics', href: '/industries/clinics/' }, { name: 'Website cost', href: '/guides/clinic-website-cost/' }]}
   schema={[article]}
 >
-  <PageHero kicker="Guide for clinics" title="Clinic website cost in India: what you pay for" lede={`Our clinic websites start from ${basic.price}, one-time. The right figure depends on how many pages you need, whether patients book online and whether you want help being found on Google.`} crumbs={[{ name: 'Clinics', href: '/industries/clinics/' }, { name: 'Website cost' }]} tone="sand" scene="pricing">
+  <PageHero kicker="Guide for clinics" title="Clinic website cost in India: what you pay for" lede={`Our clinic websites start from ${entry.price}, one-time. The right figure depends on how many pages you need, whether patients book online and whether you want help being found on Google.`} crumbs={[{ name: 'Clinics', href: '/industries/clinics/' }, { name: 'Website cost' }]} tone="sand" scene="pricing">
     <a class="btn" href="/pricing/">See all plans <span aria-hidden="true">→</span></a>
     <span class="link-note">Prices checked {site.reviewed}</span>
   </PageHero>
@@ -63,7 +63,7 @@ const article = {
   <section class="wrap section" aria-labelledby="which-h">
     <div class="sec-head"><h2 class="sec-title" id="which-h">Which plan suits which clinic</h2><p class="sec-lede">Starting prices, paid once. {site.priceNote}</p></div>
     <ul class="cost-list">
-      {choose.map((c) => <li><b>{c.p.name}, from {c.p.price}</b><span>{c.d}</span></li>)}
+      {choices.map((c) => <li><b>{c.p.name}, from {c.p.price}</b><span>{c.d}</span></li>)}
     </ul>
   </section>
 

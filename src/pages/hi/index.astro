@@ -9,7 +9,6 @@ import HeroArt from '../../components/HeroArt.astro';
 import WaIcon from '../../components/WaIcon.astro';
 import Icon from '../../components/Icon.astro';
 import Illustration from '../../components/Illustration.astro';
-import FounderPhoto from '../../components/FounderPhoto.astro';
 import { site } from '../../config/site';
 import { faqsHi as faqs } from '../../content/faqs';
 import { auditWa } from '../../config/ui';
@@ -138,24 +137,6 @@ const searches = ['दुकान की वेबसाइट', 'स्टा�
         </li>
       ))}
     </ol>
-  </section>
-
-  <section class="founders" aria-labelledby="founders-h">
-    <div class="wrap">
-      <h2 id="founders-h">तीन संस्थापक जिन्हें आप नाम से जान सकते हैं और संदेश कर सकते हैं</h2>
-      <div class="founder-grid rail" tabindex="0">
-        {site.founders.map((f) => (
-          <div class="founder">
-            <div class="founder-photo"><FounderPhoto photo={f.photo} name={f.name} size={140} /></div>
-            <div>
-              <h3>{f.name}</h3>
-              <p>संस्थापक</p>
-              <a class="link" href={`/about/${f.slug}/`} hreflang="en-IN" lang="en">Profile (in English) ↗</a>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
   </section>
 
   <Searches title="लोग क्या खोजते हैं" lead="जब लोगों को वेबसाइट, Google प्रोफ़ाइल या विज्ञापन चाहिए तो वे सीधे यही शब्द टाइप करते हैं। अगर इनमें से कोई आपको अपना लगे, तो हमें अपनी साइट भेजिए।" items={searches} />

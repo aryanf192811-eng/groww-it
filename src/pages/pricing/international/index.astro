@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Faq from '../../../components/Faq.astro';
+import Plans from '../../../components/Plans.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { site } from '../../../config/site';
+
+const faqs = [
+  { q: 'Do these prices include tax?', a: 'No. Any tax that applies is shown on the invoice, and your bank or payment service charges are yours.' },
+  { q: 'When do I pay?', a: site.paymentStagesAbroad },
+  { q: 'What does the written quote say?', a: 'The pages, the rounds of changes, the timeline, what is not included, the price in US dollars and the payment stages.' },
+  { q: 'Do we need to meet?', a: 'No. Everything is done remotely, on WhatsApp, email or a call at hours that suit your time zone.' },
+  { q: 'Who owns the work?', a: site.ownership },
+];
+---
+<Base
+  modified="2026-12-11"
+  title={`Website and software prices in US dollars | ${site.name}`}
+  description="Starting prices in US dollars for clients outside India: websites, online stores, web apps and monthly plans."
+  crumbs={[{ name: 'Pricing', href: '/pricing/' }, { name: 'Outside India', href: '/pricing/international/' }]}
+>
+  <PageHero kicker="For clients outside India" title="Prices in US dollars" lede="You work directly with the three founders, remotely. The final price is fixed in writing before any work starts." crumbs={[{ name: 'Pricing', href: '/pricing/' }, { name: 'Outside India' }]} tone="marigold" scene="pricing">
+    <p class="reviewed reviewed--on">Last reviewed {site.reviewed}. Prices are before taxes.</p>
+    <a class="btn btn--sm" href="/pricing/?stay">In India? Prices in rupees <span aria-hidden="true">→</span></a>
+  </PageHero>
+
+  <Plans currency="usd" />
+
+  <Faq items={faqs} title="About the price" />
+  <CtaBand title="Get a fixed price for your project" text={`Tell us what you need. We reply within ${site.replyTime}.`} />
+</Base>
