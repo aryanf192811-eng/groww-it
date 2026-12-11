@@ -120,7 +120,7 @@ export const topicPages: TopicPage[] = [
     slug: 'website-design-delhi', kind: 'Service', scene: 'about', kicker: `For businesses in ${city}`,
     h1: `Website design in ${city}`,
     lede: `Websites for shops, services, startups and clinics in ${city}. We can meet in person, and you own what we build.`,
-    description: `Website design for ${city} businesses: mobile-first sites with call, WhatsApp and map paths. We meet in person and you own the site.`,
+    description: `Website design in ${city} NCR, Noida and Gurgaon: mobile-first sites with call, WhatsApp and map paths. You own the site.`,
     crumbs: [{ name: `Website design in ${city}`, href: '/website-design-delhi/' }],
     cardsTitle: 'What you get',
     cards: [
@@ -141,6 +141,7 @@ export const topicPages: TopicPage[] = [
     noteTitle: 'Before you choose a designer', note: 'Ask whose name the domain is in, what you pay every year after launch and what happens if you stop working together. Be wary of anyone who promises a ranking.',
     faqs: [
       { q: `Do you meet clients in ${city}?`, a: `Yes. We meet clients in person in ${city}.` },
+      { q: 'Do you work with businesses in Noida and Gurgaon?', a: `Yes, across ${city} NCR. We work by phone and WhatsApp, and meet in person in ${city}.` },
       { q: 'How long does a website take?', a: delivery },
       { q: 'How do I pay?', a: site.paymentStages },
     ],
@@ -171,6 +172,7 @@ export const topicPages: TopicPage[] = [
     noteTitle: 'Google’s own advice', note: 'Relevance, distance and prominence are the factors Google names for local results. Nobody can pay Google for a better organic local position.',
     link: { href: 'https://support.google.com/business/answer/7091', text: 'Google: improve your local ranking' },
     faqs: [
+      { q: 'Why is my business not showing on Google Maps?', a: 'Check that your Business Profile is verified and not suspended, that the address and category are right, and that you qualify. Distance from the person searching also counts, and you cannot change that.' },
       { q: 'How long until a new business shows up?', a: 'Verification and indexing can take from days to weeks. Appearing for general searches usually takes longer, and nobody can promise it.' },
       { q: 'Why do I appear for my name but not my service?', a: 'Your name is easy to match. For a service search, other businesses may be closer, better described or better known.' },
       { q: 'Can you check mine?', a: `Yes. Send your website for a free audit and we reply with the top three fixes within ${site.replyTime}.` },
@@ -181,7 +183,7 @@ export const topicPages: TopicPage[] = [
     slug: 'website-design-from-india', kind: 'Service', scene: 'work', kicker: 'For clients outside India',
     h1: 'Website design from India for your business',
     lede: 'You work directly with the three founders, remotely, at hours that suit your time zone. The website, domain and accounts are yours.',
-    description: 'Hire a small India-based team for your business website: work directly with the founders, flexible hours and full ownership of the site.',
+    description: 'Small business website design from an India-based team: work directly with the founders, flexible hours and full ownership of the site.',
     crumbs: [{ name: 'Clients outside India', href: '/website-design-from-india/' }],
     cardsTitle: 'How working remotely goes',
     cards: [

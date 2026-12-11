@@ -185,6 +185,7 @@ test('pricing follows the country, but never for crawlers or an explicit choice'
   assert.equal(go('/pricing/?country=US', 'IN'), null); // the override is for local dev only
   assert.equal(go('/hi/pricing/', 'US'), null);
   assert.equal(go('/pricing/web-app/', 'US'), '/pricing/international/web-app/');
+  assert.equal(go('/pricing/starter-site/', 'US'), '/pricing/international/');
   assert.equal(go('/pricing/international/web-app/', 'IN'), '/pricing/web-app/');
   assert.equal(go('/pricing/web-app/', 'IN'), null);
 });
@@ -206,4 +207,19 @@ test('visitors abroad get the dollar copy; India, crawlers and legal pages do no
   assert.equal((await get('/terms/', 'US')).path, '/terms/');
   assert.equal((await get('/sitemap-0.xml', 'US')).path, '/sitemap-0.xml');
   assert.equal((await get('/usd/services/local-seo/', 'US')).status, 404);
+  assert.equal((await get('/hi/pricing/web-app/', 'US')).path, '/usd/hi/pricing/web-app/');
+});
+
+test('visitors abroad must give a country code; India can leave it out', () => {
+  assert.equal(normaliseWhatsapp('650 555 1234'), '+916505551234'); // India
+  assert.equal(normaliseWhatsapp('650 555 1234', true), null); // abroad: would be saved as the wrong number
+  assert.equal(normaliseWhatsapp('+1 (650) 555-1234', true), '+16505551234');
+  assert.equal(normaliseWhatsapp('00971 50 123 4567', true), '+971501234567');
+  assert.equal(normaliseWhatsapp('+91 98765 43210', true), '+919876543210');
+});
+
+test('www goes to the bare domain, keeping the path and query', async () => {
+  const res = await worker.fetch(new Request('https://www.groww-it.com/pricing/?a=1'), base);
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get('location'), 'https://groww-it.com/pricing/?a=1');
 });

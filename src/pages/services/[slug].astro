@@ -45,7 +45,7 @@ const serviceSchema = {
   <section class="section sand-section" aria-labelledby="inc-h">
     <div class="wrap">
       <div class="sec-head"><h2 class="sec-title" id="inc-h">What is included, and what is not</h2></div>
-      <div class="split">
+      <div class="split rail" tabindex="0" role="group" aria-label="What is included and what is not, scrolls sideways">
         <div class="split-col split-col--yes"><h3>Included</h3><ul class="ticks">{s.included.map((i) => <li>{i}</li>)}</ul></div>
         <div class="split-col split-col--no"><h3>Not included</h3><ul class="ticks">{s.notIncluded.map((i) => <li>{i}</li>)}</ul></div>
       </div>
@@ -92,7 +92,7 @@ const serviceSchema = {
 
   <section class="wrap section" aria-labelledby="rel-h">
     <h2 class="sec-title" id="rel-h">Related pages</h2>
-    <div class="related">
+    <div class="related rail" tabindex="0" role="group" aria-label="Related pages, scrolls sideways">
       {s.related.map((k) => (
         <a href={relatedLinks[k].href}><span>{relatedLinks[k].t}<small>{relatedLinks[k].d}</small></span><span class="arrow" aria-hidden="true">↗</span></a>
       ))}

@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 
+// Never call Cloudflare from tests: an empty script stands in for the Turnstile widget.
+test.beforeEach(({ page }) => page.route('https://challenges.cloudflare.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' })));
+
 const widths = [360, 390, 768, 1024, 1440];
 
 for (const w of widths) {
@@ -26,20 +29,26 @@ test('phone: menu opens, Escape closes and returns focus', async ({ page }) => {
   await expect(btn).toBeFocused();
 });
 
-test('phone: only one audit button on the first screen', async ({ page }) => {
+test('phone: call, WhatsApp and booking are on the first screen, in three equal parts', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const visible = await page.getByRole('link', { name: /Get a free website audit/ }).evaluateAll((els) =>
-    els.filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.top >= 0 && r.bottom <= innerHeight && getComputedStyle(e).visibility !== 'hidden'; }).length);
-  const heroBtn = await page.locator('#hero-form button').isVisible();
-  expect(visible).toBe(0); // header and bar buttons are links; the hero submit is the only one visible
-  expect(heroBtn).toBe(true);
+  const links = page.locator('.pv-dock a');
+  await expect(links).toHaveCount(3);
+  for (const l of await links.all()) await expect(l).toBeInViewport();
+  const widths = await links.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
+  expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
+  expect(await links.nth(2).getAttribute('href')).toBe('/book/');
+});
+
+test('desktop: no call button, only WhatsApp floats', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto('/');
+  await expect(page.locator('.pv-dock a:visible')).toHaveCount(1);
 });
 
 test('audit buttons open WhatsApp with the request already typed', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  expect(await page.locator('#hero-form').getAttribute('data-wa')).toContain('text=Hi%2C%20I%20would%20like%20a%20free%20website%20audit');
   for (const l of await page.getByRole('link', { name: /Get a free website audit/ }).all()) expect(await l.getAttribute('href')).toContain('text=');
 });
 
@@ -58,15 +67,17 @@ test('phone header: globe switches language, menu button becomes a visible close
   await expect(page).toHaveURL(/localhost:\d+\/$/);
 });
 
-test('sticky bar: hidden on first screen, shown after the hero, hidden at the form and while typing', async ({ page }) => {
+test('phone: the contact bar steps aside while typing', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const bar = page.locator('[data-sticky]');
-  await expect(bar).not.toHaveClass(/is-visible/);
-    await page.evaluate(() => window.scrollTo(0, 1400));
-  await expect(bar).toHaveClass(/is-visible/);
-  await page.locator('#audit').scrollIntoViewIfNeeded();
-  await expect(bar).not.toHaveClass(/is-visible/);
+  await page.locator('#f-name').focus();
+  await expect(page.locator('.pv-dock')).toBeHidden();
+});
+
+test('homepage motion can be paused', async ({ page }) => {
+  await page.goto('/');
+  await page.getByText('Pause motion').click();
+  await expect(page.locator('.pv-slide').first()).toHaveCSS('animation-play-state', 'paused');
 });
 
 test('no JavaScript: nav links and form are all there', async ({ browser }) => {
@@ -79,9 +90,11 @@ test('no JavaScript: nav links and form are all there', async ({ browser }) => {
   await ctx.close();
 });
 
-test('the homepage is about us: no client name or client screens', async ({ page }) => {
+test('homepage shows client work, the services with prices and the way to the form', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('body')).not.toContainText(/soundrich/i);
+  for (const name of ['Soundrich Hearing', 'Suraj Kumar Waterproofing', 'Scooty Bazaar']) await expect(page.getByRole('heading', { name })).toBeAttached();
+  await expect(page.locator('#services .pv-price')).toHaveCount(5);
+  await expect(page.locator('[data-ts][data-sitekey]')).toBeAttached();
 });
 
 test('booking form: validates, posts to /api/book and hands over to WhatsApp or the thank-you page', async ({ page }) => {
@@ -103,19 +116,19 @@ test('booking form: validates, posts to /api/book and hands over to WhatsApp or 
   expect(body).toContain('topic=local-seo'); expect(body).toContain('slot=evening'); expect(body).toContain(`date=${min}`);
 });
 
-test('booking form: both buttons on the phone dock lead to the right places', async ({ page }) => {
+test('contact bar WhatsApp matches the footer one', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/hi/');
   expect(await page.locator('.sticky-bar .btn--wa').getAttribute('href')).toBe(await page.locator('.footer a.btn--wa-footer').getAttribute('href'));
-  expect(await page.locator('.sticky-bar .btn--book').getAttribute('href')).toBe('/book/');
+  expect(await page.locator('.sticky-bar .btn--book').getAttribute('href')).toBe('/hi/book/');
 });
 
 for (const [w, h] of [[360, 740], [390, 844]]) {
   test(`phone first screen ${w}x${h} reaches the WhatsApp button`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
-    for (const path of ['/', '/hi/']) {
+    for (const [path, button] of [['/', '.pv-dock-wa'], ['/hi/', '.btn--wa-hero']]) {
       await page.goto(path);
-      const bottom = await page.locator('.btn--wa-hero').evaluate((e) => e.getBoundingClientRect().bottom);
+      const bottom = await page.locator(button).evaluate((e) => e.getBoundingClientRect().bottom);
       expect(bottom, path).toBeLessThanOrEqual(h);
     }
   });
@@ -145,4 +158,12 @@ test('every WhatsApp link opens with a message that fits the page', async ({ pag
     expect(hrefs.filter((h) => !h.includes('?text=')), path).toEqual([]);
     expect(hrefs.some((h) => h.includes(want)), `${path} should mention ${want}`).toBe(true);
   }
+});
+
+test('the bot check is requested when the form comes into view, with the test key on a local preview', async ({ page }) => {
+  const script = page.waitForRequest('https://challenges.cloudflare.com/turnstile/v0/api.js'); // may fire while the page loads
+  await page.goto('/free-audit/');
+  await page.locator('#audit-form').scrollIntoViewIfNeeded();
+  await script;
+  await expect(page.locator('[data-ts]')).toHaveAttribute('data-sitekey', '1x00000000000000000000AA');
 });

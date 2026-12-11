@@ -37,7 +37,7 @@ async function hashKey(ip: string, salt: string) {
 
 type Spec<V> = {
   fields: readonly string[];
-  check: (input: Record<string, string>) => { ok: true; value: V } | { ok: false; errors: Record<string, string> };
+  check: (input: Record<string, string>, abroad: boolean) => { ok: true; value: V } | { ok: false; errors: Record<string, string> };
   row: (v: V, when: string) => string[];
   subject: (v: V) => string;
   body: (v: V, when: string, stored: boolean) => string;
@@ -84,7 +84,8 @@ async function intake<V>(request: Request, env: Env, spec: Spec<V>): Promise<Res
     if (!(await env.RATE.limit({ key })).success) return fail(429, 'Too many requests. Please try again in a minute.');
   }
 
-  const result = spec.check(input);
+  const country = visitorCountry(request, env);
+  const result = spec.check(input, country !== '' && country !== 'IN');
   if (!result.ok) return fail(400, 'Please check the highlighted fields.', result.errors);
   const v = result.value;
 
@@ -172,7 +173,8 @@ async function dollarPage(request: Request, env: Env): Promise<Response | null> 
 export function geoRedirect(request: Request, env: Env): Response | null {
   const url = new URL(request.url);
   const m = url.pathname.match(/^\/pricing\/(international\/)?([a-z0-9-]+\/)?$/);
-  const abroadPage = m ? `/pricing/${m[1] ? '' : 'international/'}${m[2] ?? ''}` : '';
+  const plan = m?.[2] === 'starter-site/' && !m[1] ? '' : (m?.[2] ?? ''); // Starter is India only: no dollar page
+  const abroadPage = m ? `/pricing/${m[1] ? '' : 'international/'}${plan}` : '';
   const country = visitorCountry(request, env);
   if (!abroadPage || !country) return null;
   if ((country !== 'IN') === Boolean(m![1])) return null; // already on the right page
@@ -181,7 +183,13 @@ export function geoRedirect(request: Request, env: Env): Response | null {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    // One address per page: www.groww-it.com sends readers (and search engines) to groww-it.com.
+    if (url.hostname.startsWith('www.') && (request.method === 'GET' || request.method === 'HEAD')) {
+      url.hostname = url.hostname.slice(4);
+      return Response.redirect(url.href, 301);
+    }
+    const { pathname } = url;
     if (pathname === '/api/audit') return handleAudit(request, env);
     if (pathname === '/api/book') return handleBook(request, env);
     if (pathname.startsWith('/api/')) return new Response('Not found', { status: 404, headers: headers() });

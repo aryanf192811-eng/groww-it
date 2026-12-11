@@ -1,163 +1,215 @@
 ---
-import { waHere } from '../config/ui';
+// Homepage: client work first (client work only, not personal projects), then services with prices, process, links and the audit form.
+// No content-visibility here: it makes the browser jump to the wrong place when a link points further down the page.
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import AuditForm from '../components/AuditForm.astro';
-import StickyBar from '../components/StickyBar.astro';
-import Searches from '../components/Searches.astro';
 import Faq from '../components/Faq.astro';
-import HeroArt from '../components/HeroArt.astro';
+import { site, auditCta } from '../config/site';
+import { auditWa } from '../config/ui';
+import { faqsEn } from '../content/faqs';
 import WaIcon from '../components/WaIcon.astro';
+import { waHere } from '../config/ui';
 import Icon from '../components/Icon.astro';
 import Illustration from '../components/Illustration.astro';
-import { site, auditCta } from '../config/site';
-import { faqsEn as faqs } from '../content/faqs';
-import { auditWa } from '../config/ui';
+import '../styles/home.css';
 
-const { prices } = site;
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/home/*.jpg', { eager: true });
+const shot = (p: string) => imgs[`../assets/home/${p}.jpg`].default;
+
+const work = [
+  {
+    id: 'soundrich', slug: 'soundrich-hearing', name: site.client.name,
+    line: 'A hearing clinic website, rebuilt around the visitor’s first question.',
+    facts: [['Sector', 'Hearing clinic, Delhi NCR'], ['Work', 'Redesign and local SEO'], ['Status', 'Redesign finished']],
+  },
+  {
+    id: 'suraj', slug: 'suraj-waterproofing', name: 'Suraj Kumar Waterproofing',
+    line: 'Calling, WhatsApp and booking an inspection are each one tap away.',
+    facts: [['Sector', 'Waterproofing, Noida'], ['Work', 'Lead-focused website'], ['Status', 'Live']],
+  },
+  {
+    id: 'scooty', slug: 'scooty-bazaar', name: 'Scooty Bazaar',
+    line: 'Compare scooters side by side, work out the EMI and book a test ride.',
+    facts: [['Sector', 'Scooter marketplace'], ['Work', 'Marketplace website'], ['Status', 'Client prototype']],
+  },
+];
+const plan = (slug: string) => [...site.websitePlans, ...site.marketingPlans].find((p) => p.slug === slug)!.price;
 const services = [
-  {
-    n: '01', art: 'website', href: '/services/website-design/', title: 'Website design',
-    outcome: 'A site that loads fast and makes calling or messaging you the easy next step.',
-    items: 'Mobile-first pages, contact paths, basic SEO, tracking, handover.',
-    price: prices.website,
-  },
-  {
-    n: '02', art: 'local-seo', href: '/services/local-seo/', title: 'Local SEO',
-    outcome: 'More people find your Google profile when they search for what you do nearby.',
-    items: 'Google profile, listings, service pages, call tracking.',
-    price: prices.localSeo,
-  },
-  {
-    n: '03', art: 'google-ads', href: '/services/google-ads/', title: 'Google Ads',
-    outcome: 'Show up for people searching right now, and see which clicks became calls.',
-    items: 'Ads in your own account, a landing page, call tracking, monthly report.',
-    price: prices.googleAds,
-  },
+  { t: 'Websites and stores', art: 'website' as const, go: 'Website design', price: `From ${site.prices.website.from}`, tone: 'sand', d: 'Designed around what your visitor came to do, fast on a phone, and yours to own.', href: '/services/website-design/' },
+  { t: 'Web apps and dashboards', art: 'webapp' as const, go: 'Web app plan', price: `From ${plan('web-app')}`, tone: 'mint', d: 'Logins, data, payments and the rules behind them, built properly from the database up.', href: '/pricing/web-app/' },
+  { t: 'Search and local presence', art: 'local-seo' as const, go: 'Local SEO', price: `From ${site.prices.localSeo.from} a month`, tone: 'rose', d: 'Technical SEO, your Google Business Profile and pages that answer real questions.', href: '/services/local-seo/' },
+  { t: 'Google Ads', art: 'google-ads' as const, go: 'Google Ads', price: `From ${site.prices.googleAds.from} a month`, tone: 'sand', d: 'Search ads in your own account, with call and WhatsApp tracking. A flat fee; ad spend goes to Google.', href: '/services/google-ads/' },
+  { t: 'Enquiries and follow up', art: 'follow' as const, go: 'Follow-up plan', price: `From ${plan('lead-follow-up')} a month`, tone: 'sky', d: 'Forms that reach you, a lead list your team can use and a plain monthly report.', href: '/pricing/lead-follow-up/' },
 ];
-const why = [
-  { icon: 'phone', t: 'Phone first', d: 'We design for the small screen in your customer’s hand, then scale up.' },
-  { icon: 'tag', t: 'Prices in writing', d: 'Starting prices are on our site. You get a fixed price before you pay.' },
-  { icon: 'lock', t: 'You own it', d: 'The site, domain, content and accounts are yours once paid for.' },
+const who = [
+  ['Local businesses and clinics', 'More calls and visits from people nearby.', '/industries/clinics/', 'For clinics'],
+  ['B2B and manufacturers', 'Product pages and quote requests for longer sales.', '/pricing/b2b-catalogue/', 'B2B catalogue plan'],
+  ['Startups and product teams', 'A working product, not a mock-up.', '/pricing/web-app/', 'Web app plan'],
+  ['Agencies', 'Development capacity under your name.', '/contact/', 'Talk to us'],
 ];
-const checks = ['Mobile experience', 'Page speed', 'Search basics', 'Google Business Profile', 'Contact journey', 'Clarity and trust'];
 const steps = [
-  { t: 'Audit', art: 'audit', you: 'Send us your website.', get: 'The top three fixes, in priority order.' },
-  { t: 'Plan', art: 'plan', you: 'Tell us your goals and budget.', get: 'A written scope and price before any work starts.' },
-  { t: 'Build', art: 'build', you: 'Send your content and approve each page.', get: 'A working site you can review on your phone.' },
-  { t: 'Launch', art: 'launch', you: 'Approve the final version.', get: 'A live site with tracking, redirects from your old site and a handover.' },
-  { t: 'Improve', art: 'improve', you: 'Read a short monthly report.', get: 'The next fixes, based on real calls and messages.' },
+  ['Audit', 'We read what you have and name the three things to fix first.'],
+  ['Plan', 'Scope, price and dates in writing before any work starts.'],
+  ['Build', 'You review a working version on your own phone.'],
+  ['Launch', 'Tracking, redirects and a handover. The accounts are yours.'],
+  ['Improve', 'A short monthly report and the next fix.'],
 ];
-const searches = ['website for small business', 'website for shop', 'startup website India', 'website for clinic', 'doctor website design', 'salon website', 'restaurant website', 'coaching centre website', 'local business website', 'small business website India', 'website design cost India', 'local SEO India', 'Google Business Profile setup', 'Google Maps ranking help', 'Google Ads for clinics', 'Google Ads management', 'free website audit', 'website speed check', 'mobile friendly website', 'website with WhatsApp button', 'Hindi website design', 'website redesign', 'clinic near me marketing', 'digital marketing for clinics'];
+const first = faqsEn.filter((f) => /cost|how long|own my|guarantee|free audit|talk to each/i.test(f.q)).slice(0, 6);
+const find = [
+  { t: 'By business', icon: 'users', links: [['Clinic website design', '/industries/clinics/'], ['Dental clinic website design', '/industries/clinics/dental/'], ['Physiotherapy clinic websites', '/industries/clinics/physiotherapy/'], ['Hearing clinic websites', '/industries/clinics/hearing/'], ['B2B and manufacturer websites', '/pricing/b2b-catalogue/'], ['E-commerce website design', '/pricing/online-store/']] },
+  { t: 'By question', icon: 'search', links: [['Website design cost in India', '/pricing/'], ['Clinic website cost', '/guides/clinic-website-cost/'], ['Website maintenance charges', '/pricing/website-care/'], ['Local SEO package price', '/pricing/local-seo/'], ['Google Ads management charges', '/pricing/ads-management/'], ['Business not showing on Google?', '/guides/business-not-showing-on-google/'], ['Free website audit', '/free-audit/']] },
+  { t: 'By place', icon: 'pin', links: [['Website design in Delhi NCR', '/website-design-delhi/'], ['Clinic website design in Delhi', '/industries/clinics/delhi/'], ['Website design from India, for clients abroad', '/website-design-from-india/'], ['हिन्दी में वेबसाइट और लोकल SEO', '/hi/']] },
+];
+const faqs = [...first, ...faqsEn.filter((f) => !first.includes(f))]; // six shown, then a link to all of them
+const checks = ['Mobile experience', 'Page speed', 'Search basics', 'Google Business Profile', 'Contact journey', 'Clarity and trust'];
+// plain answers first, so people and AI assistants can quote them
+const answers = [
+  ['What does Groww-It do?', `${site.name} designs and builds websites and web apps, sets up local search and Google Business Profiles, and runs Google Ads for businesses ${site.area}.`],
+  ['Who is it for?', 'Local businesses and clinics, B2B and manufacturing firms, startups, and agencies that need development help.'],
+  ['Where do you work?', `We meet clients in person in ${site.meetCity} and work remotely with businesses everywhere else.`],
+  ['How do I start?', `Send your website on WhatsApp or through the form. You get the top three fixes, free, within ${site.replyTime}.`],
+];
+const schema = services.map((x) => ({ '@type': 'Service', name: x.t, description: x.d, provider: { '@id': `${site.url}/#org` }, areaServed: ['India', 'Worldwide'] }));
 ---
-<Base
-  alt="/hi/"
-  home
-  title={`${site.name}: websites, local SEO and Google Ads for any business`}
-  description={`We build fast websites and set up local search so more people call or WhatsApp you. Get a free website audit from ${site.name}.`}
->
-  <section class="wrap hero" aria-labelledby="hero-h">
-    <div>
-      <div class="pill"><Icon name="search" />Websites &amp; local search for businesses {site.area}</div>
-      <h1 id="hero-h">We build websites that turn <em>searches into calls.</em></h1>
-      <p class="lead">For shops, services, startups, clinics and every local business that wants more people to find them, trust them and get in touch.</p>
-            <form class="auditbox" id="hero-form" action={site.whatsappHref} method="get" data-hero-form data-wa={auditWa('en', Astro.url.pathname)}>
-        <label class="sr-only" for="hero-site">Your website, for example yourbusiness.com</label>
-        <input id="hero-site" name="text" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="Your website, e.g. yourbusiness.com" />
-        <button class="btn" type="submit">{auditCta} <span aria-hidden="true">↗</span></button>
-      </form>
-      <ul class="tagrow" aria-label="What we do">{site.taglineKeywords.map((k, i) => <li><Icon name={['phone', 'pin', 'growth'][i]} />{k}</li>)}</ul>
-      <p class="subnote">No website yet? Send us your Google profile or message us.</p>
-      <a class="btn btn--wa btn--wa-hero" href={waHere(Astro.url.pathname)}><WaIcon />Message us on WhatsApp</a>
-    </div>
-
-    <div class="heroart"><HeroArt /></div>
-  </section>
-
-  <div class="strip">
-    <div class="wrap strip-inner">
-      <span><Icon name="phone" /><b>Websites</b> that load fast</span>
-      <span><Icon name="pin" /><b>Google profiles</b> that are complete</span>
-      <span><Icon name="growth" /><b>Ads</b> you can track</span>
-    </div>
-  </div>
-
-  <section class="section services" id="services" aria-labelledby="services-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="services-h">Start with what is costing you customers</h2>
-        <p>Pick the problem you have today.</p>
-      </div>
-      <div class="service-list rail" tabindex="0">
-        {services.map((s) => (
-          <a class="service" href={s.href}>
-            <span class="service-num">{s.n}</span>
-            <span class="service-art"><Illustration name={s.art} /></span>
-            <span class="service-text">
-              <h3>{s.title}</h3>
-              <span class="service-body"><strong>{s.outcome}</strong>{s.items}</span>
-            </span>
-            <span class="service-price">From {s.price.from} <small>{s.price.unit}</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
-      <p class="service-note">{site.priceNote} Ad spend is paid to Google, not to us.</p>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="band-h">
-    <div class="wrap band-inner">
-      <div>
-        <h2 id="band-h">Find out what your website is losing</h2>
-        <div class="report" aria-hidden="true">
-          <p class="report-head"><span>Your audit</span><b>Top 3 fixes</b></p>
-          {[1, 2, 3].map((n) => <div class="report-row"><span class="report-n">{n}</span><i class="bar"></i><i class="bar bar--short"></i></div>)}
-          <p class="report-tag">Sample layout</p>
+<Base alt="/hi/" home schema={schema} title={`Website design, local SEO and Google Ads in India | ${site.name}`} description="Websites, web apps, local SEO and Google Ads for small businesses in India and abroad. Prices in writing, you own everything. Get a free website audit.">
+  <div class="pv">
+    <section class="pv-hero" aria-labelledby="hero-h">
+      <div class="wrap">
+        <p class="pv-kicker">Website design, local SEO and Google Ads for businesses {site.area}</p>
+        <h1 id="hero-h"><span>Websites and software,</span> <strong>built to a higher standard.</strong></h1>
+        <div class="pv-hero-foot">
+          <p>An engineering studio for growing businesses {site.area}. The people you talk to are the people who build.</p>
+          <div class="pv-actions">
+            <a class="btn btn--light" href="#audit">Start a project <span aria-hidden="true">↗</span></a>
+            <a class="link" href="#work">See client work</a>
+          </div>
         </div>
       </div>
-      <div>
-        <ul class="checklist">{checks.map((c) => <li class="check">{c}</li>)}</ul>
-        <p class="band-get"><b>You get:</b> the top three fixes in priority order, from a person. We reply within {site.replyTime}.</p>
-        <a class="btn" href={auditWa('en', Astro.url.pathname)}>{auditCta} <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section sand-section" id="why" aria-labelledby="why-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="why-h">Built to be simple to trust</h2>
-        <p>Three promises we keep on every project.</p>
-      </div>
-      <ul class="cards cards--3 cards--big rail" tabindex="0">
-        {why.map((w) => (
-          <li class="card card--paper"><span class="card-icon"><Icon name={w.icon} /></span><h3>{w.t}</h3><p>{w.d}</p></li>
+    <section class="pv-show" aria-label="Client websites">
+      <input type="checkbox" id="pv-pause" class="sr-only" />
+      <div class="pv-stage">
+        {work.map((w, i) => (
+          <div class="pv-win pv-slide">
+            <span class="pv-title" data-name={w.name} aria-hidden="true"></span>
+            <Picture src={shot(`${w.id}-d`)} formats={['avif', 'webp']} widths={[640, 960, 1440]} sizes="(min-width: 900px) 66vw, 88vw" alt={`The ${w.name} website`} quality={62} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+          </div>
         ))}
-      </ul>
-    </div>
-  </section>
+      </div>
+      <div class="pv-bar">
+        <span class="pv-ticks" aria-hidden="true">{work.map(() => <i></i>)}</span>
+        <label for="pv-pause"><span class="pv-off">Pause motion</span><span class="pv-on">Play motion</span></label>
+      </div>
+    </section>
 
-  <section class="wrap section" id="process" aria-labelledby="process-h">
-    <div class="section-head">
-      <h2 id="process-h">You will always know what happens next</h2>
-      <p>Five steps. At each one you know what we need and what you get.</p>
-    </div>
-    <ol class="process rail" tabindex="0">
-      {steps.map((s, i) => (
-        <li class="step">
-          <span class="step-icon"><Illustration name={s.art} /></span>
-          <small>0{i + 1}</small>
-          <h3>{s.t}</h3>
-          <p><b>You:</b> {s.you}</p>
-          <p><b>You get:</b> {s.get}</p>
-        </li>
+    <section class="pv-intro wrap" aria-label="How we think">
+      <p>Most small business websites are templates with a logo changed. <span>We start with what your customer is trying to do, then design and build everything around that.</span></p>
+      <Illustration name="versus" />
+    </section>
+
+    <section class="wrap pv-short" aria-labelledby="short-h">
+      <h2 class="sec-title" id="short-h">{site.name}, in short</h2>
+      <div class="pv-answers">
+        {answers.map(([q, a], i) => (
+          <div>
+            <Icon name={['target', 'users', 'pin', 'chat'][i]} />
+            {i < answers.length - 1 && <svg class="pv-wave" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 46C70 10 130 74 210 52S340 8 400 34V90H0Z"/><path d="M0 66C90 40 150 88 240 70S350 44 400 60V90H0Z"/></svg>}
+            <h3>{q}</h3>
+            <p>{a}</p>
+            {i === answers.length - 1 && <a class="btn btn--wa" href={waHere(Astro.url.pathname)}><WaIcon />Message us on WhatsApp</a>}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-h">
+      <div class="wrap pv-head">
+        <h2 class="sec-title" id="work-h">Client work</h2>
+        <nav aria-label="Jump to a client">{work.map((w) => <a href={`#case-${w.id}`}>{w.name}</a>)}</nav>
+      </div>
+      <div class="pv-row pv-cases" tabindex="0" role="group" aria-label="Client stories, scrolls sideways">
+      {work.map((w) => (
+        <article id={`case-${w.id}`} class={`pv-case pv-case--${w.id}`}>
+          <div class="wrap">
+            <header>
+              <h3>{w.name}</h3>
+              <p>{w.line}</p>
+              <a class="link" href={`/work/${w.slug}/`}>Read the case study<span class="sr-only"> for {w.name}</span> ↗</a>
+            </header>
+            <div class="pv-devices">
+              <div class="pv-win"><div class="pv-views">
+                {['d', 's1', 's2'].map((v, i) => <Picture src={shot(`${w.id}-${v}`)} formats={['avif', 'webp']} widths={[640, 960, 1440]} quality={62} sizes="(min-width: 900px) 980px, 92vw" alt={i === 0 ? `${w.name} on a desktop` : ''} loading="lazy" decoding="async" />)}
+              </div></div>
+              <div class="pv-hand"><Picture src={shot(`${w.id}-m`)} formats={['avif', 'webp']} widths={[240, 480, 720]} sizes="(min-width: 900px) 250px, 30vw" alt={`${w.name} on a phone`} loading="lazy" decoding="async" /></div>
+            </div>
+            <dl>{w.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          </div>
+        </article>
       ))}
-    </ol>
-  </section>
+      </div>
+    </section>
 
-  <Searches title="What people search for" lead="The plain phrases people type when they need a website, a Google profile or ads. If one sounds like you, send us your site." items={searches} />
-  <Faq items={faqs} />
+    <section class="band pv-band" aria-labelledby="band-h">
+      <div class="wrap band-inner">
+        <div>
+          <h2 id="band-h">Find out what your website is losing</h2>
+          <div class="report" aria-hidden="true">
+            <p class="report-head"><span>Your audit</span><b>Top 3 fixes</b></p>
+            {[1, 2, 3].map((n) => <div class="report-row"><span class="report-n">{n}</span><i class="bar"></i><i class="bar bar--short"></i></div>)}
+            <p class="report-tag">Sample layout</p>
+          </div>
+        </div>
+        <div>
+          <ul class="checklist">{checks.map((c) => <li class="check">{c}</li>)}</ul>
+          <p class="band-get"><b>You get:</b> the top three fixes in priority order, from a person. We reply within {site.replyTime}.</p>
+          <a class="btn" href={auditWa('en', Astro.url.pathname)}>{auditCta} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
 
-  <AuditForm />
-  <StickyBar slot="after" />
+    <section class="wrap pv-sec" id="services" aria-labelledby="do-h">
+      <h2 class="sec-title" id="do-h">Our services</h2>
+      <ul class="pv-row pv-services" tabindex="0" aria-label="Services, scrolls sideways">
+        {services.map((s) => <li><a href={s.href}><div class={`pv-art pv-art--${s.tone}`}><Illustration name={s.art} /></div><div class="pv-text"><h3>{s.t}</h3><p>{s.d}</p><b class="pv-price">{s.price}</b><span class="pv-go">{s.go} <span aria-hidden="true">→</span></span></div></a></li>)}
+      </ul>
+    </section>
+
+    <section class="pv-night" aria-labelledby="who-h">
+      <div class="wrap">
+        <h2 class="sec-title" id="who-h">Who we work with</h2>
+        <ul class="pv-who" tabindex="0">{who.map(([t, d, href, go]) => <li><h3>{t}</h3><p>{d}</p><a href={href}>{go} <span aria-hidden="true">→</span></a></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="wrap pv-sec pv-process" aria-labelledby="steps-h">
+      <div class="pv-head">
+        <h2 class="sec-title" id="steps-h">How a project runs</h2>
+        <a class="link" href="/pricing/">See pricing ↗</a>
+      </div>
+      <ol class="pv-row" tabindex="0" aria-label="Project steps, scrolls sideways">{steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    </section>
+
+    <section class="wrap pv-sec" aria-labelledby="find-h">
+      <h2 class="sec-title" id="find-h">Find what you came for</h2>
+      <div class="pv-find rail" tabindex="0" role="group" aria-label="Pages by business, question and place, scrolls sideways">
+        {find.map((c) => (
+          <div>
+            <h3><Icon name={c.icon} />{c.t}</h3>
+            <ul>{c.links.map(([t, href]) => <li><a href={href} lang={href === '/hi/' ? 'hi' : undefined}>{t}<span aria-hidden="true">→</span></a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <AuditForm />
+    <Faq items={faqs} />
+
+    <aside class="pv-dock" aria-label="Contact us now">
+      <a class="pv-dock-call" href={site.phoneHref}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Call</span></a>
+      <a class="pv-dock-wa" href={waHere(Astro.url.pathname)}><WaIcon /><span>WhatsApp</span></a>
+      <a class="pv-dock-book" href="/book/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15.500l2 2 4-4"/></svg><span>Book a call</span></a>
+    </aside>
+  </div>
 </Base>

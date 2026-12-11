@@ -1,113 +1,152 @@
 ---
-// One plan: price, what is in, what is not, how it runs. Used by /pricing/<plan>/ (rupees) and /pricing/international/<plan>/ (US dollars).
+// One plan: price, what is in, what is not, how it runs. Used by /pricing/<plan>/ (rupees), /pricing/international/<plan>/ (US dollars)
+// and /hi/pricing/<plan>/ (Hindi; the dollar build of it is what visitors abroad get).
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import Illustration from './Illustration.astro';
 import Faq from './Faq.astro';
 import CtaBand from './CtaBand.astro';
-import { site } from '../config/site';
-import { planLook } from '../config/ui';
+import { site, abroad } from '../config/site';
+import { planLook, langOf } from '../config/ui';
 import { planDetails } from '../content/plans';
+import { planDetailsHi } from '../content/plans-hi';
 
 const { slug, usd = false } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const hi = lang === 'hi';
+const k = hi ? 'hi' : 'en';
+const dollars = usd || (hi && abroad);
 const monthly = site.marketingPlans.some((p) => p.slug === slug);
 const group: any[] = (monthly ? site.marketingPlans : site.websitePlans).map((p: any, i: number) => ({ ...p, n: i + 1 }));
 const plan = group.find((p) => p.slug === slug)!;
-const d = planDetails[slug];
-const root = usd ? '/pricing/international/' : '/pricing/';
-const amount: string = usd ? plan.usd : plan.price;
+const d = (hi ? planDetailsHi : planDetails)[slug];
+const root = hi ? '/hi/pricing/' : usd ? '/pricing/international/' : '/pricing/';
+const indiaOnly = dollars && !('usd' in plan); // no dollar price: not sold abroad
+const priceOf = (p: any): string => (usd ? p.usd : dollars && !('usd' in p) ? '' : p.price);
+const amount = priceOf(plan);
 const setup: string | undefined = usd ? plan.setupUsd : plan.setup;
-const unit = [monthly ? 'a month' : 'one-time', setup && `plus ${setup} one-time setup`, plan.quoted && 'quoted for your project'].filter(Boolean).join(', ');
-const cost = amount ? `${plan.name} starts from ${amount}, ${unit}.` : `${plan.name} is quoted for your project.`;
-const facts = [
-  ['Price', 'Fixed in writing before you pay'],
-  ['Payment', monthly ? 'Month by month, first month in advance' : usd ? '50% to start, 50% before handover' : '50% to start, 50% after the work'],
-  monthly ? ['Your accounts', 'In your name, and they stay yours'] : ['After launch', `${site.supportDays} days of free fixes`],
-  ['Reply', `Within ${site.replyTime}`],
-];
-const others = group.filter((p) => p.slug !== slug && (!usd || 'usd' in p));
+const t = hi
+  ? { pricing: 'कीमतें', monthly: 'मासिक प्लान', once: 'एकमुश्त काम', tag: planLook[slug][2], from: 'शुरुआती कीमत', quoted: 'आपके प्रोजेक्ट के लिए कोटेशन', indiaOnly: 'यह प्लान सिर्फ़ भारत के लिए है', aside: 'कीमत और शर्तें',
+      unit: [monthly ? 'प्रति माह' : 'एकमुश्त', setup && `साथ में ${setup} एक बार का सेटअप`, plan.quoted && 'कोटेशन पर'],
+      facts: [['कीमत', 'भुगतान से पहले लिखित में तय'], ['भुगतान', monthly ? 'महीने-दर-महीने, पहला महीना अग्रिम' : dollars ? '50% शुरू में, 50% सौंपने से पहले' : '50% शुरू में, 50% काम के बाद'], monthly ? ['आपके अकाउंट', 'आपके नाम पर, और आपके ही रहते हैं'] : ['लॉन्च के बाद', `${site.supportDays} दिन मुफ़्त सुधार`], ['जवाब', `${site.replyTimeHi} में`]],
+      ask: `${plan.name} के बारे में पूछिए`, audit: 'या पहले मुफ़्त वेबसाइट ऑडिट लीजिए', auditHref: '/hi/free-audit/', wa: `नमस्ते, मुझे ${plan.name} प्लान के बारे में जानकारी चाहिए।`,
+      get: 'आपको क्या मिलता है', not: 'इस प्लान में नहीं', notLede: 'पहले ही बता रहे हैं, ताकि बिल में कोई हैरानी न हो।', run: 'काम कैसे चलता है', you: 'आप', youGet: 'आपको मिलता है', need: 'हमें आपसे क्या चाहिए', other: 'यह वाला नहीं चाहिए?', all: 'सारे प्लान देखिए ↗', card: (v: string) => (v ? `${v} से` : 'कोटेशन पर'),
+      desc: `${plan.who.hi}। ${amount ? `${amount} से। ` : ''}देखिए क्या शामिल है, क्या नहीं और काम कैसे चलता है।`,
+      faqTitle: `${plan.name} के बारे में`, cta: 'अपने प्रोजेक्ट की तय कीमत पाइए', ctaText: `बताइए आपको क्या चाहिए। हम ${site.replyTimeHi} में जवाब देते हैं।` }
+  : { pricing: 'Pricing', monthly: 'Monthly plan', once: 'One-time project', tag: planLook[slug][1], from: 'Starts from', quoted: 'Quoted for your project', indiaOnly: 'This plan is for India only', aside: 'Price and terms',
+      unit: [monthly ? 'a month' : 'one-time', setup && `plus ${setup} one-time setup`, plan.quoted && 'quoted for your project'],
+      facts: [['Price', 'Fixed in writing before you pay'], ['Payment', monthly ? 'Month by month, first month in advance' : dollars ? '50% to start, 50% before handover' : '50% to start, 50% after the work'], monthly ? ['Your accounts', 'In your name, and they stay yours'] : ['After launch', `${site.supportDays} days of free fixes`], ['Reply', `Within ${site.replyTime}`]],
+      ask: `Ask about ${plan.name}`, audit: 'Or get a free website audit first', auditHref: '/free-audit/', wa: `Hi, I would like to know about the ${plan.name} plan.`,
+      get: 'What you get', not: 'Not in this plan', notLede: 'Said now, so nothing surprises you on the invoice.', run: 'How it runs', you: 'You', youGet: 'You get', need: 'What we need from you', other: 'Not quite this one?', all: 'Compare all plans ↗', card: (v: string) => (v ? `From ${v}` : 'Quoted'),
+      desc: `${plan.name}: ${plan.who.en}. ${amount ? `From ${amount}. ` : ''}See what is included, what is not and how the work runs.`,
+      faqTitle: `About ${plan.name}`, cta: 'Get a fixed price for your project', ctaText: `Tell us what you need. We reply within ${site.replyTime}.` };
+const unit = t.unit.filter(Boolean).join(', ');
+// Search wording per plan (docs/keyword-plan.md). Kept short: " | Groww-It" is added.
+const seoTitle: Record<string, [string, string]> = {
+  'starter-site': ['Starter website price for small business', 'छोटे व्यवसाय की वेबसाइट की कीमत'],
+  'business-site': ['Small business website design price', 'बिज़नेस वेबसाइट डिज़ाइन की कीमत'],
+  'business-seo': ['Website design with SEO: price', 'SEO के साथ वेबसाइट की कीमत'],
+  'online-store': ['E-commerce website design price', 'ऑनलाइन स्टोर वेबसाइट की कीमत'],
+  'b2b-catalogue': ['B2B and manufacturer website price', 'B2B कैटलॉग वेबसाइट की कीमत'],
+  'web-app': ['Web app development cost', 'वेब ऐप बनाने की कीमत'],
+  'website-care': ['Website maintenance charges', 'वेबसाइट मेंटेनेंस का खर्च'],
+  'lead-follow-up': ['WhatsApp lead follow-up price', 'WhatsApp लीड फ़ॉलो-अप की कीमत'],
+  'local-seo': ['Local SEO package price', 'लोकल SEO पैकेज की कीमत'],
+  'ads-management': ['Google Ads management charges', 'Google Ads मैनेजमेंट का खर्च'],
+  'full-marketing': ['SEO and content marketing package', 'SEO और कंटेंट मार्केटिंग पैकेज'],
+};
+const quoted = indiaOnly ? t.indiaOnly : t.quoted;
+const others = group.filter((p) => p.slug !== slug && (!dollars || 'usd' in p));
 const start = Math.max(0, others.findIndex((p) => p.n > plan.n));
 const near = [...others.slice(start), ...others.slice(0, start)].slice(0, 3);
-const ask = site.waLink(`Hi, I would like to know about the ${plan.name} plan.`);
-const crumbs = [{ name: 'Pricing', href: root }, { name: plan.name, href: `${root}${slug}/` }];
-const faqs = [
-  { q: `How much does ${plan.name} cost?`, a: `${cost} ${usd ? 'Prices are before taxes.' : site.priceNote} The final price is fixed in writing before you pay.` },
-  { q: 'When do I pay?', a: usd ? site.paymentStagesAbroad : site.paymentStages },
-  { q: 'How long does it take?', a: monthly ? 'It runs month by month. The written quote states any minimum period.' : `The dates are in your written quote. Most five-page sites take ${site.timeline} from the day we receive the content.` },
-  { q: 'Who owns the work?', a: site.ownership },
-];
+const ask = site.waLink(t.wa);
+const crumbs = [{ name: t.pricing, href: root }, { name: plan.name, href: `${root}${slug}/` }];
+const faqs = hi
+  ? [
+      { q: `${plan.name} की कीमत कितनी है?`, a: amount ? `${plan.name} ${amount} से शुरू होता है, ${unit}। ${site.hi.priceNote} अंतिम कीमत भुगतान से पहले लिखित में तय होती है।` : indiaOnly ? `${t.indiaOnly}।` : `${plan.name} का कोटेशन आपके प्रोजेक्ट के हिसाब से बनता है।` },
+      { q: 'भुगतान कब करना है?', a: site.hi.paymentStages },
+      { q: 'इसमें कितना समय लगता है?', a: slug === 'local-seo' ? `कम से कम ${site.bundle.minMonths} महीने, फिर महीने-दर-महीने।` : monthly ? 'यह महीने-दर-महीने चलता है। कोई न्यूनतम अवधि हो तो लिखित कोटेशन में होती है।' : `तारीख़ें आपके लिखित कोटेशन में होती हैं। ज़्यादातर पाँच पेज की साइट में आपकी सामग्री मिलने के दिन से ${site.hi.timeline} लगते हैं।` },
+      { q: 'काम का मालिक कौन है?', a: site.hi.ownership },
+    ]
+  : [
+      { q: `How much does ${plan.name} cost?`, a: `${amount ? `${plan.name} starts from ${amount}, ${unit}.` : `${plan.name} is quoted for your project.`} ${dollars ? 'Prices are before taxes.' : site.priceNote} The final price is fixed in writing before you pay.` },
+      { q: 'When do I pay?', a: dollars ? site.paymentStagesAbroad : site.paymentStages },
+      { q: 'How long does it take?', a: slug === 'local-seo' ? `There is a ${site.bundle.minMonths}-month minimum, then it runs month by month.` : monthly ? 'It runs month by month. The written quote states any minimum period.' : `The dates are in your written quote. Most five-page sites take ${site.timeline} from the day we receive the content.` },
+      { q: 'Who owns the work?', a: site.ownership },
+    ];
 ---
 <Base
   noindex={usd}
   modified="2026-12-11"
-  title={`${plan.name}: price and what is included | ${site.name}`}
-  description={`${plan.name}: ${plan.who.en}. ${amount ? `From ${amount}. ` : ''}See what is included, what is not and how the work runs.`}
+  alt={usd ? undefined : `${hi ? '' : '/hi'}/pricing/${slug}/`}
+  title={`${seoTitle[slug][hi ? 1 : 0]} | ${site.name}`}
+  description={t.desc}
   crumbs={crumbs}
 >
   <div class={`pp plan--${plan.n}`}>
     <section class="pp-hero" aria-labelledby="page-h">
       <div class="wrap">
-        <Breadcrumbs crumbs={[{ name: 'Pricing', href: root }, { name: plan.name }]} />
+        <Breadcrumbs crumbs={[{ name: t.pricing, href: root }, { name: plan.name }]} />
         <div class="pp-top">
           <div class="pp-copy">
-            <p class="pp-tag">{monthly ? 'Monthly plan' : 'One-time project'} · {planLook[slug][1]}</p>
+            <p class="pp-tag">{monthly ? t.monthly : t.once} · {t.tag}</p>
             <h1 id="page-h">{plan.name}</h1>
-            <p class="pp-hook">{plan.hook.en}</p>
-            <p class="pp-who">{plan.who.en}.</p>
+            <p class="pp-hook">{plan.hook[k]}</p>
+            <p class="pp-who">{plan.who[k]}{hi ? '।' : '.'}</p>
             <div class="pp-art"><Illustration name={planLook[slug][0]} /></div>
           </div>
-          <aside class="pp-price" aria-label="Price and terms">
-            {amount ? <><p class="pp-from">Starts from</p><p class="pp-amount">{amount}</p><p class="pp-unit">{unit}</p></> : <p class="pp-amount pp-amount--q">Quoted for your project</p>}
-            <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-            <a class="btn" href={ask}>Ask about {plan.name} <span aria-hidden="true">↗</span></a>
-            <a class="pp-audit" href="/free-audit/">Or get a free website audit first</a>
+          <aside class="pp-price" aria-label={t.aside}>
+            {amount ? <><p class="pp-from">{t.from}</p><p class="pp-amount">{amount}</p><p class="pp-unit">{unit}</p></> : <p class="pp-amount pp-amount--q">{quoted}</p>}
+            <dl>{t.facts.map(([key, v]) => <div><dt>{key}</dt><dd>{v}</dd></div>)}</dl>
+            <a class="btn" href={ask}>{t.ask} <span aria-hidden="true">↗</span></a>
+            <a class="pp-audit" href={t.auditHref}>{t.audit}</a>
           </aside>
         </div>
       </div>
     </section>
 
     <section class="wrap section" aria-labelledby="in-h">
-      <div class="sec-head"><h2 class="sec-title" id="in-h">What you get</h2></div>
-      <ul class="pp-in">{plan.en.map((f: string) => <li>{f}</li>)}</ul>
+      <div class="sec-head"><h2 class="sec-title" id="in-h">{t.get}</h2></div>
+      <ul class="pp-in rail" tabindex="0">{plan[k].map((f: string) => <li>{f}</li>)}</ul>
     </section>
 
     <section class="wrap" aria-labelledby="out-h">
       <div class="pp-out">
-        <div><h2 id="out-h">Not in this plan</h2><p>Said now, so nothing surprises you on the invoice.</p></div>
+        <div><h2 id="out-h">{t.not}</h2><p>{t.notLede}</p></div>
         <ul>{d.notIncluded.map((f) => <li>{f}</li>)}</ul>
       </div>
     </section>
 
     <section class="wrap section" aria-labelledby="run-h">
-      <div class="sec-head"><h2 class="sec-title" id="run-h">How it runs</h2></div>
-      <ol class="pp-line">{d.steps.map((s) => <li><h3>{s.t}</h3><p><b>You</b>{s.you}</p><p class="pp-get"><b>You get</b>{s.get}</p></li>)}</ol>
+      <div class="sec-head"><h2 class="sec-title" id="run-h">{t.run}</h2></div>
+      <ol class="pp-line rail" tabindex="0">{d.steps.map((s) => <li><h3>{s.t}</h3><p><b>{t.you}</b>{s.you}</p><p class="pp-get"><b>{t.youGet}</b>{s.get}</p></li>)}</ol>
     </section>
 
     <section class="section sand-section" aria-labelledby="need-h">
       <div class="wrap">
-        <div class="sec-head"><h2 class="sec-title" id="need-h">What we need from you</h2></div>
+        <div class="sec-head"><h2 class="sec-title" id="need-h">{t.need}</h2></div>
         <ul class="pp-needs">{d.needs.map((n) => <li>{n}</li>)}</ul>
       </div>
     </section>
 
     <section class="wrap section" aria-labelledby="other-h">
-      <div class="sec-head"><h2 class="sec-title" id="other-h">Not quite this one?</h2></div>
-      <ul class="pp-others">
+      <div class="sec-head"><h2 class="sec-title" id="other-h">{t.other}</h2></div>
+      <ul class="pp-others rail" tabindex="0">
         {near.map((p) => (
           <li class={`plan--${p.n}`}>
             <a href={`${root}${p.slug}/`}>
               <span class="pp-mini"><Illustration name={planLook[p.slug][0]} /></span>
               <b>{p.name}</b>
-              <span>{p.hook.en}</span>
-              <strong>{(usd ? p.usd : p.price) ? `From ${usd ? p.usd : p.price}` : 'Quoted'} <span aria-hidden="true">→</span></strong>
+              <span>{p.hook[k]}</span>
+              <strong>{t.card(priceOf(p))} <span aria-hidden="true">→</span></strong>
             </a>
           </li>
         ))}
       </ul>
-      <p class="pp-all"><a class="link" href={root}>Compare all plans ↗</a></p>
+      <p class="pp-all"><a class="link" href={root}>{t.all}</a></p>
     </section>
   </div>
 
-  <Faq items={faqs} title={`About ${plan.name}`} />
-  <CtaBand title="Get a fixed price for your project" text={`Tell us what you need. We reply within ${site.replyTime}.`} />
+  <Faq items={faqs} title={t.faqTitle} />
+  <CtaBand title={t.cta} text={t.ctaText} />
 </Base>

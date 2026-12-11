@@ -7,8 +7,8 @@ export const services = {
   'website-design': {
     name: 'Website design',
     art: 'website' as const,
-    title: 'Website design for any business',
-    description: 'Mobile-first websites with clear contact paths, fast loading and basic SEO. See what is included, the starting price and how it works.',
+    title: 'Website design for small businesses in India',
+    description: 'Small business website design in India: mobile-first, fast, with clear contact paths. See what is included, the price and how it works.',
     h1: 'A website that makes the next step obvious',
     lede: 'Most of your visitors arrive on a phone and want one thing: to call, message or find you. We build the site around that.',
     signs: [
@@ -61,7 +61,7 @@ export const services = {
     name: 'Local SEO',
     art: 'local-seo' as const,
     title: 'Local SEO and Google Business Profile setup',
-    description: 'We fix your Google Business Profile, local pages and listings so nearby people can find you. Starting price and scope shown.',
+    description: 'Local SEO in India: we fix your Google Business Profile, pages and listings so nearby people find you on Google Maps. Price shown.',
     h1: 'Be easy to find when someone nearby searches',
     lede: 'We set up and tidy the places people look first: your Google Business Profile, your service pages and your listings.',
     signs: [

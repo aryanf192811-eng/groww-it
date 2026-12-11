@@ -8,7 +8,7 @@ const font = `data:font/woff2;base64,${readFileSync('node_modules/@fontsource-va
 const dev = (w) => `data:font/woff2;base64,${readFileSync(`node_modules/@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-${w}-normal.woff2`).toString('base64')}`;
 const MARK = readFileSync('public/logo/mark.svg', 'utf8');
 const pages = [];
-const walk = (dir, rel = '') => { for (const n of readdirSync(dir)) { const p = join(dir, n); if (statSync(p).isDirectory()) { if (n !== '_astro' && n !== 'usd' && n !== 'preview-home') walk(p, `${rel}/${n}`); } else if (n === 'index.html') pages.push({ slug: rel.slice(1).replace(/\//g, '-') || 'home', file: p, rel }); } };
+const walk = (dir, rel = '') => { for (const n of readdirSync(dir)) { const p = join(dir, n); if (statSync(p).isDirectory()) { if (n !== '_astro' && n !== 'usd') walk(p, `${rel}/${n}`); } else if (n === 'index.html') pages.push({ slug: rel.slice(1).replace(/\//g, '-') || 'home', file: p, rel }); } };
 walk('dist');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const html = (kicker, title) => `<!doctype html><meta charset=utf-8><style>
@@ -29,7 +29,7 @@ for (const { slug, file, rel } of pages) {
   const doc = readFileSync(file, 'utf8');
   const h1 = (doc.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '').replace(/&#39;|&#x27;/g, '’').replace(/&amp;/g, '&').trim();
   const hindi = rel.startsWith('/hi');
-  const title = rel === '' ? 'We build websites that turn searches into calls.' : h1;
+  const title = h1;
   const kick = { '': 'Websites and local search, India and abroad', services: 'Service', industries: 'For clinics', work: 'Case study', pricing: 'Pricing', about: 'About us', contact: 'Contact', 'free-audit': 'Free website audit' }[rel.split('/')[1] ?? ''] ?? 'Groww-It';
   const kick2 = hindi ? ({ '/hi': 'भारत और विदेश के लिए वेबसाइट और लोकल सर्च', services: 'सेवा', pricing: 'कीमतें', 'free-audit': 'मुफ़्त वेबसाइट ऑडिट' }[rel === '/hi' ? '/hi' : rel.split('/').pop() === '' ? '' : (rel.split('/')[2] === 'services' ? 'services' : rel.split('/')[2])] ?? kick) : kick;
   await page.setContent(html(kick2, title));

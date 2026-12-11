@@ -95,7 +95,9 @@ if (full) {
   full.addEventListener('input', (e) => { e.target.removeAttribute?.('aria-invalid'); $(`#err-${e.target.name}`, full)?.remove(); });
   // Cloudflare Turnstile loads only when the form is about to be seen, so it never costs the first paint.
   const ts = $('[data-ts]', full);
-  if (ts && 'IntersectionObserver' in window && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { // not on a local preview: the widget only works on our own domains
+  if (ts && 'IntersectionObserver' in window) {
+    // Our real key only works on our own domains. Local previews use Cloudflare's public "always passes" test key.
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ts.dataset.sitekey = '1x00000000000000000000AA';
     new IntersectionObserver((e, o) => {
       if (!e[0].isIntersecting) return;
       o.disconnect(); ts.hidden = false;

@@ -2,12 +2,15 @@ import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 
+// Never call Cloudflare from tests: an empty script stands in for the Turnstile widget.
+test.beforeEach(({ page }) => page.route('https://challenges.cloudflare.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' })));
+
 const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
 const indexable = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
 const all = [...indexable, '/thank-you/'];
 
 test('sitemap lists every indexable page and nothing else', () => {
-  expect(indexable.length).toBe(62);
+  expect(indexable.length).toBe(73);
   expect(indexable).not.toContain('/thank-you/');
 });
 
@@ -81,10 +84,31 @@ test('header stays on screen while scrolling', async ({ page }) => {
   expect((await page.locator('.site-header').boundingBox())!.y).toBe(0);
 });
 
-test('Soundrich is never named on the home page', async ({ request }) => {
-  for (const path of ['/']) {
-    const html = await (await request.get(path)).text();
-    expect(html.toLowerCase(), path).not.toContain('soundrich hearing');
+test('every link to a place further down lands on that place', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1366, height: 768 });
+  for (const path of ['/', '/hi/', '/pricing/', '/hi/pricing/', '/industries/clinics/', '/work/soundrich-hearing/', '/services/website-design/']) {
+    await page.goto(path);
+    const targets: string[] = await page.locator('a[href]').evaluateAll((as, here) => [...new Set(as.map((a) => new URL((a as HTMLAnchorElement).href)).filter((u) => u.origin === location.origin && u.hash.length > 1).map((u) => u.pathname + u.hash))], path);
+    for (const t of targets) {
+      const [to, hash] = t.split('#');
+      if (hash === 'main' || hash.startsWith('case-')) continue; // skip link has its own test; case cards scroll sideways
+      await page.goto(path);
+      await page.goto(to === path ? `${path}#${hash}` : t);
+      const el = page.locator(`[id="${hash}"]`);
+      await expect(el, `${path} -> ${t}`).toHaveCount(1);
+      await expect.poll(() => el.evaluate((e) => { const r = e.getBoundingClientRect(); const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2; return (r.top > -5 && r.top < 200) || (atEnd && r.top < innerHeight && r.bottom > 0); }), { message: `${path} -> ${t}` }).toBe(true);
+    }
+  }
+});
+
+test('homepage "Start a project" shows the form', async ({ page }) => {
+  for (const width of [390, 1366]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Start a project' }).click();
+    await expect(page.locator('#f-name')).toBeInViewport();
   }
 });
 

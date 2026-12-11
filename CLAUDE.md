@@ -12,7 +12,8 @@ Static Astro site (no UI framework) for an India-wide agency serving clinics and
 ## Rules
 - Every business fact lives in `src/config/site.ts`. Nothing else holds a name, price, contact or link.
 - Never invent clients, results, reviews or statistics. Never promise rankings. Never write "best", "leading", "No. 1", "top". No per-lead or per-patient pricing.
-- Soundrich Hearing may be named wherever it is relevant (work pages, bios, clinics) but never on the homepage, which is about us. All clients have given permission.
+- Soundrich Hearing and other clients may be named wherever relevant, including the homepage (decided 11 December 2026). The homepage shows client work only, not personal projects. All clients have given permission.
+- Before any deploy, follow `docs/release-checklist.md`.
 - Visual first: our own flat illustrations and real screens, no stock photos. Palette and tokens in `src/styles/tokens.css`. Illustrations contain no text.
 - CSP is strict (`script-src 'self'`, `style-src 'self'`): no inline scripts or styles. JavaScript stays under 10 KB compressed and the site must work with it off.
 - Targets: Lighthouse 100 on all four on every indexable page, LCP < 2 s, CLS < 0.05, TBT < 100 ms, homepage < 500 KB.

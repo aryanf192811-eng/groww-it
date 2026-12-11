@@ -1,5 +1,5 @@
 ---
-import { site } from '../config/site';
+import { site, abroad } from '../config/site';
 import { langOf, ui } from '../config/ui';
 const lang = langOf(Astro.url.pathname);
 const t = ui(lang);
@@ -24,7 +24,8 @@ const labels = JSON.stringify({ topics: b.topics, slots: b.slots });
       </div>
       <div class="field">
         <label for="b-whatsapp">{f.wa}</label>
-        <input id="b-whatsapp" name="whatsapp" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="98765 43210" />
+        <input id="b-whatsapp" name="whatsapp" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder={abroad ? '+1 415 555 0132' : '98765 43210'} aria-describedby={abroad ? 'b-whatsapp-hint' : undefined} />
+        {abroad && <p class="field-hint" id="b-whatsapp-hint">{lang === 'hi' ? 'अपने देश के कोड के साथ लिखिए, + से शुरू करके' : 'Start with your country code, for example +1 or +44'}</p>}
       </div>
       <div class="field field--full">
         <label for="b-topic">{b.topic}</label>

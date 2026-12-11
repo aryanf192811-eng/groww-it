@@ -8,7 +8,7 @@ const hi = lang === 'hi';
 const usd = currency === 'usd';
 const { bundle } = site;
 const t = hi
-  ? { web: 'वेबसाइट और सॉफ़्टवेयर', webLede: 'एक बार का भुगतान। अंतिम कीमत पेज, सुविधाओं, सामग्री और समय-सीमा पर निर्भर है।', mkt: 'मासिक प्लान', mktLede: 'वेबसाइट सँभालने और पूछताछ बढ़ाने के लिए। विज्ञापन का बजट आप अलग से देते हैं।', once: 'एकमुश्त', month: 'प्रति माह', setup: (v: string) => `साथ में ${v} एक बार का सेटअप`, quoted: 'कोटेशन पर', ask: 'इस प्लान के बारे में पूछिए', see: 'पूरी जानकारी (अंग्रेज़ी में)', from: 'शुरुआती कीमत', pick: 'हमारा सुझाव', wa: (n: string) => `नमस्ते, मुझे ${n} प्लान के बारे में जानकारी चाहिए।`, offer: 'वेबसाइट और मासिक प्लान साथ लें', terms: [`Business या उससे ऊपर की वेबसाइट किसी मासिक प्लान के साथ लेने पर वेबसाइट पर ${bundle.websiteOff} छूट।`, `ऐसे मासिक प्लान की न्यूनतम अवधि ${bundle.minMonths} महीने है। पहला महीना अग्रिम।`] }
+  ? { web: 'वेबसाइट और सॉफ़्टवेयर', webLede: 'एक बार का भुगतान। अंतिम कीमत पेज, सुविधाओं, सामग्री और समय-सीमा पर निर्भर है।', mkt: 'मासिक प्लान', mktLede: 'वेबसाइट सँभालने और पूछताछ बढ़ाने के लिए। विज्ञापन का बजट आप अलग से देते हैं।', once: 'एकमुश्त', month: 'प्रति माह', setup: (v: string) => `साथ में ${v} एक बार का सेटअप`, quoted: 'कोटेशन पर', ask: 'इस प्लान के बारे में पूछिए', see: 'पूरी जानकारी', from: 'शुरुआती कीमत', pick: 'हमारा सुझाव', wa: (n: string) => `नमस्ते, मुझे ${n} प्लान के बारे में जानकारी चाहिए।`, offer: 'वेबसाइट और मासिक प्लान साथ लें', terms: [`Business या उससे ऊपर की वेबसाइट किसी मासिक प्लान के साथ लेने पर वेबसाइट पर ${bundle.websiteOff} छूट।`, `ऐसे मासिक प्लान की न्यूनतम अवधि ${bundle.minMonths} महीने है। पहला महीना अग्रिम।`] }
   : { web: 'Websites and software', webLede: 'Paid once. The final price depends on pages, features, how ready your content is and your deadline.', mkt: 'Monthly plans', mktLede: 'For looking after your site and bringing in enquiries. You pay any ad budget separately.', once: 'one-time', month: 'a month', setup: (v: string) => `plus ${v} one-time setup`, quoted: 'quoted for your project', ask: 'Ask about this plan', see: 'What’s included', from: 'Starts from', pick: 'Our suggestion', wa: (n: string) => `Hi, I would like to know about the ${n} plan.`, offer: 'Take a website with a monthly plan', terms: [`Take a website at Business level or above with a monthly plan and get ${bundle.websiteOff} off the website.`, `Monthly plans taken this way run for at least ${bundle.minMonths} months. The first month is paid in advance.`] };
 // Outside India: only plans with a `usd` key, in US dollars. An empty price means quoted only.
 const shown = (plans: any[]) => plans.filter((p) => !usd || 'usd' in p).map((p) => ({ ...p, amount: usd ? p.usd : p.price, setupFee: usd ? p.setupUsd : p.setup }));
@@ -43,7 +43,7 @@ const catalogue = {
           <p class="plan-hook">{p.hook[hi ? 'hi' : 'en']}</p>
           <div class="plan-actions">
             <a class="btn btn--sm" href={site.waLink(t.wa(p.name))}>{t.ask} <span aria-hidden="true">↗</span></a>
-            <a class="plan-more" href={`${usd ? '/pricing/international/' : '/pricing/'}${p.slug}/`}>{t.see}<span class="sr-only">: {p.name}</span> <span aria-hidden="true">→</span></a>
+            <a class="plan-more" href={`${hi ? '/hi/pricing/' : usd ? '/pricing/international/' : '/pricing/'}${p.slug}/`}>{t.see}<span class="sr-only">: {p.name}</span> <span aria-hidden="true">→</span></a>
           </div>
         </article>
       ))}

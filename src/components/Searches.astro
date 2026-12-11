@@ -5,5 +5,5 @@ const { title, lead, items } = Astro.props;
 ---
 <section class="wrap section searches" aria-labelledby="searches-h">
   <div class="sec-head"><h2 class="sec-title" id="searches-h">{title}</h2>{lead && <p class="sec-lede">{lead}</p>}</div>
-  <ul class="chips">{items.map((k) => <li class="chip">{k}</li>)}</ul>
+  <ul class="chips" tabindex="0">{items.map((k) => <li class="chip">{k}</li>)}</ul>
 </section>

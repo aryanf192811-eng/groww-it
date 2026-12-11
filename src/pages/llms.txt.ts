@@ -39,13 +39,15 @@ ${site.marketingPlans.map((x) => `  - ${x.name}, from ${x.price} a month${'setup
 - [Clinic website cost](${u('/guides/clinic-website-cost/')}): What each plan includes, what changes the price and the costs people forget.
 ${topicPages.map((t) => `- [${t.h1}](${u(`/${t.slug}/`)}): ${t.description}`).join('\n')}
 - [Pricing](${u('/pricing/')}): Starting prices, other costs and payment terms.
+- Plan pages (what is included, what is not, how it runs): ${[...site.websitePlans, ...site.marketingPlans].map((x) => `[${x.name}](${u(`/pricing/${x.slug}/`)})`).join(', ')}.
+- Client work: [Soundrich Hearing](${u('/work/soundrich-hearing/')}), [Suraj Kumar Waterproofing](${u('/work/suraj-waterproofing/')}), [Scooty Bazaar](${u('/work/scooty-bazaar/')}).
 - [Book a call](${u('/book/')}): Request a call with a founder; the time is confirmed on WhatsApp.
 - [FAQ](${u('/faq/')}): Short answers on price, time, ownership, local SEO and Google Ads.
 - [Our work](${u('/work/')}): Projects built by the three founders, each with a short story of the problem, what was built and where it stands. No results are claimed that we have not measured.
 - [Free website audit](${u('/free-audit/')}): Request the audit.
 - [About](${u('/about/')}): The founders and how we work.
 - [Contact](${u('/contact/')}): How to reach us.
-- Hindi (हिन्दी) pages: [Home](${u('/hi/')}), [Website design](${u('/hi/services/website-design/')}), [Local SEO](${u('/hi/services/local-seo/')}), [Google Ads](${u('/hi/services/google-ads/')}), [Pricing](${u('/hi/pricing/')}), [Free audit](${u('/hi/free-audit/')}), [FAQ](${u('/hi/faq/')}). Same prices and promises as the English pages.
+- Hindi (हिन्दी) pages: [Home](${u('/hi/')}), [Website design](${u('/hi/services/website-design/')}), [Local SEO](${u('/hi/services/local-seo/')}), [Google Ads](${u('/hi/services/google-ads/')}), [Pricing](${u('/hi/pricing/')}), [Free audit](${u('/hi/free-audit/')}), [FAQ](${u('/hi/faq/')}). Each plan also has a Hindi page under ${u('/hi/pricing/')}. Same prices and promises as the English pages.
 - [Privacy policy](${u('/privacy-policy/')})
 - [Terms](${u('/terms/')})
 `;
