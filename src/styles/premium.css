@@ -563,6 +563,12 @@
 @media (max-width: 759px) {
   .foot-contact .f-wa-line { display: none; }
 }
+/* The "more pages" row: one tidy band under the columns, not loose lines. */
+@media (min-width: 700px) {
+  .footer nav.foot-links { margin-top: 36px; gap: 0 24px; }
+  .footer nav.foot-links a { min-height: 36px; }
+  .foot-bar { margin-top: 20px; }
+}
 
 .ts-box { min-height: 65px; grid-column: 1 / -1; }
 

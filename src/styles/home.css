@@ -13,7 +13,7 @@
 :root:has(.pv) .menu-btn { border-color: #ffffff59; color: var(--cream); }
 :root:has(.pv) .lang-ic { color: var(--cream); }
 :root:has(.pv) .lang-switch:hover { background: #ffffff14; }
-@media (max-width: 1079px) {
+@media (max-width: 1199px) { /* same breakpoint as the menu button, or the links turn cream on a cream panel */
   :root:has(.pv) .site-header .nav-links { background: var(--night); border-bottom-color: #ffffff1a; }
   :root:has(.pv) .nav-links a:not(.btn) { border-bottom-color: #ffffff1a; }
 }

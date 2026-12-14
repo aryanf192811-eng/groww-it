@@ -82,6 +82,7 @@ const topics: [RegExp, string, string][] = [
   [/clinics\/physiotherapy\//, 'a website for my physiotherapy clinic', 'मेरे फ़िज़ियोथेरेपी क्लिनिक की वेबसाइट'],
   [/clinic-website-cost/, 'the cost of a clinic website', 'क्लिनिक वेबसाइट की कीमत'],
   [/not-showing-on-google/, 'my business not showing on Google', 'Google पर मेरा व्यवसाय न दिखने'],
+  [/website-design-noida/, 'a website for my business in Noida', 'नोएडा में मेरे व्यवसाय की वेबसाइट'],
   [/website-design-delhi/, 'a website for my business in Delhi', 'दिल्ली में मेरे व्यवसाय की वेबसाइट'],
   [/website-design-from-india/, 'a website for my business outside India', 'भारत के बाहर मेरे व्यवसाय की वेबसाइट'],
   [/industries\/clinics\//, 'a website for my clinic', 'मेरे क्लिनिक की वेबसाइट'],

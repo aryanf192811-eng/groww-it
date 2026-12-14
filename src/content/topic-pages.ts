@@ -60,7 +60,7 @@ export const topicPages: TopicPage[] = [
     slug: 'industries/clinics/dental', kind: 'Service', scene: 'clinics', kicker: 'For dental clinics',
     h1: 'Dental clinic website design',
     lede: 'Someone with a toothache wants to know if you treat it, whether you are open and how to reach you. Everything else comes after.',
-    description: 'Websites for dental clinics with clear treatment pages, today’s hours, directions and one-tap call or WhatsApp booking requests.',
+    description: `Dental clinic websites with treatment pages, appointment and WhatsApp buttons, and Google Maps setup. Written prices from ${entry.price}.`,
     crumbs: [clinics, { name: 'Dental', href: '/industries/clinics/dental/' }],
     cardsTitle: 'What a dental patient looks for',
     cards: [
@@ -117,6 +117,37 @@ export const topicPages: TopicPage[] = [
     related: [cost, delhiClinics, { href: '/services/website-design/', t: 'Website design', d: 'What every site includes' }],
   },
   {
+    slug: 'website-design-noida', kind: 'Service', scene: 'work', kicker: 'For businesses in Noida',
+    h1: 'Website design in Noida',
+    lede: 'Websites for local service businesses in Noida that need a customer to call, message or book an inspection in one tap. Our Noida work is the Suraj Kumar Waterproofing site.',
+    description: `Website design in Noida for service businesses: one-tap call and WhatsApp, clear service pages and a fast mobile site. From ${entry.price}. You own it.`,
+    crumbs: [{ name: 'Website design in Noida', href: '/website-design-noida/' }],
+    cardsTitle: 'What we built for a Noida contractor',
+    cards: [
+      { icon: 'eye', t: 'Explain the problem first', d: 'The Suraj Kumar Waterproofing site opens with a visual explanation of how slab seepage happens, so a worried owner understands before they call.' },
+      { icon: 'search', t: 'Services sorted by part of the building', d: 'Roof, bathroom, basement, tank and commercial work are separated, so a visitor finds their own case quickly.' },
+      { icon: 'chat', t: 'One-tap enquiry', d: 'WhatsApp, call, SMS and email buttons carry a pre-filled message in English or Hinglish.' },
+      { icon: 'pin', t: 'Service area stated plainly', d: 'The areas served and the working radius are written on the page, so nobody has to ask whether you cover them.' },
+      { icon: 'phone', t: 'Built for the phone', d: 'Pages are prerendered, so the first screen opens fast on mobile data.' },
+      { icon: 'lock', t: 'Yours', d: site.ownership },
+    ],
+    listTitle: 'Starting prices',
+    list: [
+      ...(abroad ? [] : [{ t: `${starter.name}, from ${starter.price}`, d: starter.who.en }]),
+      { t: `${business.name}, from ${business.price}`, d: business.who.en },
+      { t: `${businessSeo.name}, from ${businessSeo.price}`, d: businessSeo.who.en },
+    ],
+    noteTitle: 'Before you choose a designer', note: 'Ask to see a real site they built, whose name the domain is in and what you pay every year after launch. Be wary of anyone who promises a ranking.',
+    link: { href: '/work/suraj-waterproofing/', text: 'See the Suraj Kumar Waterproofing case study' },
+    faqs: [
+      { q: 'Have you built a website for a business in Noida?', a: 'Yes. We built a lead-focused website for a waterproofing contractor in Noida. The case study shows the screens and how a visitor becomes an enquiry, and it claims no results we have not measured.' },
+      { q: 'Do you work with businesses in Noida remotely?', a: 'Yes. We work by phone and WhatsApp with businesses across India. Ask us if you would like to meet in person.' },
+      { q: 'How long does a website take?', a: delivery },
+      { q: 'How do I pay?', a: site.paymentStages },
+    ],
+    related: [{ href: '/work/suraj-waterproofing/', t: 'Suraj Kumar Waterproofing', d: 'A Noida contractor site' }, { href: '/pricing/', t: 'All prices', d: 'Website and monthly plans' }, { href: '/services/local-seo/', t: 'Local SEO', d: 'Google profile and local pages' }],
+  },
+  {
     slug: 'website-design-delhi', kind: 'Service', scene: 'about', kicker: `For businesses in ${city}`,
     h1: `Website design in ${city}`,
     lede: `Websites for shops, services, startups and clinics in ${city}. We can meet in person, and you own what we build.`,
@@ -149,9 +180,9 @@ export const topicPages: TopicPage[] = [
   },
   {
     slug: 'guides/business-not-showing-on-google', kind: 'Article', scene: 'audit', kicker: 'Guide',
-    h1: 'Why is my business not showing on Google?',
+    h1: 'Why is my business not showing on Google Maps?',
     lede: 'Usually it is one of a few things you can check yourself in ten minutes. Work down the list in order.',
-    description: 'Check why your business is not showing on Google or Maps: verification, indexing, profile details and what Google says affects ranking.',
+    description: 'The common reasons a business does not appear on Google Search or Maps, and how to fix each one. Ask us for a free check of your listing.',
     crumbs: [{ name: 'Not showing on Google', href: '/guides/business-not-showing-on-google/' }],
     cardsTitle: 'Check these first',
     cards: [

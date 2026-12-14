@@ -7,8 +7,8 @@ export const services = {
   'website-design': {
     name: 'Website design',
     art: 'website' as const,
-    title: 'Website design for small businesses in India',
-    description: 'Small business website design in India: mobile-first, fast, with clear contact paths. See what is included, the price and how it works.',
+    title: `Website design for small businesses, from ${prices.website.from}`,
+    description: `Mobile-first websites for clinics, shops and B2B firms in India. Written price, live in ${site.timeline}, and you own the site and domain.`,
     h1: 'A website that makes the next step obvious',
     lede: 'Most of your visitors arrive on a phone and want one thing: to call, message or find you. We build the site around that.',
     signs: [
@@ -61,7 +61,7 @@ export const services = {
     name: 'Local SEO',
     art: 'local-seo' as const,
     title: 'Local SEO and Google Business Profile setup',
-    description: 'Local SEO in India: we fix your Google Business Profile, pages and listings so nearby people find you on Google Maps. Price shown.',
+    description: `Show up on Google Maps when people nearby search. We fix your Google Business Profile, pages and listings. From ${prices.localSeo.from} a month, price in writing.`,
     h1: 'Be easy to find when someone nearby searches',
     lede: 'We set up and tidy the places people look first: your Google Business Profile, your service pages and your listings.',
     signs: [
@@ -119,8 +119,8 @@ export const services = {
   'google-ads': {
     name: 'Google Ads',
     art: 'google-ads' as const,
-    title: 'Google Ads management for local businesses',
-    description: 'Search ads you own, with call and WhatsApp tracking and monthly reports. Ad spend is separate from our fee.',
+    title: `Google Ads management from ${prices.googleAds.from} a month`,
+    description: 'Google Ads for small businesses: a flat monthly fee, ad spend paid to Google, and calls and WhatsApp messages tracked so you see what each rupee brings.',
     h1: 'Ads that you own and can read',
     lede: 'We run search ads for people who are looking for what you offer right now, and we show you exactly what your money did.',
     signs: [

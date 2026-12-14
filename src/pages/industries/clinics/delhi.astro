@@ -4,7 +4,7 @@ import PageHero from '../../../components/PageHero.astro';
 import Icon from '../../../components/Icon.astro';
 import Faq from '../../../components/Faq.astro';
 import CtaBand from '../../../components/CtaBand.astro';
-import { site, auditCta } from '../../../config/site';
+import { site, auditCta, abroad } from '../../../config/site';
 import { auditWa } from '../../../config/ui';
 
 const city = site.meetCity;
@@ -22,10 +22,26 @@ const steps = [
   { t: 'We build and you check', d: `You review it on your own phone. Most five-page sites take ${site.timeline} from the day we receive the content.` },
   { t: 'It goes live and is yours', d: site.ownership },
 ];
+const pages = [
+  { t: 'Home', d: 'Who you are, what you treat, today’s timings and two big buttons: call and WhatsApp. A patient should know in five seconds whether you are the right clinic and how to reach you.' },
+  { t: 'One page per treatment or service', d: 'What it is, who it is for, how many visits it usually takes at your clinic and how to book. Written in the words patients use, not only the medical term.' },
+  { t: 'The doctors and the team', d: 'Names, qualifications and registration details, written plainly, with your own photographs.' },
+  { t: 'Find us', d: 'Address, map pin, landmark, parking, floor and opening days, matching your Google Business Profile exactly.' },
+  { t: 'Questions patients ask', d: 'The questions your front desk answers every day, answered once on the site, so the phone is used for people who really need to talk.' },
+];
+const prices = [
+  ...(abroad ? [] : [{ t: `Starter, from ${site.websitePlans[0].price}`, d: 'A ready-made template of up to five pages, for a clinic that needs to be online quickly. Sold in India only.' }]),
+  { t: `Business, from ${site.websitePlans[1].price}`, d: 'A design made for your clinic, up to eight pages, with Google Maps and payment links.' },
+  { t: `Business + SEO, from ${site.websitePlans[2].price}`, d: 'Everything in Business, plus full SEO and your Google Business Profile set up and sent for verification, if you qualify.' },
+];
 const faqs = [
   { q: `Do you visit clinics in ${city}?`, a: `Yes. We meet clients in person in ${city}. We also work remotely, so nothing waits for a visit.` },
   { q: 'What does a clinic website cost?', a: `Our website plans start from ${site.prices.website.from}, one-time. ${site.priceNote} The clinic website cost guide shows what each plan includes.` },
   { q: 'Can you put my clinic on Google Maps?', a: 'We can set up your Google Business Profile and send it for verification, which is included in the Business + SEO plan. Google decides whether to verify it and where it appears, so no one can promise a position.' },
+  { q: 'Can the site take appointments?', a: 'A call button, a WhatsApp button or a request form is simple, and we build it into every plan. Live slots, logins and stored records need a backend, which is a larger project, quoted in writing first.' },
+  { q: 'Can patients read the site in Hindi?', a: 'Yes. We can add Hindi pages, and a native reader checks them before launch. Hindi pages are quoted separately.' },
+  { q: 'How do you handle medical advertising rules?', a: 'We write to the stricter standard: no before-and-after photos, no testimonials we arrange and no claims that one clinic is better than others. Check your own council’s rules too.' },
+  { q: 'Have you built a clinic website?', a: `Yes. We redesigned the website of ${site.client.name}, a hearing clinic in Delhi NCR. The case study shows the screens and the decisions, and claims no results we have not measured.` },
   { q: 'Can you collect patient reviews for me?', a: 'No. We do not write, buy or ask for reviews on your behalf. Check your professional body’s rules before you ask a patient yourself.' },
 ];
 const service = {
@@ -35,8 +51,8 @@ const service = {
 ---
 <Base
   modified="2026-12-10"
-  title={`Clinic website design in ${city} | ${site.name}`}
-  description={`Websites for ${city} clinics with clear directions, call and WhatsApp buttons and Hindi pages if you want them. We meet in person.`}
+  title={`Clinic website design in ${city}, from ${site.prices.website.from} | ${site.name}`}
+  description={`Websites for ${city} clinics with directions, call and WhatsApp buttons, and Hindi pages if you want them. We meet you in person. Free audit.`}
   crumbs={[{ name: 'Clinics', href: '/industries/clinics/' }, { name: city, href: '/industries/clinics/delhi/' }]}
   schema={[service]}
 >
@@ -56,6 +72,18 @@ const service = {
     <div class="wrap">
       <div class="sec-head"><h2 class="sec-title" id="steps-h">How we work with you</h2></div>
       <ol class="cost-list">{steps.map((s) => <li><b>{s.t}</b><span>{s.d}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="pages-h">
+    <div class="sec-head"><h2 class="sec-title" id="pages-h">What goes on a clinic website</h2><p class="sec-lede">The same pages work for a dental, physiotherapy or hearing clinic. We adjust the words to your specialty.</p></div>
+    <ol class="cost-list">{pages.map((s) => <li><b>{s.t}</b><span>{s.d}</span></li>)}</ol>
+  </section>
+
+  <section class="section sand-section" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="price-h">What it costs</h2><p class="sec-lede">Starting prices, one-time. {site.priceNote} The final price is fixed in writing after the free audit.</p></div>
+      <ul class="cost-list">{prices.map((s) => <li><b>{s.t}</b><span>{s.d}</span></li>)}</ul>
     </div>
   </section>
 

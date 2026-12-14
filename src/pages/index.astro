@@ -59,7 +59,7 @@ const first = faqsEn.filter((f) => /cost|how long|own my|guarantee|free audit|ta
 const find = [
   { t: 'By business', icon: 'users', links: [['Clinic website design', '/industries/clinics/'], ['Dental clinic website design', '/industries/clinics/dental/'], ['Physiotherapy clinic websites', '/industries/clinics/physiotherapy/'], ['Hearing clinic websites', '/industries/clinics/hearing/'], ['B2B and manufacturer websites', '/pricing/b2b-catalogue/'], ['E-commerce website design', '/pricing/online-store/']] },
   { t: 'By question', icon: 'search', links: [['Website design cost in India', '/pricing/'], ['Clinic website cost', '/guides/clinic-website-cost/'], ['Website maintenance charges', '/pricing/website-care/'], ['Local SEO package price', '/pricing/local-seo/'], ['Google Ads management charges', '/pricing/ads-management/'], ['Business not showing on Google?', '/guides/business-not-showing-on-google/'], ['Free website audit', '/free-audit/']] },
-  { t: 'By place', icon: 'pin', links: [['Website design in Delhi NCR', '/website-design-delhi/'], ['Clinic website design in Delhi', '/industries/clinics/delhi/'], ['Website design from India, for clients abroad', '/website-design-from-india/'], ['हिन्दी में वेबसाइट और लोकल SEO', '/hi/']] },
+  { t: 'By place', icon: 'pin', links: [['Website design in Noida', '/website-design-noida/'], ['Website design in Delhi NCR', '/website-design-delhi/'], ['Clinic website design in Delhi', '/industries/clinics/delhi/'], ['Website design from India, for clients abroad', '/website-design-from-india/'], ['हिन्दी में वेबसाइट और लोकल SEO', '/hi/']] },
 ];
 const faqs = [...first, ...faqsEn.filter((f) => !first.includes(f))]; // six shown, then a link to all of them
 const checks = ['Mobile experience', 'Page speed', 'Search basics', 'Google Business Profile', 'Contact journey', 'Clarity and trust'];
@@ -72,7 +72,7 @@ const answers = [
 ];
 const schema = services.map((x) => ({ '@type': 'Service', name: x.t, description: x.d, provider: { '@id': `${site.url}/#org` }, areaServed: ['India', 'Worldwide'] }));
 ---
-<Base alt="/hi/" home schema={schema} title={`Website design, local SEO and Google Ads in India | ${site.name}`} description="Websites, web apps, local SEO and Google Ads for small businesses in India and abroad. Prices in writing, you own everything. Get a free website audit.">
+<Base alt="/hi/" home schema={schema} title={`Website design and local SEO in India, from ${site.prices.website.from} | ${site.name}`} description={`Websites from ${site.prices.website.from}, local SEO and Google Ads for clinics and small businesses in India and abroad. Written prices, you own everything. Free audit.`}>
   <div class="pv">
     <section class="pv-hero" aria-labelledby="hero-h">
       <div class="wrap">
@@ -140,7 +140,7 @@ const schema = services.map((x) => ({ '@type': 'Service', name: x.t, description
             </header>
             <div class="pv-devices">
               <div class="pv-win"><div class="pv-views">
-                {['d', 's1', 's2'].map((v, i) => <Picture src={shot(`${w.id}-${v}`)} formats={['avif', 'webp']} widths={[640, 960, 1440]} quality={62} sizes="(min-width: 900px) 980px, 92vw" alt={i === 0 ? `${w.name} on a desktop` : ''} loading="lazy" decoding="async" />)}
+                {['d', 's1', 's2'].map((v, i) => <Picture src={shot(`${w.id}-${v}`)} formats={['avif', 'webp']} widths={[640, 960, 1440]} quality={62} sizes="(min-width: 900px) 980px, 92vw" alt={i === 0 ? `${w.name} on a desktop` : `${w.name} website, screen ${i + 1}`} loading="lazy" decoding="async" />)}
               </div></div>
               <div class="pv-hand"><Picture src={shot(`${w.id}-m`)} formats={['avif', 'webp']} widths={[240, 480, 720]} sizes="(min-width: 900px) 250px, 30vw" alt={`${w.name} on a phone`} loading="lazy" decoding="async" /></div>
             </div>
