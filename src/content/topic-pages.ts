@@ -1,5 +1,6 @@
 // Search topic pages, rendered by src/pages/[...slug].astro. Each answers one need and says only what we can back up.
 import { site, abroad, entry } from '../config/site';
+import { industryPages } from './industry-pages';
 
 const [starter, business, businessSeo, store, , app] = site.websitePlans;
 const [care] = site.marketingPlans;
@@ -213,6 +214,44 @@ export const topicPages: TopicPage[] = [
     related: [{ href: '/services/local-seo/', t: 'Local SEO', d: 'Google profile and local pages' }, { href: '/free-audit/', t: 'Free website audit', d: 'Top three fixes' }, { href: '/pricing/', t: 'Pricing', d: `Monthly care from ${care.price}` }],
   },
   {
+    slug: 'aesthetic-website-design', kind: 'Service', scene: 'work', kicker: 'Design-led websites',
+    h1: 'Aesthetic website design',
+    lede: 'Websites with a clear look and a point of view: a wedding invitation that opens like an envelope, a clinic site that asks the visitor one question first, a dark concept site for a music act. This page shows our own designs.',
+    description: `Aesthetic, minimal and design-led website design from ${entry.price}: wedding invitation pages, clinic sites and concept sites, with live examples you can open.`,
+    crumbs: [{ name: 'Aesthetic website design', href: '/aesthetic-website-design/' }],
+    cardsTitle: 'Designs we have made',
+    cards: [
+      { icon: 'mail', t: 'Digital wedding invitation', d: 'An animated invitation that opens like an envelope, reveals the date and lists every ceremony. Made by Naresh Suthar as a ready-made template.' },
+      { icon: 'heart', t: 'Proposal reveal page', d: 'A surprise page that builds anticipation and then reveals a personal message. Made by Naresh Suthar.' },
+      { icon: 'clock', t: 'Birthday wish page', d: 'A scrolling page with a gallery, a wall of pet names and a message written for one person. Made by Naresh Suthar.' },
+      { icon: 'eye', t: 'Soundrich Hearing', d: 'A clinic website for a hearing aid clinic in Delhi NCR, rebuilt so the first thing a visitor sees is one clear question. Client work, live.' },
+      { icon: 'target', t: 'Seedhe Maut concept', d: 'A dark, cinematic concept site for a hip-hop duo, made by Ganpati Kumar as a design exercise. It is our concept and not their official site.' },
+    ],
+    listTitle: 'What makes a site feel aesthetic',
+    list: [
+      { t: 'Few colours, used on purpose', d: 'A small palette, such as dark or light minimal with one accent colour for the thing you want the visitor to do next.' },
+      { t: 'Space and one idea per screen', d: 'Generous spacing, large type and a single message at a time, so nothing competes.' },
+      { t: 'Our own drawings and real screens', d: 'Flat illustrations and real screenshots, not stock photos.' },
+      { t: 'Beauty that still loads fast', d: 'Pages open quickly on a phone and work without JavaScript, because a slow site is not a nice one.' },
+      { t: 'Starting prices', d: `${from}` },
+    ],
+    noteTitle: 'About the Seedhe Maut concept', note: 'It is a design concept made by one of our founders. It is not affiliated with, made for, or endorsed by Seedhe Maut or their team, and it is not shown as client work.',
+    link: { href: 'https://seedhemaut-smx.netlify.app/', text: 'Open the Seedhe Maut concept site' },
+    faqs: [
+      { q: 'What is an aesthetic website?', a: 'A site with a deliberate look: a limited colour palette, plenty of space, strong typography and our own illustrations or real screens. It looks good and it still tells the visitor what to do next.' },
+      { q: 'Can I see examples before I decide?', a: 'Yes. The wedding invitation, proposal and birthday pages, the Soundrich Hearing clinic site and the Seedhe Maut concept all have live links on our work pages.' },
+      { q: 'Can you make a minimal website for my business?', a: `Yes. Tell us what you do and who your visitors are, and we design around that. ${from}` },
+      { q: 'Does a beautiful design help my Google ranking?', a: 'Not by itself. Google reads the words, the page speed and the links. We make the page look good and also make it fast, clear and easy to read, which helps visitors and search. We do not promise any ranking.' },
+      { q: 'What is minimal website design?', a: 'Minimal website design removes everything that does not help the visitor: a short menu, one message per screen, a restrained colour palette, large readable type and one clear button. It loads faster and is easier to use on a phone.' },
+      { q: 'Can you make a dark theme or luxury-style website?', a: 'Yes. Dark backgrounds with one accent colour suit music, events, fashion, jewellery and premium services. We check text contrast so it stays readable, and we show you the design before we build all the pages.' },
+      { q: 'Can I get a digital wedding invitation website?', a: 'Yes. Our wedding invitation page opens like an envelope, shows the families, the date and every ceremony with its venue, and is shared as one link on WhatsApp. We customise a ready-made template for you.' },
+      { q: 'Do you make aesthetic portfolio websites?', a: 'Yes. For designers, photographers, artists and freelancers we build a clean portfolio site where the work comes first, with a contact button that stays in reach on a phone.' },
+      { q: 'Do you design websites for businesses in Delhi, Noida and Vadodara?', a: 'Yes. We work by phone and WhatsApp with businesses across India, and we can meet in person if you ask.' },
+      { q: 'How long does a website take?', a: delivery },
+    ],
+    related: [{ href: '/work/wedding-invitation/', t: 'Wedding invitation', d: 'An envelope that opens' }, { href: '/work/soundrich-hearing/', t: 'Soundrich Hearing', d: 'A clinic site, step by step' }, { href: '/pricing/', t: 'All prices', d: 'Website and monthly plans' }],
+  },
+  {
     slug: 'website-design-from-india', kind: 'Service', scene: 'work', kicker: 'For clients outside India',
     h1: 'Website design from India for your business',
     lede: 'You work directly with the three founders, remotely, at hours that suit your time zone. The website, domain and accounts are yours.',
@@ -242,4 +281,5 @@ export const topicPages: TopicPage[] = [
     ],
     related: [{ href: '/pricing/international/', t: 'Pricing', d: 'Prices in US dollars' }, { href: '/about/', t: 'About the founders', d: 'Who you would work with' }, { href: '/free-audit/', t: 'Free website audit', d: 'Top three fixes' }],
   },
+  ...industryPages,
 ];

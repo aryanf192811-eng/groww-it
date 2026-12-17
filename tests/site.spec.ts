@@ -10,7 +10,7 @@ const indexable = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)
 const all = [...indexable, '/thank-you/'];
 
 test('sitemap lists every indexable page and nothing else', () => {
-  expect(indexable.length).toBe(74);
+  expect(indexable.length).toBe(80);
   expect(indexable).not.toContain('/thank-you/');
 });
 
@@ -45,6 +45,7 @@ test.describe('every page', () => {
 });
 
 test('every internal link resolves (no 404s, no redirect chains)', async ({ page, request }) => {
+  test.setTimeout(120_000); // walks every page; Firefox and WebKit need about 35 s
   const hrefs = new Set<string>();
   for (const path of all) {
     await page.goto(path);
