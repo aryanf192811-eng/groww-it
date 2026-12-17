@@ -30,7 +30,7 @@ export const topicPages: TopicPage[] = [
     slug: 'industries/clinics/hearing', kind: 'Service', scene: 'clinics', kicker: 'For hearing clinics',
     h1: 'Hearing clinic website design',
     lede: 'People often arrive unsure whether the problem is theirs or a parent’s, and what a hearing aid costs. A good site answers that first.',
-    description: 'Websites for hearing and audiology clinics: who it is for, prices explained per ear, an online self-check and easy ways to call.',
+    description: `Website design for hearing aid and audiology clinics, from ${entry.price}: prices per ear, an online self-check and call or WhatsApp. See a live clinic site.`,
     crumbs: [clinics, { name: 'Hearing', href: '/industries/clinics/hearing/' }],
     cardsTitle: 'What a hearing clinic site can answer',
     cards: [
@@ -50,7 +50,9 @@ export const topicPages: TopicPage[] = [
     ],
     noteTitle: 'Wording that stays careful', note: councils, link: rules,
     faqs: [
-      { q: 'Have you built a hearing clinic website?', a: `Yes. We redesigned the website of Soundrich Hearing, a hearing clinic in ${site.firstClientCity}. The case study shows the screens and the decisions, and claims no results we have not measured.` },
+      { q: 'Have you built a hearing clinic website?', a: `Yes. We redesigned the website of Soundrich Hearing, a hearing aid clinic in ${site.firstClientCity}. It is live at ${site.client.host}. The case study shows the screens and the decisions, and claims no results we have not measured.` },
+      { q: 'What should a hearing aid clinic website include?', a: 'Who the help is for, hearing aid prices explained per ear and per pair, a short self-check that leads to a proper hearing test, a page for each centre, and call and WhatsApp buttons within reach on a phone.' },
+      { q: 'How much does a hearing clinic website cost?', a: `${from}` },
       { q: 'Can the site show hearing aid prices?', a: 'Yes, if you want it to. We lay out the figures you give us; you decide what to publish.' },
       { q: 'Can visitors take a hearing test online?', a: 'We can add a short self-check that leads to booking a proper test. It does not replace a test by a professional.' },
     ],

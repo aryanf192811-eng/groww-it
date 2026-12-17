@@ -188,7 +188,7 @@ export const site = {
     },
   ],
 
-  client: { name: 'Soundrich Hearing', demoUrl: 'https://soundrichhearingdemo.vercel.app' },
+  client: { name: 'Soundrich Hearing', url: 'https://soundrichhearing.com/', host: 'soundrichhearing.com' },
 };
 
 // The cheapest way in, which differs by market: the Starter template is sold in India only.

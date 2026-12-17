@@ -68,13 +68,13 @@ const measure = [
 ---
 <Base
   modified="2026-12-08"
-  title={`Soundrich Hearing website redesign: case study | ${site.name}`}
-  description="How we redesigned a hearing clinic website around the first question a patient asks. Decisions, screens and what we will measure."
+  title={`Soundrich Hearing website case study, Delhi NCR | ${site.name}`}
+  description={`How we redesigned the website of Soundrich Hearing, a hearing aid clinic in Delhi NCR, around the patient's first question. Live at ${site.client.host}.`}
   crumbs={[{ name: 'Our work', href: '/work/' }, { name: 'Soundrich Hearing' }]}
 >
-  <PageHero kicker="Case study · redesign finished" title="A hearing clinic website, rebuilt around the patient's first question" lede={`${site.client.name} is a hearing clinic in ${site.firstClientCity}. This page shows what we saw, what we changed and why. It has no results, because the redesign has not been measured yet.`} crumbs={[{ name: 'Our work', href: '/work/' }, { name: 'Soundrich Hearing' }]} tone="marigold" scene="work">
-    <span class="pill pill--flat">Redesign finished</span>
-    <a class="link" href={site.client.demoUrl} rel="noopener">See the redesign ↗</a>
+  <PageHero kicker="Case study · live" title="A hearing clinic website, rebuilt around the patient's first question" lede={`${site.client.name} is a hearing clinic in ${site.firstClientCity}. The redesigned site is live at ${site.client.host}. This page shows what we saw, what we changed and why. It claims no results, because we have not measured them yet.`} crumbs={[{ name: 'Our work', href: '/work/' }, { name: 'Soundrich Hearing' }]} tone="marigold" scene="work">
+    <span class="pill pill--flat">Live</span>
+    <a class="link" href={site.client.url} rel="noopener">Visit {site.client.host} ↗</a>
   </PageHero>
 
   <section class="wrap section story-intro" aria-labelledby="story-h">
@@ -132,14 +132,14 @@ const measure = [
     <div class="wrap">
       <div class="sec-head"><h2 class="sec-title" id="prog-h">Where it stands</h2></div>
       <div class="callout">
-        <p>The redesign is finished. We have not measured any results yet, so this page claims none.</p>
+        <p>The redesign is live at <a href={site.client.url} rel="noopener">{site.client.host}</a>. We have not measured any results yet, so this page claims none.</p>
         <p>Last reviewed {site.reviewed}.</p>
       </div>
     </div>
   </section>
 
   <section class="wrap section" aria-labelledby="meas-h">
-    <div class="sec-head"><h2 class="sec-title" id="meas-h">What we will measure</h2><p class="sec-lede">Once the site is live we will report these, and nothing else, as results.</p></div>
+    <div class="sec-head"><h2 class="sec-title" id="meas-h">What we will measure</h2><p class="sec-lede">Now the site is live we will report these, and nothing else, as results.</p></div>
     <ul class="cards cards--3 measure rail" tabindex="0">
       {measure.map((x) => <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
     </ul>
