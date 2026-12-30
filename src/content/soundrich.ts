@@ -11,5 +11,5 @@ export const gallery = [
   { img: redesignPrice, cap: 'Prices explained', alt: 'The Soundrich Hearing price page on a phone: the heading Hearing aid price in Delhi and India, a starting price per ear, and Call and WhatsApp buttons.' },
   { img: redesignRanges, cap: 'Prices by brand', alt: 'The price page scrolled to a table of starting prices per hearing aid for six brands, with a note that the table is a PDF price list.' },
   { img: redesignTest, cap: 'Online self-check', alt: 'The Soundrich Hearing online hearing check on a phone: a two-minute quiz of ten questions with a Start the quiz button and a Book a free test button.' },
-  { img: redesignCentre, cap: 'Centre page', alt: 'The Dwarka centre page on a phone: the heading, the clinic address, opening hours and a Call button.' },
+  { img: redesignCentre, cap: 'Centre page', alt: 'The Dwarka centre page on a phone: opening hours, the phone number, and Call and WhatsApp buttons.' },
 ];

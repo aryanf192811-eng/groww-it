@@ -71,7 +71,7 @@ const answers = [
   ['What does Groww-It do?', `${site.name} designs and builds websites and web apps, sets up local search and Google Business Profiles, and runs Google Ads for businesses ${site.area}.`],
   ['Who is it for?', 'Local businesses and clinics, B2B and manufacturing firms, startups, and agencies that need development help.'],
   ['Where do you work?', `We meet clients in person in ${site.meetCity} and work remotely with businesses everywhere else.`],
-  ['How do I start?', `Send your website on WhatsApp or through the form. You get the top three fixes, free, within ${site.replyTime}.`],
+  ['How do I start?', `Send your website on WhatsApp or through the form. You get the three fixes that matter most, free, within ${site.replyTime}.`],
 ];
 const schema = services.map((x) => ({ '@type': 'Service', name: x.t, description: x.d, provider: { '@id': `${site.url}/#org` }, areaServed: ['India', 'Worldwide'] }));
 ---
@@ -167,7 +167,7 @@ const schema = services.map((x) => ({ '@type': 'Service', name: x.t, description
         </div>
         <div>
           <ul class="checklist">{checks.map((c) => <li class="check">{c}</li>)}</ul>
-          <p class="band-get"><b>You get:</b> the top three fixes in priority order, from a person. We reply within {site.replyTime}.</p>
+          <p class="band-get"><b>You get:</b> the three fixes that matter most in priority order, from a person. We reply within {site.replyTime}.</p>
           <a class="btn" href={auditWa('en', Astro.url.pathname)}>{auditCta} <span aria-hidden="true">↗</span></a>
         </div>
       </div>

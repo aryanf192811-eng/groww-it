@@ -209,9 +209,9 @@ export const topicPages: TopicPage[] = [
       { q: 'Why is my business not showing on Google Maps?', a: 'Check that your Business Profile is verified and not suspended, that the address and category are right, and that you qualify. Distance from the person searching also counts, and you cannot change that.' },
       { q: 'How long until a new business shows up?', a: 'Verification and indexing can take from days to weeks. Appearing for general searches usually takes longer, and nobody can promise it.' },
       { q: 'Why do I appear for my name but not my service?', a: 'Your name is easy to match. For a service search, other businesses may be closer, better described or better known.' },
-      { q: 'Can you check mine?', a: `Yes. Send your website for a free audit and we reply with the top three fixes within ${site.replyTime}.` },
+      { q: 'Can you check mine?', a: `Yes. Send your website for a free audit and we reply with the three fixes that matter most within ${site.replyTime}.` },
     ],
-    related: [{ href: '/services/local-seo/', t: 'Local SEO', d: 'Google profile and local pages' }, { href: '/free-audit/', t: 'Free website audit', d: 'Top three fixes' }, { href: '/pricing/', t: 'Pricing', d: `Monthly care from ${care.price}` }],
+    related: [{ href: '/services/local-seo/', t: 'Local SEO', d: 'Google profile and local pages' }, { href: '/free-audit/', t: 'Free website audit', d: 'Three fixes that matter most' }, { href: '/pricing/', t: 'Pricing', d: `Monthly care from ${care.price}` }],
   },
   {
     slug: 'aesthetic-website-design', kind: 'Service', scene: 'work', kicker: 'Design-led websites',
@@ -279,7 +279,7 @@ export const topicPages: TopicPage[] = [
       { q: 'Do I need to visit India?', a: 'No. Everything is done remotely.' },
       { q: 'Who owns the website?', a: site.ownership },
     ],
-    related: [{ href: '/pricing/international/', t: 'Pricing', d: 'Prices in US dollars' }, { href: '/about/', t: 'About the founders', d: 'Who you would work with' }, { href: '/free-audit/', t: 'Free website audit', d: 'Top three fixes' }],
+    related: [{ href: '/pricing/international/', t: 'Pricing', d: 'Prices in US dollars' }, { href: '/about/', t: 'About the founders', d: 'Who you would work with' }, { href: '/free-audit/', t: 'Free website audit', d: 'Three fixes that matter most' }],
   },
   ...industryPages,
 ];

@@ -8,7 +8,7 @@ export const faqsEn = [
   { q: 'Will I own my website?', a: 'Yes. Once you have paid for the work, the website, domain, content and accounts are yours.' },
   { q: 'Do you support the site after launch?', a: 'Yes. For 30 days after launch we fix anything we built that breaks, at no charge. After that you can pay per change or take a monthly care plan.' },
   { q: 'Can you guarantee Google rankings?', a: 'No. Nobody outside Google controls its rankings. We can fix technical problems, improve your pages and profile, and show you what changed.' },
-  { q: 'What do I get in the free audit?', a: `The top three fixes for your website or Google profile, in priority order, written by a person. We reply within ${site.replyTime}. There is no charge and no obligation to hire us.` },
+  { q: 'What do I get in the free audit?', a: `the three fixes that matter most for your website or Google profile, in priority order, written by a person. We reply within ${site.replyTime}. There is no charge and no obligation to hire us.` },
   { q: 'How do we talk to each other?', a: 'On WhatsApp. It is our direct line to the founders, not a ticket queue. So you are not left waiting, our AI assistant may greet you first, and a founder takes it from there. Use the WhatsApp button on any page, or send the audit form and we will message you.' },
   { q: abroad ? 'Do the prices include tax?' : 'Is GST added to the prices?', a: `${abroad ? 'No' : 'Yes'}. ${site.priceNote} You see the full amount in writing before you pay anything.` },
   { q: 'Do I pay Google for ads, or you?', a: 'You pay Google directly for ad spend, from your own account. Our fee is a flat monthly amount for setting up, running and reporting on the ads. We never take a cut of your ad spend.' },

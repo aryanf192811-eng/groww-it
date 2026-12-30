@@ -82,7 +82,7 @@ export const landing: Lp[] = [
     ],
     steps: [
       { t: 'Send your profile or site', d: 'Use the form. A founder reads it.' },
-      { t: 'Get the top three fixes', d: `In ${site.replyTime}, in writing. No charge.` },
+      { t: 'Get the three fixes that matter most', d: `In ${site.replyTime}, in writing. No charge.` },
       { t: 'Decide', d: 'Hire us, or use the fixes yourself.' },
     ],
     proof: ['Three founders you can name and message', 'Flat monthly fee, never a share of ad spend', 'We never write or buy reviews', 'No map position promised'],

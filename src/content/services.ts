@@ -110,7 +110,7 @@ export const services = {
       { q: 'Is there a minimum period?', a: 'Three months, then month to month. Setup is most of the early work, and a shorter period would not show you much.' },
       { q: 'Do you get me reviews?', a: 'No. We do not write, buy or ask for reviews for you. We make it easy for real patients or customers to leave one if they choose.' },
       { q: 'Do I need a website first?', a: 'It helps, because Google reads your site to understand what you do. If you have none, we suggest starting with the website.' },
-      { q: 'Can you guarantee I will appear in the top three on Maps?', a: 'No, and be careful of anyone who does. We improve what we can control and report honestly.' },
+      { q: 'Can you guarantee I will appear in the first three results on Maps?', a: 'No, and be careful of anyone who does. We improve what we can control and report honestly.' },
     ],
     related: ['website-design', 'google-ads', 'pricing', 'notShowing'],
     searches: ['local SEO India', 'local SEO for clinics', 'local SEO for doctors', 'Google Business Profile setup', 'Google My Business', 'Google Maps listing', 'show on Google Maps', 'near me searches', 'clinic near me', 'doctor near me', 'dentist near me', 'business listing', 'NAP consistency', 'Google reviews', 'local citations', 'service area pages', 'Hindi local SEO'],

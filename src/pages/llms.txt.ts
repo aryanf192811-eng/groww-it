@@ -25,7 +25,7 @@ ${site.marketingPlans.map((x) => `  - ${x.name}, from ${x.price} a month${'setup
 - Email: ${site.email}
 - Profiles: ${site.social.map((s) => `[${s.label}](${s.url})`).join(', ')}
 - Who we serve: businesses of every kind ${site.area}, remotely: shops, services, startups, clinics and more.
-- Free website audit: send a website, get the top three fixes in priority order within ${site.replyTime}.
+- Free website audit: send a website, get the three fixes that matter most in priority order within ${site.replyTime}.
 - Ownership: ${site.ownership}
 - What we do not do: promise rankings, leads or patient numbers; write or buy reviews; charge per lead or a share of ad spend.
 - Prices last reviewed ${site.reviewed}.
