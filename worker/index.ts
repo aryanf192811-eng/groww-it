@@ -12,6 +12,8 @@ export interface Env extends SheetsEnv {
   MAIL_FROM: string;
   SALT: string;
   TURNSTILE_SECRET?: string; // Cloudflare Turnstile secret key (Worker secret)
+  DESK_URL?: string; // our CRM's lead address. Unset = the desk is off and nothing changes
+  DESK_KEY?: string; // its key (Worker secret)
   MOCK?: string; // "1" in local dev: skip Google and email, log instead
 }
 
@@ -40,7 +42,8 @@ type Spec<V> = {
   check: (input: Record<string, string>, abroad: boolean) => { ok: true; value: V } | { ok: false; errors: Record<string, string> };
   row: (v: V, when: string) => string[];
   subject: (v: V) => string;
-  body: (v: V, when: string, stored: boolean) => string;
+  body: (v: V, when: string, stored: boolean, desk: boolean | null) => string;
+  desk: (v: V) => Record<string, unknown>;
   mock: string;
   back: string;
   phone: (v: V) => string;
@@ -95,21 +98,22 @@ async function intake<V>(request: Request, env: Env, spec: Spec<V>): Promise<Res
   if (env.RATE && !(await env.RATE.limit({ key: await hashKey(`n:${spec.phone(v)}`, env.SALT) })).success) return fail(429, 'Too many requests. Please try again in a minute.');
 
   const when = new Date().toISOString();
-  let stored = false, emailed = false;
+  let stored = false, emailed = false, desk: boolean | null = null; // null = the desk is not switched on
   if (env.MOCK === '1') {
     console.log(spec.mock, { when, ...v });
     stored = true;
   } else {
     try { await appendRow(env, spec.row(v, when)); stored = true; } catch (e) { console.error('sheet failed', String(e)); }
+    if (env.DESK_URL) desk = await sendToDesk(env, spec.desk(v)); // after the sheet, so a slow desk can never cost us a lead
     try {
       if (!env.EMAIL) throw new Error('no email binding');
-      await env.EMAIL.send({ to: env.NOTIFY_TO, from: env.MAIL_FROM, subject: spec.subject(v), text: spec.body(v, when, stored) });
+      await env.EMAIL.send({ to: env.NOTIFY_TO, from: env.MAIL_FROM, subject: spec.subject(v), text: spec.body(v, when, stored, desk) });
       emailed = true;
     } catch (e) { console.error('email failed', String(e)); }
   }
 
   // Success only if at least one copy is safe. Otherwise the visitor keeps their text and gets a WhatsApp route.
-  if (!stored && !emailed) return fail(502, 'We could not save your request. Please message us on WhatsApp instead.');
+  if (!stored && !emailed && !desk) return fail(502, 'We could not save your request. Please message us on WhatsApp instead.');
   return asJson ? json({ ok: true }) : Response.redirect(new URL('/thank-you/', request.url).href, 303);
 }
 
@@ -126,13 +130,36 @@ export async function verifyTurnstile(env: Env, token: string, ip: string): Prom
   } catch { return false; }
 }
 
-const saved = (stored: boolean) => `Saved to sheet: ${stored ? 'yes' : 'NO, this email is the only copy'}`;
+// Hand the lead to our CRM. Never throws: the sheet and the email are the safety net.
+export async function sendToDesk(env: Env, lead: Record<string, unknown>): Promise<boolean> {
+  try {
+    const res = await fetch(env.DESK_URL!, { method: 'POST', headers: { 'content-type': 'application/json', 'x-desk-key': env.DESK_KEY ?? '' }, body: JSON.stringify(lead), signal: AbortSignal.timeout(6000) });
+    if (!res.ok) console.error('desk failed', res.status);
+    return res.ok;
+  } catch (e) { console.error('desk failed', String(e)); return false; }
+}
+
+// Every morning, from outside the server: is the CRM's lead address answering? It must refuse a wrong key (403).
+// A server that is off cannot report itself, so this is the check that catches a silent failure.
+export async function checkDesk(env: Env): Promise<boolean> {
+  let status = 'no answer';
+  try {
+    const res = await fetch(env.DESK_URL!, { method: 'POST', headers: { 'x-desk-key': 'health-check' }, signal: AbortSignal.timeout(10000) });
+    if (res.status === 403) return true;
+    status = String(res.status);
+  } catch { /* status already says no answer */ }
+  try { await env.EMAIL?.send({ to: env.NOTIFY_TO, from: env.MAIL_FROM, subject: 'CRM is not taking leads', text: `The CRM's lead address gave: ${status} (expected 403).\nWebsite requests are still saved in the sheet and emailed. Add them to the CRM by hand once it is back.\n` }); } catch (e) { console.error('desk alert failed', String(e)); }
+  return false;
+}
+
+const saved = (stored: boolean, desk: boolean | null) => `Saved to sheet: ${stored ? 'yes' : desk ? 'NO' : 'NO, this email is the only copy'}${desk === null ? '' : `\nIn the CRM: ${desk ? 'yes' : 'NOT CONFIRMED, check and add it by hand'}`}`;
 
 export const handleAudit = (request: Request, env: Env) => intake(request, env, {
   fields: FIELDS, check: validate, back: '/free-audit/', mock: 'MOCK audit request', phone: (v) => v.whatsapp,
   row: (v: Clean, when) => [when, v.name, v.whatsapp, v.website, v.problem, 'website', 'consent: yes'],
+  desk: (v: Clean) => ({ name: v.name, whatsapp: v.whatsapp, website: v.website, text: v.problem }),
   subject: (v) => `New audit request: ${v.name.slice(0, 60)}`,
-  body: (v, when, stored) => `New free audit request\n\nName: ${v.name}\nWhatsApp: ${v.whatsapp}\nWebsite: ${v.website}\n\nProblem:\n${v.problem}\n\nReceived: ${when}\n${saved(stored)}\n`,
+  body: (v, when, stored, desk) => `New free audit request\n\nName: ${v.name}\nWhatsApp: ${v.whatsapp}\nWebsite: ${v.website}\n\nProblem:\n${v.problem}\n\nReceived: ${when}\n${saved(stored, desk)}\n`,
 });
 
 export const bookingRow = (v: Booking, when: string) => [when, v.name, v.whatsapp, v.website || '-', `Call ${v.date} (${v.slot}), topic: ${v.topic}${v.note ? `. ${v.note}` : ''}`, 'booking', 'consent: yes'];
@@ -141,8 +168,9 @@ export const bookingRow = (v: Booking, when: string) => [when, v.name, v.whatsap
 export const handleBook = (request: Request, env: Env) => intake(request, env, {
   fields: BOOK_FIELDS, check: validateBooking, back: '/book/', mock: 'MOCK call booking', phone: (v) => v.whatsapp,
   row: bookingRow,
+  desk: (v: Booking) => ({ name: v.name, whatsapp: v.whatsapp, website: v.website, text: v.note, call: { date: v.date, slot: v.slot, topic: v.topic } }),
   subject: (v) => `New call booking: ${v.name.slice(0, 60)} on ${v.date}`,
-  body: (v, when, stored) => `New call booking\n\nName: ${v.name}\nWhatsApp: ${v.whatsapp}\nWebsite: ${v.website || '-'}\nTopic: ${v.topic}\nPreferred: ${v.date}, ${v.slot}\nNote: ${v.note || '-'}\n\nReceived: ${when}\n${saved(stored)}\nConfirm the time with them on WhatsApp.\n`,
+  body: (v, when, stored, desk) => `New call booking\n\nName: ${v.name}\nWhatsApp: ${v.whatsapp}\nWebsite: ${v.website || '-'}\nTopic: ${v.topic}\nPreferred: ${v.date}, ${v.slot}\nNote: ${v.note || '-'}\n\nReceived: ${when}\n${saved(stored, desk)}\nConfirm the time with them on WhatsApp.\n`,
 });
 
 // Prices follow the visitor's country: India sees rupees, everyone else US dollars. Cloudflare supplies the country; we store nothing.
@@ -199,6 +227,7 @@ export default {
   // Daily: delete requests older than 12 months (our privacy policy promises this).
   async scheduled(_c: unknown, env: Env): Promise<void> {
     if (env.MOCK === '1') return;
+    if (env.DESK_URL) await checkDesk(env);
     const cutoff = new Date(); cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1);
     try { console.log('retention: deleted rows', await deleteOlderThan(env, cutoff)); } catch (e) { console.error('retention failed', String(e)); }
   },

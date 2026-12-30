@@ -1,7 +1,7 @@
 // Run with: npm run test:worker   (Node's built-in test runner, no extra packages)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { handleAudit, handleBook, bookingRow, verifyTurnstile, geoRedirect, type Env } from '../../worker/index.ts';
+import worker, { handleAudit, handleBook, bookingRow, verifyTurnstile, geoRedirect, checkDesk, type Env } from '../../worker/index.ts';
 import { validate, validateBooking, normaliseWhatsapp, normaliseWebsite } from '../../worker/validate.ts';
 
 const base: Env = { ASSETS: { fetch: async () => new Response('') }, ALLOWED_ORIGINS: 'https://groww-it.com', NOTIFY_TO: 'a@b.c', MAIL_FROM: 'x@groww-it.com', SALT: 's', SHEET_ID: 'id', SHEET_TAB: 'Requests', GOOGLE_SA_EMAIL: 'sa@x', GOOGLE_SA_KEY: 'not-a-key', MOCK: '1' };
@@ -47,6 +47,38 @@ test('if the sheet fails but the email works, the visitor sees success', () => w
   let sent = '';
   const r = await handleAudit(post({ ...good, 'cf-turnstile-response': 'tok' }), { ...live, EMAIL: { send: async (m) => { sent = m.text; } } });
   assert.equal(r.status, 200); assert.match(sent, /this email is the only copy/);
+}));
+// The CRM is optional: it gets the lead when switched on, and can never make a visitor's request fail.
+const withDesk = async (desk: () => Response, f: (sent: { url: string; init?: RequestInit }[]) => Promise<void>) => {
+  const orig = globalThis.fetch; const sent: { url: string; init?: RequestInit }[] = [];
+  globalThis.fetch = (async (u: string, init?: RequestInit) => { if (String(u).includes('desk')) { sent.push({ url: u, init }); return desk(); } return new Response(JSON.stringify({ success: true })); }) as typeof fetch;
+  try { await f(sent); } finally { globalThis.fetch = orig; }
+};
+test('with the CRM on, it gets the lead and its key, and the email says so', () => withDesk(() => new Response('{}'), async (sent) => {
+  let mail = '';
+  const r = await handleAudit(post({ ...good, 'cf-turnstile-response': 'tok' }), { ...live, DESK_URL: 'https://desk.test/webhook/lead', DESK_KEY: 'k', EMAIL: { send: async (m) => { mail = m.text; } } });
+  assert.equal(r.status, 200); assert.equal(sent.length, 1);
+  assert.equal(new Headers(sent[0].init!.headers).get('x-desk-key'), 'k');
+  assert.deepEqual(JSON.parse(String(sent[0].init!.body)), { name: 'Dr Rao', whatsapp: '+919876543210', website: 'https://myclinic.com/', text: 'Few calls' });
+  assert.match(mail, /In the CRM: yes/);
+}));
+test('if the CRM is down, the visitor still sees success and the email warns us', () => withDesk(() => { throw new Error('down'); }, async () => {
+  let mail = '';
+  const r = await handleAudit(post({ ...good, 'cf-turnstile-response': 'tok' }), { ...live, DESK_URL: 'https://desk.test/webhook/lead', EMAIL: { send: async (m) => { mail = m.text; } } });
+  assert.equal(r.status, 200); assert.match(mail, /only copy[\s\S]*In the CRM: NOT CONFIRMED/);
+}));
+test('the morning check stays quiet when the CRM answers and emails us when it does not', async () => {
+  const mails: string[] = []; const env = { ...live, DESK_URL: 'https://desk.test/webhook/lead', EMAIL: { send: async (m: { subject: string }) => { mails.push(m.subject); } } };
+  await withDesk(() => new Response('', { status: 403 }), async () => assert.equal(await checkDesk(env), true));
+  assert.equal(mails.length, 0);
+  await withDesk(() => new Response('', { status: 502 }), async () => assert.equal(await checkDesk(env), false));
+  await withDesk(() => { throw new Error('down'); }, async () => assert.equal(await checkDesk(env), false));
+  assert.deepEqual(mails, ['CRM is not taking leads', 'CRM is not taking leads']);
+});
+test('with the CRM off, nothing is sent to it', () => withDesk(() => new Response('{}'), async (sent) => {
+  let mail = '';
+  await handleAudit(post({ ...good, 'cf-turnstile-response': 'tok' }), { ...live, EMAIL: { send: async (m) => { mail = m.text; } } });
+  assert.equal(sent.length, 0); assert.ok(!/In the CRM/.test(mail));
 }));
 test('if both fail, the visitor gets an error and a way out', () => withTurnstile(async () => {
   const r = await handleAudit(post({ ...good, 'cf-turnstile-response': 'tok' }), live);
