@@ -17,6 +17,12 @@ npx playwright test      # Chromium, Firefox, WebKit, axe on every page; about 1
 ```
 Do not rebuild while Playwright is running: it tests the files in `dist/`.
 
+**Scoped run.** For a change that only swaps images or edits text on a few pages, with no change to layout, styles, scripts, the Worker or `src/config/`, the full run may be replaced by the pages touched plus the sitewide checks:
+```
+npx playwright test -g "<page names>|homepage|JavaScript budget|sitemap|llms|FAQPage|social image"   # about 2 minutes
+```
+Still run the build, `check:links`, `check:launch`, Lighthouse on the touched pages and the live smoke test. Anything else gets the full run.
+
 ## 2. Through the real Worker
 Security headers, the content security policy, country prices and form posts only exist here, not in `npm run preview`.
 ```
