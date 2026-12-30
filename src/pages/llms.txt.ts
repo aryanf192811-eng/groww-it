@@ -40,10 +40,10 @@ ${site.marketingPlans.map((x) => `  - ${x.name}, from ${x.price} a month${'setup
 ${topicPages.map((t) => `- [${t.h1}](${u(`/${t.slug}/`)}): ${t.description}`).join('\n')}
 - [Pricing](${u('/pricing/')}): Starting prices, other costs and payment terms.
 - Plan pages (what is included, what is not, how it runs): ${[...site.websitePlans, ...site.marketingPlans].map((x) => `[${x.name}](${u(`/pricing/${x.slug}/`)})`).join(', ')}.
-- Client work: [Soundrich Hearing](${u('/work/soundrich-hearing/')}), [Suraj Kumar Waterproofing](${u('/work/suraj-waterproofing/')}), [Scooty Bazaar](${u('/work/scooty-bazaar/')}).
+- Client work: [Soundrich Hearing](${u('/work/soundrich-hearing/')}) (early Google Search Console reading: clicks ${site.client.results.before.clicks} to ${site.client.results.after.clicks}, ${site.client.results.before.dates} against ${site.client.results.after.dates}, with caveats on the page), [Suraj Kumar Waterproofing](${u('/work/suraj-waterproofing/')}), [Scooty Bazaar](${u('/work/scooty-bazaar/')}).
 - [Book a call](${u('/book/')}): Request a call with a founder; the time is confirmed on WhatsApp.
 - [FAQ](${u('/faq/')}): Short answers on price, time, ownership, local SEO and Google Ads.
-- [Our work](${u('/work/')}): Projects built by the three founders, each with a short story of the problem, what was built and where it stands. No results are claimed that we have not measured.
+- [Our work](${u('/work/')}): Projects built by the three founders, each with a short story of the problem, what was built and where it stands. We show a result only where we have measured it, with its dates and source.
 - [Free website audit](${u('/free-audit/')}): Request the audit.
 - [About](${u('/about/')}): The founders and how we work.
 - [Contact](${u('/contact/')}): How to reach us.

@@ -1,5 +1,5 @@
 // Work shown on /work/. Facts come from each founder's own public portfolio and GitHub READMEs.
-// No results, traffic or sales figures are claimed. Add an entry here and its box and story page appear.
+// No results, traffic or sales figures are claimed here. The one measured result (Soundrich Hearing) lives in site.client.results, with its dates and source. Add an entry here and its box and story page appear.
 // kind: 'client' = a business paid for it; 'build' = founder or hackathon build; 'template' = ready-made, reusable.
 export type Item = { icon: string; t: string; d: string };
 export type Project = {
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     founders: [G], art: 'hearing', tone: 'y',
     line: 'A hearing clinic website, rebuilt around the visitor’s first question.', href: '/work/soundrich-hearing/',
     keywords: ['clinic website design', 'hearing clinic website', 'doctor website', 'healthcare website design', 'local SEO for clinics', 'mobile-first website', 'WhatsApp booking website'],
-    problem: '', approach: '', state: 'Live', built: [], stack: ['Astro', 'Web design', 'Local SEO'],
+    problem: '', approach: '', state: 'Live', built: [], stack: ['HTML', 'CSS', 'JavaScript', 'Cloudflare', 'Local SEO'],
   },
   {
     slug: 'bharatpure', title: 'BharatPure', kind: 'build', badge: 'Smart India Hackathon 2026', category: 'Agri-tech trust network',

@@ -49,7 +49,7 @@ export const industryPages: TopicPage[] = [
     cards: [story('soundrich-hearing', 'eye'), story('healthcare-plus', 'shield'), { icon: 'phone', t: 'For a clinic, dentist or physiotherapist', d: `A clinic site with who-it-is-for, prices explained, a page per centre and call and WhatsApp within reach. ${websitePrice}` }],
     listTitle: 'Engineering choices we made',
     list: [
-      { t: 'Ask the visitor one question first', d: 'The Soundrich Hearing site opens by asking who the visitor is helping, then sends them to the right page in one tap.' },
+      { t: 'Ask the visitor one question first', d: 'The Soundrich Hearing home page asks who the visitor is helping, then sends them to the right page in one tap.' },
       { t: 'One connected record', d: 'Healthcare+ links booking, consultation, lab results, pharmacy and emergency dispatch in a single record, with each hospital\'s data kept separate.' },
       { t: 'Eight roles, each with its own dashboard', d: 'Healthcare+ gives each of its eight roles a dashboard of its own, so people see the screens that fit their job.' },
       { t: 'Careful wording', d: 'Clinic pages avoid claims we cannot back up and point to the council advertising rules.' },
@@ -57,7 +57,7 @@ export const industryPages: TopicPage[] = [
     ],
     link: { href: '/industries/clinics/', text: 'See our clinic website pages' },
     faqs: [
-      { q: 'Have you built a website for a clinic?', a: 'Yes. We redesigned the website of Soundrich Hearing, a hearing aid clinic in Delhi NCR. It is live and the case study shows the screens and decisions, with no results claimed that we have not measured.' },
+      { q: 'Have you built a website for a clinic?', a: 'Yes. We redesigned the website of Soundrich Hearing, a hearing aid clinic in Delhi NCR. It is live at ' + site.client.host + '. The case study shows the screens, the decisions and an early Google Search Console reading: clicks from ' + site.client.results.before.clicks + ' to ' + site.client.results.after.clicks + ', comparing 13 days before and after launch (' + site.client.results.before.dates + ' and ' + site.client.results.after.dates + '), with what else was going on.' },
       { q: 'Can you build software for hospitals?', a: 'We built Healthcare+, a full-stack platform covering appointments, labs, pharmacy, billing and emergency dispatch. It is a founder build, not a hospital deployment, and we say so.' },
       { q: 'Is patient data safe?', a: 'Healthcare+ keeps each hospital\'s data separate and gives each role its own access. Handling real patient data also depends on your legal and hosting choices, which we would go through with you.' },
       talk,

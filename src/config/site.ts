@@ -188,7 +188,25 @@ export const site = {
     },
   ],
 
-  client: { name: 'Soundrich Hearing', url: 'https://soundrichhearing.com/', host: 'soundrichhearing.com' },
+  client: {
+    name: 'Soundrich Hearing', url: 'https://soundrichhearing.com/', host: 'soundrichhearing.com',
+    // Measured results for the case study. Source: Google Search Console, web search, all countries, read on 30 December 2026.
+    // Two equal periods of 13 days. Add nothing here that Search Console or the clinic's own records do not show.
+    liveSince: '16 December 2026',
+    reviewed: '30 December 2026', reviewedIso: '2026-12-30',
+    results: {
+      source: 'Google Search Console, web search, all countries',
+      read: '30 December 2026',
+      before: { dates: '3 to 15 December 2026', short: '3 to 15 Dec 2026', clicks: 38, shown: 7580, ctr: '0.5%', position: '22.4', brandClicks: 'at least 10' },
+      after: { dates: '16 to 28 December 2026', short: '16 to 28 Dec 2026', clicks: 208, shown: 17400, ctr: '1.2%', position: '32.1', brandClicks: '58' },
+      line: 'Google clicks from 38 to 208, comparing 13 days before and after launch',
+      times: { clicks: 'About 5.5 times higher', shown: 'About 2.3 times higher' },
+      earlier: { months: 'July and August 2026', clicks: '344 and 388 a month', dec: 250 }, // clicks while its earlier Google ads ran; December up to the 28th, no Google ads
+      build: { pages: 298, tests: 523, testsDate: '30 December' }, // sitemap pages (English and Hindi); browser tests passed before the 30 December release
+      google: { nov: 18, dec: 55 }, // clicks from Google AI features: November, and December up to the 30 December reading
+      bing: { cited: 101, pages: 17, dates: '18 to 28 December 2026' },
+    },
+  },
 };
 
 // The cheapest way in, which differs by market: the Starter template is sold in India only.

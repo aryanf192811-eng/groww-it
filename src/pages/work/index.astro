@@ -38,7 +38,7 @@ const client = projects.filter((p) => p.kind === 'client');
 
   <section class="section sand-section" id="client" aria-labelledby="cl-h">
     <div class="wrap">
-      <div class="sec-head"><h2 class="sec-title" id="cl-h">Client work</h2><p class="sec-lede">The real thing: businesses with real visitors. We claim no results until we have measured them.</p></div>
+      <div class="sec-head"><h2 class="sec-title" id="cl-h">Client work</h2><p class="sec-lede">The real thing: businesses with real visitors. We show a result only where we have measured it, with its dates and source.</p></div>
       <ul class="proj-grid rail">
         {client.map((p) => (
           <li class={`proj proj--${p.tone}`}>
@@ -48,6 +48,7 @@ const client = projects.filter((p) => p.kind === 'client');
               <h3><a class="proj-link" href={hrefOf(p)}>{p.title}</a></h3>
               <p class="proj-cat">{p.category}</p>
               <p>{p.line}</p>
+              {p.slug === 'soundrich-hearing' && <p class="proj-result">{site.client.results.line}<small>{site.client.results.before.short} and {site.client.results.after.short}, Google Search Console</small></p>}
               <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
               <span class="proj-cta">Read the story <span aria-hidden="true">→</span></span>
             </div>

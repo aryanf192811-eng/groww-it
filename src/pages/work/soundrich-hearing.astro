@@ -13,13 +13,22 @@ import redesignTest from '../../assets/soundrich/redesign-test.png';
 import redesignCentre from '../../assets/soundrich/redesign-centre.png';
 import desktop from '../../assets/soundrich/redesign-desktop.png';
 
+const r = site.client.results;
+const n = (v: number) => v.toLocaleString('en-US');
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: `${site.client.name} website case study`,
+  description: `How we rebuilt the ${site.client.name} website, and an early Google Search Console reading: clicks ${r.before.clicks} to ${r.after.clicks}, 13 days before and after launch.`,
+  dateModified: site.client.reviewedIso, inLanguage: 'en-IN', author: { '@id': `${site.url}/#org` }, publisher: { '@id': `${site.url}/#org` },
+  about: { '@type': 'Organization', name: site.client.name, url: site.client.url },
+}];
+
 const shots = {
   prev: { img: previousMobile, cap: 'Before', before: true, alt: 'The previous Soundrich Hearing website on a phone: contact details above a slideshow and a green heading.' },
-  who: { img: redesignMobile, cap: 'After: who is it for?', alt: 'The redesigned home page: four cards asking who the visitor is looking for help for.' },
-  price: { img: redesignPrice, cap: 'Prices explained', alt: 'The redesigned price page: a plain heading, the starting price per ear and two buttons to call or message on WhatsApp.' },
-  ranges: { img: redesignRanges, cap: 'Per ear and per pair', alt: 'The redesigned price page: price ranges laid out as cards with what each range includes.' },
-  test: { img: redesignTest, cap: 'Online self-check', alt: 'The redesigned online hearing check page: a short explanation, a start button and the number of questions.' },
-  centre: { img: redesignCentre, cap: 'Centre page', alt: 'The redesigned centre page for Dwarka: a photo of the clinic with the address and opening days below.' },
+  who: { img: redesignMobile, cap: 'After: who is it for?', alt: 'The Soundrich Hearing home page on a phone, scrolled to the heading Who are you looking for help for, with cards for myself and my parent, each with a link.' },
+  price: { img: redesignPrice, cap: 'Prices explained', alt: 'The Soundrich Hearing price page on a phone: the heading Hearing aid price in Delhi and India, a starting price per ear, and Call and WhatsApp buttons.' },
+  ranges: { img: redesignRanges, cap: 'Prices by brand', alt: 'The price page scrolled to a table of starting prices per hearing aid for six brands, with a note that the full price list is a PDF.' },
+  test: { img: redesignTest, cap: 'Online self-check', alt: 'The Soundrich Hearing online hearing check on a phone: a two-minute quiz of ten questions, with a Start the quiz button and a Book a free test button.' },
+  centre: { img: redesignCentre, cap: 'Centre page', alt: 'The Dwarka centre page on a phone: the heading, the clinic address, opening hours and a Call button.' },
 };
 
 const chapters = [
@@ -27,20 +36,20 @@ const chapters = [
     shots: [shots.prev, shots.who], tone: 'c', art: null,
     t: 'Start with who the visitor is helping',
     saw: 'The previous home page opened with a slideshow and a general "why choose us" heading. A person who is worried about a parent or a child had to work out where to go.',
-    did: 'The new home page asks one question first and offers four routes: for myself, for my parent, for my child, or I already wear one.',
+    did: 'The new home page puts one question early on and offers four routes: for myself, for my parent, for my child, or I already wear one.',
     why: 'People arrive with different worries. Letting them say which one gets them to the right page in one tap.',
   },
   {
     shots: [shots.price, shots.ranges], tone: 'y', art: null,
     t: 'Say what the price is, per ear and per pair',
     saw: 'Prices appeared both per ear and per pair, which is easy to misread.',
-    did: 'A price page that says what each price covers and how to read it, with a call or WhatsApp button beside it.',
+    did: 'A price page that says what each price covers and how to read it, with hearing aid prices by brand and a call or WhatsApp button beside it.',
     why: 'A price people can read plainly is easier to trust than one they have to decode.',
   },
   {
     shots: [], tone: 't', art: 'bar',
     t: 'Keep Call, WhatsApp and Book within reach',
-    saw: 'Contact details sat at the very top and scrolled out of sight.',
+    saw: 'Contact details sat in the header and scrolled out of sight.',
     did: 'A fixed bar at the bottom of the phone screen with Call, WhatsApp and Book on every page.',
     why: 'On a phone, the thumb works the bottom of the screen. The next step should be there.',
   },
@@ -59,23 +68,78 @@ const chapters = [
     why: 'People search for a place near them. A page about that place answers the question directly.',
   },
 ];
+const built = [
+  { icon: 'target', t: 'One page per question', d: 'Each page answers one thing a patient asks, such as a price, a hearing test or a centre, and does not try to cover everything.' },
+  { icon: 'search', t: 'Answers in the first lines', d: 'The short answer comes first, so a person on a phone and an AI answer engine can both find it quickly.' },
+  { icon: 'tag', t: 'Prices in tables', d: 'Hearing aid prices by brand sit in plain tables that can be read and copied, not only in images.' },
+  { icon: 'language', t: 'English and Hindi pages', d: `The sitemap has ${r.build.pages} pages, in English and Hindi.` },
+  { icon: 'pin', t: 'A page for each centre', d: 'Each centre has its own page with the address and opening days.' },
+  { icon: 'file', t: 'Old links redirected', d: 'Old WordPress addresses redirect to the matching new page, so earlier links keep working.' },
+];
 const measure = [
-  { icon: 'search', t: 'Search clicks', d: 'Visits that come from Google, from Search Console.' },
+  { icon: 'search', t: 'Google clicks after 90 days', d: 'Clicks from Google in Search Console, read again 90 days after launch.' },
   { icon: 'phone', t: 'Calls', d: 'Taps on the call button.' },
   { icon: 'chat', t: 'WhatsApp taps', d: 'Taps on the WhatsApp button.' },
   { icon: 'file', t: 'Booking requests', d: 'Requests sent through the Book button.' },
 ];
 ---
 <Base
-  modified="2026-12-08"
-  title={`Soundrich Hearing website case study, Delhi NCR | ${site.name}`}
-  description={`How we redesigned the website of Soundrich Hearing, a hearing aid clinic in Delhi NCR, around the patient's first question. Live at ${site.client.host}.`}
+  modified={site.client.reviewedIso}
+  title={`${site.client.name} case study: ${r.before.clicks} to ${r.after.clicks} clicks | ${site.name}`}
+  description={`How we rebuilt the ${site.client.name} website. Google clicks went from ${r.before.clicks} to ${r.after.clicks}, comparing 13 days before and after launch. An early reading.`}
+  schema={schema}
   crumbs={[{ name: 'Our work', href: '/work/' }, { name: 'Soundrich Hearing' }]}
 >
-  <PageHero kicker="Case study · live" title="A hearing clinic website, rebuilt around the patient's first question" lede={`${site.client.name} is a hearing clinic in ${site.firstClientCity}. The redesigned site is live at ${site.client.host}. This page shows what we saw, what we changed and why. It claims no results, because we have not measured them yet.`} crumbs={[{ name: 'Our work', href: '/work/' }, { name: 'Soundrich Hearing' }]} tone="marigold" scene="work">
-    <span class="pill pill--flat">Live</span>
+  <PageHero kicker="Case study · live" title="A hearing clinic website, rebuilt around the patient's first question" lede={`${site.client.name} is a hearing clinic in Delhi NCR. We rebuilt its website, live since ${site.client.liveSince}. In the 13 days after launch it had ${r.after.clicks} clicks from Google, against ${r.before.clicks} in the 13 days before. This is an early reading, and the page says how to read it.`} crumbs={[{ name: 'Our work', href: '/work/' }, { name: 'Soundrich Hearing' }]} tone="marigold" scene="work">
+    <span class="pill pill--flat">Live since {site.client.liveSince}</span>
     <a class="link" href={site.client.url} rel="noopener">Visit {site.client.host} ↗</a>
   </PageHero>
+
+  <section class="res" id="results" aria-labelledby="res-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title" id="res-h">Early results: Google clicks from {r.before.clicks} to {r.after.clicks}</h2></div>
+      <ul class="res-grid">
+        <li class="res-card"><span class="res-k">Clicks from Google</span><span class="res-n">{r.before.clicks}<span aria-hidden="true">→</span><span class="sr-only"> to </span>{r.after.clicks}</span><p class="res-s">{r.times.clicks}</p></li>
+        <li class="res-card"><span class="res-k">Times shown in Google</span><span class="res-n res-n--sm">{n(r.before.shown)}<span aria-hidden="true">→</span><span class="sr-only"> to </span>{n(r.after.shown)}</span><p class="res-s">{r.times.shown}. Search Console shows these rounded, as 7.58K and 17.4K.</p></li>
+        <li class="res-card"><span class="res-k">Click rate</span><span class="res-n">{r.before.ctr}<span aria-hidden="true">→</span><span class="sr-only"> to </span>{r.after.ctr}</span><p class="res-s">Clicks as a share of times shown</p></li>
+      </ul>
+      <p class="res-src"><b>Source:</b> {r.source}, read on {r.read}. Two equal periods of 13 days. <b>Before:</b> {r.before.dates}. <b>After:</b> {r.after.dates}.</p>
+
+      <figure class="rbars">
+        <h3 id="bars-h">Clicks from Google, 13 days before and after launch</h3>
+        <div class="rbar"><span class="rbar-l">Before: {r.before.short}</span><div class="rbar-t" aria-hidden="true"><span class="rbar-track"><span class="rbar-fill rbar-fill--before"></span></span><b>{r.before.clicks}</b></div></div>
+        <div class="rbar"><span class="rbar-l">After: {r.after.short}</span><div class="rbar-t" aria-hidden="true"><span class="rbar-track"><span class="rbar-fill rbar-fill--after"></span></span><b>{r.after.clicks}</b></div></div>
+        <figcaption>The bars are drawn to scale. The same figures are in the table below.</figcaption>
+      </figure>
+
+      <div class="res-table-wrap">
+        <table class="res-table">
+          <caption>{r.source}. Two equal periods of 13 days, read on {r.read}.</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Before<br />{r.before.short}</th><th scope="col">After<br />{r.after.short}</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Clicks from Google</th><td>{r.before.clicks}</td><td>{r.after.clicks}</td></tr>
+            <tr><th scope="row">Times shown in Google</th><td>{n(r.before.shown)}</td><td>{n(r.after.shown)}</td></tr>
+            <tr><th scope="row">Click rate</th><td>{r.before.ctr}</td><td>{r.after.ctr}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="res-h3">How to read these numbers</h3>
+      <ul class="res-notes">
+        <li class="res-early">This is an early reading, 13 days after launch. December also had other work, such as Google Business Profile updates and posts, and a small Meta ad from 28 December, so we do not credit the website alone.</li>
+        <li>The clinic's site had more clicks in {r.earlier.months} ({r.earlier.clicks}), when its earlier Google ads were running. December had {r.earlier.dec} up to the 28th, with no Google ads running.</li>
+        <li>Searches containing the clinic's own name gave {r.before.brandClicks} clicks before and {r.after.brandClicks} after. So most of the growth did not come from recorded searches for the clinic's name.</li>
+        <li>Average position went from {r.before.position} to {r.after.position}. We do not read that as better or worse: the new pages appear for many more searches, including ones where they still rank low.</li>
+        <li>We do not show calls, leads, patients, sales or revenue here, because we have no clean before and after figures for them.</li>
+      </ul>
+
+      <h3 class="res-h3">Early signs in AI answers</h3>
+      <ul class="res-notes">
+        <li>Google AI features (Search Console's generative AI report): {r.google.nov} clicks in November, {r.google.dec} in December up to the {r.read} reading.</li>
+        <li>Bing AI Performance report: pages cited {r.bing.cited} times in AI answers, {r.bing.dates}, across {r.bing.pages} pages. A citation is a mention in an AI answer, not a visit.</li>
+      </ul>
+    </div>
+  </section>
 
   <section class="wrap section story-intro" aria-labelledby="story-h">
     <h2 class="sr-only" id="story-h">The story in three lines</h2>
@@ -128,18 +192,20 @@ const measure = [
     </figure>
   </section>
 
-  <section class="section white-section" aria-labelledby="prog-h">
+  <section class="section white-section" aria-labelledby="built-h">
     <div class="wrap">
-      <div class="sec-head"><h2 class="sec-title" id="prog-h">Where it stands</h2></div>
+      <div class="sec-head"><h2 class="sec-title" id="built-h">How we built it for Google and AI answers</h2><p class="sec-lede">The site is plain HTML, CSS and JavaScript with no framework, hosted on Cloudflare. It has hearing aid prices by brand, a page for each centre, an online hearing check, a booking form and landing pages for ads. Call and WhatsApp are within reach on every page.</p></div>
+      <ul class="cards cards--3 measure rail" tabindex="0">
+        {built.map((x) => <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
+      </ul>
       <div class="callout">
-        <p>The redesign is live at <a href={site.client.url} rel="noopener">{site.client.host}</a>. We have not measured any results yet, so this page claims none.</p>
-        <p>Last reviewed {site.reviewed}.</p>
+        <p>{r.build.tests} automated browser tests passed before the latest release on {r.build.testsDate}. The redesign is live at <a href={site.client.url} rel="noopener">{site.client.host}</a>. Last reviewed {site.client.reviewed}.</p>
       </div>
     </div>
   </section>
 
   <section class="wrap section" aria-labelledby="meas-h">
-    <div class="sec-head"><h2 class="sec-title" id="meas-h">What we will measure</h2><p class="sec-lede">Now the site is live we will report these, and nothing else, as results.</p></div>
+    <div class="sec-head"><h2 class="sec-title" id="meas-h">What we measure next</h2><p class="sec-lede">We will report these, with their dates and source, and nothing else, as results.</p></div>
     <ul class="cards cards--3 measure rail" tabindex="0">
       {measure.map((x) => <li class="card"><span class="card-icon"><Icon name={x.icon} /></span><h3>{x.t}</h3><p>{x.d}</p></li>)}
     </ul>

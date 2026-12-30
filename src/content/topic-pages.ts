@@ -51,7 +51,7 @@ export const topicPages: TopicPage[] = [
     ],
     noteTitle: 'Wording that stays careful', note: councils, link: rules,
     faqs: [
-      { q: 'Have you built a hearing clinic website?', a: `Yes. We redesigned the website of Soundrich Hearing, a hearing aid clinic in ${site.firstClientCity}. It is live at ${site.client.host}. The case study shows the screens and the decisions, and claims no results we have not measured.` },
+      { q: 'Have you built a hearing clinic website?', a: `Yes. We redesigned the website of Soundrich Hearing, a hearing aid clinic in ${site.firstClientCity}. It is live at ${site.client.host}. The case study shows the screens, the decisions and an early Google Search Console reading: clicks from ${site.client.results.before.clicks} to ${site.client.results.after.clicks}, comparing 13 days before and after launch (${site.client.results.before.dates} and ${site.client.results.after.dates}), with what else was going on.` },
       { q: 'What should a hearing aid clinic website include?', a: 'Who the help is for, hearing aid prices explained per ear and per pair, a short self-check that leads to a proper hearing test, a page for each centre, and call and WhatsApp buttons within reach on a phone.' },
       { q: 'How much does a hearing clinic website cost?', a: `${from}` },
       { q: 'Can the site show hearing aid prices?', a: 'Yes, if you want it to. We lay out the figures you give us; you decide what to publish.' },

@@ -21,6 +21,7 @@ const work = [
   {
     id: 'soundrich', slug: 'soundrich-hearing', name: site.client.name,
     line: 'A hearing clinic website, rebuilt around the visitor’s first question.',
+    result: site.client.results.line, resultDates: `${site.client.results.before.short} and ${site.client.results.after.short}, Google Search Console`,
     facts: [['Sector', 'Hearing clinic, Delhi NCR'], ['Work', 'Redesign and local SEO'], ['Status', 'Live']],
   },
   {
@@ -138,6 +139,7 @@ const schema = services.map((x) => ({ '@type': 'Service', name: x.t, description
             <header>
               <h3>{w.name}</h3>
               <p>{w.line}</p>
+              {w.result && <p class="proj-result">{w.result}<small>{w.resultDates}</small></p>}
               <a class="link" href={`/work/${w.slug}/`}>Read the case study<span class="sr-only"> for {w.name}</span> ↗</a>
             </header>
             <div class="pv-devices">
